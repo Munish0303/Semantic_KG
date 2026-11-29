@@ -2,7 +2,11 @@ import "server-only";
 export interface Usage { prompt: number; completion: number }
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-export const MODELS = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"] as const;
+/** Fallback order. Groq rate limits are per model, so when one model is limited the next one usually still has budget. */
+export const MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"] as const;
+
+/** Longest we sleep in total waiting for a limit to reset when every model is limited (routes allow 30-60 s). */
+const MAX_WAIT_MS = 20_000;
 
 export type ChatMsg =
   | { role: "system" | "user"; content: string }
@@ -76,7 +80,10 @@ function retryDelay(res: Response): number {
  * One chat completion against Groq (OpenAI-compatible).
  * - explicit model: no fallback (needed for fair model comparison in the eval)
  * - otherwise: GROQ_MODEL, then the fallback list
- * - several API keys rotate; on a 429 the limited key is parked and the next key is used immediately
+ * - on a 429 the (key, model) slot is parked until its reset time and the request moves on IMMEDIATELY:
+ *   to another key for the same model if one is free, otherwise to the next model. It only waits when every
+ *   model is limited and the soonest reset is near (at most MAX_WAIT_MS in total).
+ * - a model that fails for another reason (5xx, request too large, ...) is skipped for this request.
  */
 export async function chat(opts: {
   messages: ChatMsg[];
@@ -92,67 +99,78 @@ export async function chat(opts: {
   }
 
   const models = opts.model ? [opts.model] : [defaultModel(), ...MODELS].filter((m, i, a) => a.indexOf(m) === i);
+  const skipped = new Set<string>(); // models that failed for this request with a non-rate-limit error
+  const validationRetried = new Set<string>();
   let lastErr = "";
-  for (const model of models) {
-    let validationRetry = false;
-    for (let round = 0; round < keys.length * 2 + 3; round++) {
-      // pick the next key (round-robin) that is not rate-limited for this model
-      const live = apiKeys().filter((k) => !deadKeys.has(k));
-      const now = Date.now();
-      const order = live.map((_, i) => live[(turn + i) % live.length]);
-      const key = order.find((k) => (blockedUntil.get(slot(k, model)) ?? 0) <= now);
-      if (!key) {
-        // every key is limited: wait for the soonest one, unless that is far away (daily limit)
-        const soonest = Math.min(...live.map((k) => blockedUntil.get(slot(k, model)) ?? 0)) - now;
-        if (soonest > 30_000) break; // try the next model instead of hanging
-        await sleep(Math.max(soonest, 500));
-        continue;
-      }
-      turn = (live.indexOf(key) + 1) % live.length;
+  let waited = 0;
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const live = apiKeys().filter((k) => !deadKeys.has(k));
+    if (!live.length) throw new LlmError("All Groq API keys were rejected (401/403).", 502);
+    const candidates = models.filter((m) => !skipped.has(m));
+    if (!candidates.length) break;
 
-      const res = await fetch(GROQ_URL, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model,
-          messages: opts.messages,
-          temperature: opts.temperature ?? 0.1,
-          max_tokens: opts.maxTokens ?? 1500,
-          ...(opts.tools?.length ? { tools: opts.tools, tool_choice: "auto" } : {}),
-          ...(opts.json ? { response_format: { type: "json_object" } } : {}),
-          ...(model.startsWith("openai/gpt-oss") ? { reasoning_effort: "low" } : {}),
-          ...(model.startsWith("qwen/") ? { reasoning_effort: "none" } : {}),
-        }),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const msg = data?.choices?.[0]?.message ?? {};
-        return {
-          message: { content: msg.content ?? null, tool_calls: msg.tool_calls?.length ? msg.tool_calls : undefined },
-          usage: { prompt: data?.usage?.prompt_tokens ?? 0, completion: data?.usage?.completion_tokens ?? 0 },
-          model,
-        };
-      }
-      const text = (await res.text()).slice(0, 400);
-      lastErr = `${model} ${res.status}: ${text}`;
-      if (res.status === 429) {
-        // limit hit on this key: park it and move straight on to the next key
-        const wait = delayFromBody(text) ?? retryDelay(res);
-        blockedUntil.set(slot(key, model), Date.now() + wait + 250);
-        continue;
-      }
-      if (res.status === 401 || res.status === 403) {
-        deadKeys.add(key); // bad or revoked key: stop using it, try the others
-        if (!apiKeys().some((k) => !deadKeys.has(k))) throw new LlmError(`Groq authentication failed (${res.status})`, 502);
-        continue;
-      }
-      // Model's own tool-call/JSON validation failure: retry once on the same model.
-      if (res.status === 400 && /tool_use_failed|json_validate_failed/.test(text) && !validationRetry) {
-        validationRetry = true;
-        continue;
-      }
-      break;
+    // first model (in preference order) that has a key which is not rate-limited; keys rotate round-robin
+    const now = Date.now();
+    const order = live.map((_, i) => live[(turn + i) % live.length]);
+    let model: string | undefined;
+    let key: string | undefined;
+    for (const m of candidates) {
+      key = order.find((k) => (blockedUntil.get(slot(k, m)) ?? 0) <= now);
+      if (key) { model = m; break; }
     }
+    if (!model || !key) {
+      // every model is limited on every key: wait for the soonest reset if it is near, else give up
+      const soonest = Math.min(...candidates.flatMap((m) => live.map((k) => blockedUntil.get(slot(k, m)) ?? 0))) - now;
+      const wait = Math.max(soonest, 500);
+      if (waited + wait > MAX_WAIT_MS) break;
+      waited += wait;
+      await sleep(wait);
+      continue;
+    }
+    turn = (live.indexOf(key) + 1) % live.length;
+
+    const res = await fetch(GROQ_URL, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model,
+        messages: opts.messages,
+        temperature: opts.temperature ?? 0.1,
+        max_tokens: opts.maxTokens ?? 1500,
+        ...(opts.tools?.length ? { tools: opts.tools, tool_choice: "auto" } : {}),
+        ...(opts.json ? { response_format: { type: "json_object" } } : {}),
+        ...(model.startsWith("openai/gpt-oss") ? { reasoning_effort: "low" } : {}),
+        ...(model.startsWith("qwen/") ? { reasoning_effort: "none" } : {}),
+      }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const msg = data?.choices?.[0]?.message ?? {};
+      return {
+        message: { content: msg.content ?? null, tool_calls: msg.tool_calls?.length ? msg.tool_calls : undefined },
+        usage: { prompt: data?.usage?.prompt_tokens ?? 0, completion: data?.usage?.completion_tokens ?? 0 },
+        model,
+      };
+    }
+    const text = (await res.text()).slice(0, 400);
+    lastErr = `${model} ${res.status}: ${text}`;
+    if (res.status === 429) {
+      // limit hit for this key+model: park the slot; the next loop picks another key or the next model
+      const wait = delayFromBody(text) ?? retryDelay(res);
+      blockedUntil.set(slot(key, model), Date.now() + wait + 250);
+      continue;
+    }
+    if (res.status === 401 || res.status === 403) {
+      deadKeys.add(key); // bad or revoked key: stop using it, try the others
+      if (!apiKeys().some((k) => !deadKeys.has(k))) throw new LlmError(`Groq authentication failed (${res.status})`, 502);
+      continue;
+    }
+    // Model's own tool-call/JSON validation failure: retry once on the same model.
+    if (res.status === 400 && /tool_use_failed|json_validate_failed/.test(text) && !validationRetried.has(model)) {
+      validationRetried.add(model);
+      continue;
+    }
+    skipped.add(model); // other errors (5xx, 413 request too large, ...): try the next model
   }
   throw new LlmError(`Groq error: ${lastErr}`);
 }

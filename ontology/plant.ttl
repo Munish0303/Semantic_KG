@@ -266,7 +266,7 @@ p:Alarm a owl:Class ; rdfs:subClassOf p:ExecutionRecord ;
     p:idWrittenAs "the high alarm on TT-101 in batch 412" ;
     p:idRule "ALM.<batch id>.<tag id>.<level>.<n>; do not build it: filter on properties and RAISED_BY instead" ;
     rdfs:label "Alarm"@en , "Alarm"@de ;
-    skos:altLabel "alert"@en , "limit violation"@en , "Störmeldung"@de , "Grenzwertverletzung"@de ;
+    skos:altLabel "alert"@en , "limit violation"@en , "process deviation"@en , "Störmeldung"@de , "Grenzwertverletzung"@de , "Prozessabweichung"@de ;
     skos:definition "A limit violation of a tag, RAISED_BY a control module, DURING a phase run. Properties: time, level, severity, value, limit, tagId."@en ;
     p:timeProperty "time" ;
     p:impactCategory "history" .
@@ -428,10 +428,11 @@ p:BatchStatus a skos:ConceptScheme ;
     rdfs:label "Batch status"@en , "Chargenstatus"@de ;
     p:appliesTo "Batch.status" .
 p:bs-COMPLETE a skos:Concept ; skos:inScheme p:BatchStatus ; skos:notation "COMPLETE" ;
-    rdfs:label "Complete"@en , "Abgeschlossen"@de ; skos:definition "Finished without deviation."@en .
+    rdfs:label "Complete"@en , "Abgeschlossen"@de ; skos:definition "Finished; no deviation was raised for QA assessment. The batch may still have had alarms during its phase runs."@en .
 p:bs-DEV a skos:Concept ; skos:inScheme p:BatchStatus ; skos:notation "COMPLETE_WITH_DEVIATION" ;
     rdfs:label "Complete with deviation"@en , "Abgeschlossen mit Abweichung"@de ;
-    skos:altLabel "deviation"@en , "non-conformance"@en , "Abweichung"@de ; skos:definition "Finished, but a deviation must be assessed before release."@en .
+    skos:altLabel "deviation"@en , "non-conformance"@en , "Abweichung"@de ; skos:definition "Finished, but a deviation must be assessed before release."@en ;
+    skos:scopeNote "This is the batch's QA verdict. Use it when the question asks which batches HAD/ARE a deviation. When the question speaks of alarms, alerts, limit violations or deviations RECORDED/OCCURRING during phase runs, query (:Alarm)-[:DURING]->(:PhaseRun)<-[:HAS_PHASE_RUN]-(:Batch) instead: batches with status COMPLETE can have alarms too."@en .
 p:bs-RUNNING a skos:Concept ; skos:inScheme p:BatchStatus ; skos:notation "RUNNING" ;
     rdfs:label "Running"@en , "Läuft"@de .
 

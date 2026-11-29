@@ -53,6 +53,7 @@ export interface OntConcept {
   synEn: string[];
   synDe: string[];
   definition: string | null;
+  scopeNote: string | null;
   requires: string | null;
 }
 
@@ -100,7 +101,7 @@ export async function getOntology(): Promise<Ontology> {
           WITH s, c, cap ORDER BY c.notation
           RETURN s.name AS name, s.labelEn AS en, s.labelDe AS de, s.appliesTo AS appliesTo,
                  collect({notation: c.notation, en: c.labelEn, de: c.labelDe, synEn: c.synonymsEn, synDe: c.synonymsDe,
-                          definition: c.definition, requires: cap.name}) AS concepts
+                          definition: c.definition, scopeNote: c.scopeNote, requires: cap.name}) AS concepts
           ORDER BY name`),
     read(`MATCH (n) WHERE NOT n:Resource UNWIND labels(n) AS l RETURN l AS label, count(*) AS n
           UNION ALL MATCH (n:Capability) RETURN 'Capability' AS label, count(*) AS n`),
@@ -138,11 +139,64 @@ export function capabilityAncestors(o: Ontology, name: string): string[] {
 
 const syn = (c: { synEn: string[]; synDe: string[] }) => [...c.synEn, ...c.synDe].join(", ");
 
-/** The ontology rendered as compact LLM context (the "semantic layer" prompt section). */
-export function ontologyContext(o: Ontology): string {
+/** What a question is about, used to send only the relevant dictionary entries (see ontologyContext). */
+export interface Focus {
+  question: string;
+  /** labels of ids the question mentions (from id resolution), e.g. "R-101" -> Unit */
+  labels?: string[];
+}
+
+const CAPABILITY_HINT = /\b(can|could|able|capab\w*|skill\w*|suitable|kann|können|fähig\w*|geeignet)\b/i;
+
+/** Does the question mention the term? Matches at a word start, so plurals and German compounds that start with it count. */
+function mentions(q: string, term: string | null | undefined): boolean {
+  if (!term || term.length < 3) return false;
+  const t = term.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(^|[^a-z0-9äöüß])${t}`).test(q);
+}
+
+/** "PhaseRun" -> "phase run" */
+const spaced = (label: string) => label.replace(/([a-z])([A-Z])/g, "$1 $2");
+
+function classTerms(c: OntClass): (string | null)[] {
+  return [c.neo4jLabel, c.neo4jLabel && spaced(c.neo4jLabel), c.name, c.en, c.de, ...c.synEn, ...c.synDe];
+}
+
+/**
+ * The ontology rendered as compact LLM context (the "semantic layer" prompt section).
+ * Without a focus: everything. With a focus (one question): every class with its synonyms and every relationship
+ * meaning, but long definitions, id rules, the capability taxonomy and code vocabularies only where the question
+ * touches them. This keeps the prompt small enough for free-tier token-per-minute limits.
+ */
+export function ontologyContext(o: Ontology, focus?: Focus): string {
+  const q = (focus?.question ?? "").toLowerCase();
+  const full = !focus;
+
+  // which classes and vocabularies the question touches
+  const hitClass = new Set<string>(focus?.labels ?? []);
+  const hitScheme = new Set<string>();
+  let hitCapability = full || CAPABILITY_HINT.test(q);
+  if (!full) {
+    for (const c of o.classes) {
+      if (!classTerms(c).some((t) => mentions(q, t))) continue;
+      if (c.isCapability) hitCapability = true;
+      else if (c.neo4jLabel) hitClass.add(c.neo4jLabel);
+    }
+    for (const s of o.schemes) {
+      const [cls, prop] = (s.appliesTo ?? "").split(".");
+      const touched = hitClass.has(cls) || mentions(q, prop) || mentions(q, s.en) || mentions(q, s.de) ||
+        s.concepts.some((c) => [c.notation, c.en, c.de, ...c.synEn, ...c.synDe].some((t) => mentions(q, t)));
+      if (touched) {
+        hitScheme.add(s.name);
+        if (cls) hitClass.add(cls);
+      }
+    }
+  }
+  const showClass = (label: string | null) => full || (!!label && hitClass.has(label));
+
   const lines: string[] = [];
   lines.push("ONTOLOGY LAYER (imported with n10s from an OWL/SKOS ontology; use it to map words to the graph):");
-  const named = o.classes.filter((c) => c.neo4jLabel && c.idProperty);
+  const named = o.classes.filter((c) => c.neo4jLabel && c.idProperty && showClass(c.neo4jLabel));
   if (named.length) {
     lines.push("IDENTIFIERS: people write ids differently from how they are stored. ALWAYS convert to the stored form before");
     lines.push("putting an id in the query (e.g. the question says R-101 or TT-101, the graph stores R101 and TT101).");
@@ -160,11 +214,15 @@ export function ontologyContext(o: Ontology): string {
     }
     lines.push("");
   }
-  lines.push("Classes: Neo4j label | German ISA-88 term | synonyms | definition");
+  lines.push(full ? "Classes: Neo4j label | German ISA-88 term | synonyms | definition"
+    : "Classes: Neo4j label | German ISA-88 term | synonyms | definition (given for the classes this question mentions)");
   for (const c of o.classes.filter((c) => c.neo4jLabel && !c.isCapability)) {
     const parent = c.parent && c.parent !== "PlantConcept" ? ` (kind of ${c.parent})` : "";
-    let line = `- ${c.neo4jLabel}${parent} | ${c.de ?? ""} | ${syn(c)} | ${c.definition ?? ""}`;
-    if (c.scopeNote) line += ` NOTE: ${c.scopeNote}`;
+    let line = `- ${c.neo4jLabel}${parent} | ${c.de ?? ""} | ${syn(c)}`;
+    if (showClass(c.neo4jLabel)) {
+      line += ` | ${c.definition ?? ""}`;
+      if (c.scopeNote) line += ` NOTE: ${c.scopeNote}`;
+    }
     if (c.avoid.length) line += ` (not: ${c.avoid.join(", ")})`;
     lines.push(line);
   }
@@ -179,33 +237,57 @@ export function ontologyContext(o: Ontology): string {
     lines.push(`- ${p.patterns.join("  or  ")} | ${p.reading ?? ""}`);
   }
   lines.push("");
-  lines.push("Capability taxonomy (nodes (:Capability {name}), linked by (:Capability)-[:subClassOf]->(:Capability)):");
-  for (const c of o.classes.filter((c) => c.isCapability)) {
-    const rule = c.reqParam ? ` [phase setpoint sp_${c.reqParam} ${c.comparison} PROVIDES.${c.limitProp}]` : "";
-    lines.push(`- ${c.name}${c.parent && c.parent !== "PlantConcept" ? ` < ${c.parent}` : ""} | ${c.de ?? ""} | ${syn(c)}${rule}`);
-  }
-  lines.push("To find equipment that CAN do capability X (including more specific capabilities):");
-  lines.push("  MATCH (em:EquipmentModule)-[p:PROVIDES]->(:Capability)-[:subClassOf*0..]->(:Capability {name: 'X'})");
-  lines.push("");
-  lines.push("Controlled vocabularies: property = CODE (English / German; synonyms): meaning");
-  for (const s of o.schemes) {
-    lines.push(`- ${s.appliesTo}:`);
-    for (const c of s.concepts) {
-      const req = c.requires ? ` -> requires capability ${c.requires}` : "";
-      const synonyms = syn(c);
-      lines.push(`    '${c.notation}' (${c.en} / ${c.de}${synonyms ? `; ${synonyms}` : ""})${c.definition ? `: ${c.definition}` : ""}${req}`);
+  if (hitCapability) {
+    lines.push("Capability taxonomy (nodes (:Capability {name}), linked by (:Capability)-[:subClassOf]->(:Capability)):");
+    for (const c of o.classes.filter((c) => c.isCapability)) {
+      const rule = c.reqParam ? ` [phase setpoint sp_${c.reqParam} ${c.comparison} PROVIDES.${c.limitProp}]` : "";
+      lines.push(`- ${c.name}${c.parent && c.parent !== "PlantConcept" ? ` < ${c.parent}` : ""} | ${c.de ?? ""} | ${syn(c)}${rule}`);
     }
+    lines.push("To find equipment that CAN do capability X (including more specific capabilities):");
+    lines.push("  MATCH (em:EquipmentModule)-[p:PROVIDES]->(:Capability)-[:subClassOf*0..]->(:Capability {name: 'X'})");
+    lines.push("");
+  }
+  const schemes = o.schemes.filter((s) => full || hitScheme.has(s.name));
+  if (schemes.length) {
+    lines.push("Controlled vocabularies: property = CODE (English / German; synonyms): meaning");
+    for (const s of schemes) {
+      lines.push(`- ${s.appliesTo}:`);
+      for (const c of s.concepts) {
+        const req = c.requires ? ` -> requires capability ${c.requires}` : "";
+        const synonyms = syn(c);
+        lines.push(`    '${c.notation}' (${c.en} / ${c.de}${synonyms ? `; ${synonyms}` : ""})${c.definition ? `: ${c.definition}` : ""}${req}${c.scopeNote ? ` NOTE: ${c.scopeNote}` : ""}`);
+      }
+    }
+  }
+  if (!full) {
+    const rest = o.schemes.filter((s) => !hitScheme.has(s.name)).map((s) => s.appliesTo);
+    if (rest.length) lines.push(`(Other coded properties, codes not listed here: ${rest.join(", ")}.)`);
   }
   return lines.join("\n");
 }
 
 // ---- live graph schema (what a schema-only text-to-Cypher system sees) -----------------------------
-let schemaCache: { text: string; at: number } | null = null;
+let schemaCache: { nodes: string[]; rels: string[]; at: number } | null = null;
 const HIDDEN_PROPS = new Set(["uri", "label", "altLabel", "synonymsEn", "synonymsDe", "labelDe", "definition",
   "neo4jLabel", "impactCategory", "impactBoundary", "ruleInheritedFrom", "pattern", "avoidTerm", "scopeNote"]);
 
-export async function schemaText(): Promise<string> {
-  if (schemaCache && Date.now() - schemaCache.at < TTL) return schemaCache.text;
+/**
+ * Labels, properties and relationship patterns of the live graph. withRelationships=false leaves out the raw
+ * pattern list; the ontology mode uses that because ontologyContext lists the same relationships with their meaning.
+ */
+export async function schemaText(opts: { withRelationships?: boolean } = {}): Promise<string> {
+  const withRels = opts.withRelationships ?? true;
+  if (!schemaCache || Date.now() - schemaCache.at >= TTL) schemaCache = { ...(await loadSchema()), at: Date.now() };
+  return [
+    "GRAPH SCHEMA (from the live database):",
+    "Node labels and properties:",
+    ...schemaCache.nodes,
+    ...(withRels ? ["Relationship patterns:", ...schemaCache.rels] : ["Relationship patterns: see Relationships in the ontology layer below."]),
+    "Equipment nodes carry the label Equipment plus their level label (Enterprise, Site, Area, ProcessCell, Unit, EquipmentModule, ControlModule).",
+  ].join("\n");
+}
+
+async function loadSchema(): Promise<{ nodes: string[]; rels: string[] }> {
   const [nodes, rels] = await Promise.all([
     read(`MATCH (n) WHERE NOT n:Resource OR n:Capability
           WITH n, [l IN labels(n) WHERE NOT l IN ['Resource', 'Class']] AS ls
@@ -220,17 +302,13 @@ export async function schemaText(): Promise<string> {
           WITH f, t, to, k ORDER BY k
           RETURN f, t, to, collect(DISTINCT k) AS props ORDER BY f, t, to`),
   ]);
-  const lines = ["GRAPH SCHEMA (from the live database):", "Node labels and properties:"];
-  for (const n of nodes) {
-    const props = (n.props as string[]).filter((p) => !HIDDEN_PROPS.has(p));
-    lines.push(`- ${n.label}: ${props.join(", ")}`);
-  }
-  lines.push("Relationship patterns:");
-  for (const r of rels) {
-    const props = (r.props as string[]).length ? ` {${(r.props as string[]).join(", ")}}` : "";
-    lines.push(`- (:${r.f})-[:${r.t}${props}]->(:${r.to})`);
-  }
-  lines.push("Equipment nodes carry the label Equipment plus their level label (Enterprise, Site, Area, ProcessCell, Unit, EquipmentModule, ControlModule).");
-  schemaCache = { text: lines.join("\n"), at: Date.now() };
-  return schemaCache.text;
+  return {
+    // labels starting with "_" are n10s / validator configuration nodes, not plant data
+    nodes: nodes.filter((n) => !String(n.label).startsWith("_")).map((n) =>
+      `- ${n.label}: ${(n.props as string[]).filter((p) => !HIDDEN_PROPS.has(p)).join(", ")}`),
+    rels: rels.map((r) => {
+      const props = (r.props as string[]).length ? ` {${(r.props as string[]).join(", ")}}` : "";
+      return `- (:${r.f})-[:${r.t}${props}]->(:${r.to})`;
+    }),
+  };
 }

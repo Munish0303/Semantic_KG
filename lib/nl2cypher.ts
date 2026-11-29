@@ -1,7 +1,7 @@
 import "server-only";
 import { chat, parseJson, type ChatMsg } from "./groq";
 import { checkReadOnly, cleanCypher, read, UnsafeQuery, type Row } from "./neo4j";
-import { getOntology, ontologyContext, schemaText, type Ontology } from "./ontology";
+import { getOntology, ontologyContext, schemaText, type Focus, type Ontology } from "./ontology";
 
 export type Mode = "ontology" | "schema";
 
@@ -30,14 +30,19 @@ MATCH (b:Batch)-[:HAS_PHASE_RUN]->(pr:PhaseRun)-[:EXECUTED_ON]->(:EquipmentModul
 WITH u, b, min(pr.start) AS s, max(pr.end) AS e
 RETURN u.id AS unit, count(b) AS batches, round(sum(duration.inSeconds(s, e).seconds) / 3600.0, 1) AS busy_hours ORDER BY busy_hours DESC`;
 
-export async function systemPrompt(mode: Mode): Promise<string> {
-  const schema = await schemaText();
+/**
+ * The system prompt. With a focus (the question being asked) the ontology mode sends only the dictionary entries
+ * that question touches (see ontologyContext); without one it shows the full dictionary.
+ */
+export async function systemPrompt(mode: Mode, focus?: Focus): Promise<string> {
+  // the ontology layer lists every relationship with its meaning, so the raw pattern list would be a duplicate
+  const schema = await schemaText({ withRelationships: mode === "schema" });
   const parts = [
     "You translate questions from plant engineers (English or German) into ONE read-only Cypher query for a Neo4j " +
       "knowledge graph of an ISA-88 batch plant (simulated data).",
     schema,
   ];
-  if (mode === "ontology") parts.push(ontologyContext(await getOntology()));
+  if (mode === "ontology") parts.push(ontologyContext(await getOntology(), focus));
   parts.push(RULES, EXAMPLES);
   return parts.join("\n\n");
 }
@@ -126,7 +131,6 @@ export async function resolveIds(o: Ontology, question: string): Promise<{ term:
 /** NL -> Cypher -> rows, with one repair attempt on error or empty result. */
 export async function ask(question: string, mode: Mode, model?: string): Promise<AskResult> {
   const t0 = Date.now();
-  const system = await systemPrompt(mode);
   let user = question;
   let ids: Awaited<ReturnType<typeof resolveIds>> = [];
   if (mode === "ontology") {
@@ -136,6 +140,7 @@ export async function ask(question: string, mode: Mode, model?: string): Promise
         ids.map((i) => `"${i.term}" = (:${i.label} {${i.prop}: '${i.value}'})`).join("; ") + ")";
     }
   }
+  const system = await systemPrompt(mode, { question, labels: ids.map((i) => i.label) });
   const messages: ChatMsg[] = [
     { role: "system", content: system },
     { role: "user", content: user },

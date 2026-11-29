@@ -1,5 +1,5 @@
 {
- "builtAt": "2026-11-29T14:14:47+00:00",
+ "builtAt": "2026-11-29T14:41:17+00:00",
  "neo4j": "5.26.0",
  "n10s": "5.26.0",
  "base": {
@@ -77,7 +77,7 @@
   "subClassOf": 38
  },
  "ontology": {
-  "triplesLoaded": 964
+  "triplesLoaded": 967
  },
  "inference": [
   {
@@ -167,6 +167,45 @@
  "findings": [
   {
    "source": "SHACL",
+   "shape": "WorkOrder.alarmRef",
+   "constraint": "MinLength",
+   "severity": "Info",
+   "focus": "http://example.org/plant/data/WorkOrder/WO-76120",
+   "nodeType": "WorkOrder",
+   "path": "alarmRef",
+   "offendingValue": "",
+   "message": "alarmRef holds an empty string instead of being absent: an artefact of the CMMS CSV export. Store no property when there is no alarm.",
+   "n10sMessage": "",
+   "id": "V-001"
+  },
+  {
+   "source": "SHACL",
+   "shape": "WorkOrder.alarmRef",
+   "constraint": "MinLength",
+   "severity": "Info",
+   "focus": "http://example.org/plant/data/WorkOrder/WO-76544",
+   "nodeType": "WorkOrder",
+   "path": "alarmRef",
+   "offendingValue": "",
+   "message": "alarmRef holds an empty string instead of being absent: an artefact of the CMMS CSV export. Store no property when there is no alarm.",
+   "n10sMessage": "",
+   "id": "V-002"
+  },
+  {
+   "source": "SHACL",
+   "shape": "WorkOrder.alarmRef",
+   "constraint": "MinLength",
+   "severity": "Info",
+   "focus": "http://example.org/plant/data/WorkOrder/WO-76701",
+   "nodeType": "WorkOrder",
+   "path": "alarmRef",
+   "offendingValue": "",
+   "message": "alarmRef holds an empty string instead of being absent: an artefact of the CMMS CSV export. Store no property when there is no alarm.",
+   "n10sMessage": "",
+   "id": "V-003"
+  },
+  {
+   "source": "SHACL",
    "shape": "ControlModule.INSTALLED_AT",
    "constraint": "MinCount",
    "severity": "Warning",
@@ -242,45 +281,6 @@
    "message": "No serial-numbered device is registered in this position: a gap in the asset register (common for valves and motors).",
    "n10sMessage": "incoming cardinality (0) is outside the defined min-max limits",
    "id": "V-009"
-  },
-  {
-   "source": "SHACL",
-   "shape": "WorkOrder.alarmRef",
-   "constraint": "MinLength",
-   "severity": "Info",
-   "focus": "http://example.org/plant/data/WorkOrder/WO-76120",
-   "nodeType": "WorkOrder",
-   "path": "alarmRef",
-   "offendingValue": "",
-   "message": "alarmRef holds an empty string instead of being absent: an artefact of the CMMS CSV export. Store no property when there is no alarm.",
-   "n10sMessage": "",
-   "id": "V-001"
-  },
-  {
-   "source": "SHACL",
-   "shape": "WorkOrder.alarmRef",
-   "constraint": "MinLength",
-   "severity": "Info",
-   "focus": "http://example.org/plant/data/WorkOrder/WO-76544",
-   "nodeType": "WorkOrder",
-   "path": "alarmRef",
-   "offendingValue": "",
-   "message": "alarmRef holds an empty string instead of being absent: an artefact of the CMMS CSV export. Store no property when there is no alarm.",
-   "n10sMessage": "",
-   "id": "V-002"
-  },
-  {
-   "source": "SHACL",
-   "shape": "WorkOrder.alarmRef",
-   "constraint": "MinLength",
-   "severity": "Info",
-   "focus": "http://example.org/plant/data/WorkOrder/WO-76701",
-   "nodeType": "WorkOrder",
-   "path": "alarmRef",
-   "offendingValue": "",
-   "message": "alarmRef holds an empty string instead of being absent: an artefact of the CMMS CSV export. Store no property when there is no alarm.",
-   "n10sMessage": "",
-   "id": "V-003"
   },
   {
    "source": "Rule",

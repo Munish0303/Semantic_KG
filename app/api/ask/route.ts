@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { ask, systemPrompt, type Mode } from "@/lib/nl2cypher";
+import { ask, resolveIds, systemPrompt, type Mode } from "@/lib/nl2cypher";
+import { getOntology } from "@/lib/ontology";
 import { body, fail } from "@/lib/http";
 
 export const dynamic = "force-dynamic";
@@ -16,11 +17,17 @@ export async function POST(req: Request) {
   }
 }
 
-/** GET ?mode=ontology|schema returns the exact system prompt (transparency). */
+/**
+ * GET ?mode=ontology|schema returns the system prompt (transparency). With &q=<question> it returns the exact
+ * prompt sent for that question (the ontology mode only includes the dictionary entries the question touches).
+ */
 export async function GET(req: Request) {
   try {
-    const mode = new URL(req.url).searchParams.get("mode") === "schema" ? "schema" : "ontology";
-    return NextResponse.json({ mode, prompt: await systemPrompt(mode) });
+    const params = new URL(req.url).searchParams;
+    const mode = params.get("mode") === "schema" ? "schema" : "ontology";
+    const q = params.get("q")?.trim().slice(0, 500);
+    const labels = q && mode === "ontology" ? (await resolveIds(await getOntology(), q).catch(() => [])).map((i) => i.label) : [];
+    return NextResponse.json({ mode, prompt: await systemPrompt(mode, q ? { question: q, labels } : undefined) });
   } catch (e) {
     return fail(e);
   }

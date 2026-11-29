@@ -46,5 +46,7 @@
   {"id": "Q23", "tag": "baseline (schema is enough)", "question": "Which alarms happened in batch B-0400?",
    "gold": "MATCH (b:Batch {id: 'B-0400'})-[:HAS_PHASE_RUN]->(:PhaseRun)<-[:DURING]-(a:Alarm) RETURN a.id AS alarm"},
   {"id": "Q24", "tag": "baseline (schema is enough)", "question": "How many batches followed each master recipe?",
-   "gold": "MATCH (b:Batch)-[:FOLLOWS]->(r:MasterRecipe) RETURN r.id AS recipe, count(b) AS batches"}
+   "gold": "MATCH (b:Batch)-[:FOLLOWS]->(r:MasterRecipe) RETURN r.id AS recipe, count(b) AS batches"},
+  {"id": "Q25", "tag": "vocabulary (ambiguous term)", "question": "Find all batches that have at least one alarm (deviation) recorded during any of their phase runs and list the batch IDs, their status, and the associated alarm messages",
+   "gold": "MATCH (b:Batch)-[:HAS_PHASE_RUN]->(:PhaseRun)<-[:DURING]-(a:Alarm) RETURN b.id AS batch, b.status AS status, collect(a.message) AS alarms"}
 ]
