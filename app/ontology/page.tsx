@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import build from "@/lib/generated/build.json";
 import { api, Cat, Code, ErrorNote, Explainer, Loading, PageHead, ResultTable, Section, Status, TechDetails, Term } from "@/components/ui";
+import { GraphView, type GraphData } from "@/components/GraphView";
+import { GRAPH_VIEWS } from "@/lib/graph-views";
 
 interface OntClass {
   name: string; neo4jLabel: string | null; en: string | null; de: string | null; synEn: string[]; synDe: string[];
@@ -14,6 +16,41 @@ interface OntClass {
 interface OntProperty { name: string; neo4jType: string; patterns: string[]; reading: string | null; impactDirection: string; domain: string | null; range: string | null }
 interface OntScheme { name: string; en: string | null; de: string | null; appliesTo: string | null; concepts: { notation: string; en: string | null; de: string | null; synEn: string[]; synDe: string[]; definition: string | null; requires: string | null }[] }
 interface Ontology { classes: OntClass[]; properties: OntProperty[]; schemes: OntScheme[]; contextChars: number }
+
+/** "See it in the graph": preset queries drawn as nodes and relationships, the way Neo4j Browser shows them. */
+function GraphTour() {
+  const [view, setView] = useState(GRAPH_VIEWS[0].id);
+  const [graphs, setGraphs] = useState<Record<string, GraphData>>({});
+  const [err, setErr] = useState<Record<string, string>>({});
+  const def = GRAPH_VIEWS.find((v) => v.id === view)!;
+
+  useEffect(() => {
+    if (graphs[view] || err[view]) return;
+    api<GraphData>(`/api/ontology/graph?view=${view}`)
+      .then((g) => setGraphs((x) => ({ ...x, [view]: g })))
+      .catch((e) => setErr((x) => ({ ...x, [view]: e.message })));
+  }, [view, graphs, err]);
+
+  return (
+    <>
+      <Section title="See it in the graph" text={<>The dictionary is stored as ordinary nodes and relationships in the same Neo4j database as the plant data. These pictures are live query results, drawn the way Neo4j Browser draws them.</>} />
+      <div className="card">
+        <div className="tabs">
+          {GRAPH_VIEWS.map((v) => <button key={v.id} className={view === v.id ? "on" : ""} onClick={() => setView(v.id)}>{v.tab}</button>)}
+        </div>
+        <h3 style={{ margin: "0 0 6px" }}>{def.title}</h3>
+        <ul className="graph-notice">{def.notice.map((t, i) => <li key={i}>{t}</li>)}</ul>
+        <ErrorNote error={err[view] ?? null} />
+        {!graphs[view] && !err[view] && <Loading text="Running the query…" />}
+        {graphs[view] && <GraphView key={view} data={graphs[view]} />}
+        <details className="more" style={{ marginTop: 10 }}>
+          <summary>The Cypher query (paste it into Neo4j Browser to get the same picture)</summary>
+          <Code>{def.cypher}</Code>
+        </details>
+      </div>
+    </>
+  );
+}
 
 function Tree({ classes, parent, sel, onSel }: { classes: OntClass[]; parent: string; sel: string; onSel: (n: string) => void }) {
   const kids = classes.filter((c) => c.parent === parent);
@@ -65,6 +102,7 @@ export default function OntologyPage() {
         outcome={<>It contains {build.labels.Class} kinds of thing, {build.labels.ObjectProperty} link types and {build.labels.Concept} codes, all stored in the same database as the plant data.</>}
       />
       <ErrorNote error={err} />
+      <GraphTour />
       {!o ? <Loading /> : (
         <>
           <div className="side">

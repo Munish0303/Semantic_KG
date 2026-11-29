@@ -110,7 +110,6 @@ export default function AskPage() {
     }
   };
 
-  const benchOf = (id: string, m: Mode) => (m === "ontology" ? best.o : best.s)?.results.find((x) => x.id === id)?.correct;
   const models = [...new Set(BENCH.runs.map((r) => r.model))];
 
   return (
@@ -162,7 +161,7 @@ export default function AskPage() {
 
       <div className="side">
         <div className="card qpicker">
-          <div className="card-head"><div><h2>Example questions</h2><p>Click one to run it. The two dots show last test result: <b>without</b> · <b>with</b> dictionary (<span className="pass">●</span> right, <span className="fail">●</span> wrong).</p></div></div>
+          <div className="card-head"><div><h2>Example questions</h2><p>Click one to run it.</p></div></div>
           {GROUPS.map((g) => {
             const qs = questions.filter((x) => g.test(x.tag));
             if (!qs.length) return null;
@@ -170,16 +169,11 @@ export default function AskPage() {
               <div key={g.title} className="qgroup">
                 <h4>{g.title}</h4>
                 <div className="stack" style={{ display: "grid", gap: 5 }}>
-                  {qs.map((x) => {
-                    const s = benchOf(x.id, "schema");
-                    const o = benchOf(x.id, "ontology");
-                    return (
-                      <button key={x.id} className={`qbtn ${active === x.id ? "on" : ""}`} disabled={busy} onClick={() => { setQ(x.question); run(x.question, x.id); }}>
-                        {x.question}
-                        {s !== undefined && <span className="res" title={`without dictionary: ${s ? "right" : "wrong"} · with: ${o ? "right" : "wrong"}`}><span className={s ? "pass" : "fail"}>●</span><span className={o ? "pass" : "fail"}>●</span></span>}
-                      </button>
-                    );
-                  })}
+                  {qs.map((x) => (
+                    <button key={x.id} className={`qbtn ${active === x.id ? "on" : ""}`} disabled={busy} onClick={() => { setQ(x.question); run(x.question, x.id); }}>
+                      {x.question}
+                    </button>
+                  ))}
                 </div>
               </div>
             );

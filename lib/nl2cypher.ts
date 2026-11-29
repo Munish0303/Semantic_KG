@@ -163,7 +163,8 @@ export async function ask(question: string, mode: Mode, model?: string): Promise
       const rows = (await read(cypher, {}, 15_000)).slice(0, 200);
       attempts.push({ cypher, rows: rows.length });
       if (rows.length || attempt === 1) {
-        const g = [
+        // Only the ontology mode saw the dictionary; in schema mode a match would be coincidence, not grounding.
+        const g = mode !== "ontology" ? [] : [
           ...ids.filter((i) => i.term !== i.value).map((i) => ({ term: i.term, concept: `${i.label}.${i.prop} = '${i.value}'` })),
           ...grounding(await getOntology(), question, cypher),
         ].slice(0, 8);

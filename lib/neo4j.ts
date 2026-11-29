@@ -68,6 +68,62 @@ export async function read(cypher: string, params: Record<string, unknown> = {},
   }
 }
 
+// ---- graph results (nodes + relationships, as Neo4j Browser draws them) ----------------------------
+export interface GraphNode { id: string; labels: string[]; props: Record<string, unknown> }
+export interface GraphRel { id: string; type: string; start: string; end: string; props: Record<string, unknown>; virtual?: boolean }
+export interface Graph { nodes: GraphNode[]; rels: GraphRel[] }
+
+/**
+ * Read-only query whose nodes, relationships and paths (anywhere in the result, also inside lists) are collected
+ * into one graph. A column named `virtual` may hold maps {from: node, to: node, type: string}: drawn as dashed
+ * links that are NOT stored in the database (joins the app makes by matching values).
+ */
+export async function readGraph(cypher: string, params: Record<string, unknown> = {}, timeoutMs = 15_000): Promise<Graph> {
+  const session = getDriver().session({ defaultAccessMode: neo4j.session.READ });
+  const nodes = new Map<string, GraphNode>();
+  const rels = new Map<string, GraphRel>();
+  type N = { elementId: string; labels: string[]; properties: Record<string, unknown> };
+  type R = { elementId: string; type: string; startNodeElementId: string; endNodeElementId: string; properties: Record<string, unknown> };
+  const addNode = (n: N) => { if (!nodes.has(n.elementId)) nodes.set(n.elementId, { id: n.elementId, labels: n.labels, props: plain(n.properties) as Record<string, unknown> }); };
+  const addRel = (r: R) => {
+    if (!rels.has(r.elementId)) rels.set(r.elementId, { id: r.elementId, type: r.type, start: r.startNodeElementId, end: r.endNodeElementId, props: plain(r.properties) as Record<string, unknown> });
+  };
+  const walk = (v: unknown): void => {
+    if (v === null || v === undefined) return;
+    if (isNode(v as never)) return addNode(v as N);
+    if (isRelationship(v as never)) return addRel(v as R);
+    if (isPath(v as never)) {
+      for (const s of (v as { segments: { start: N; relationship: R; end: N }[]; start: N }).segments) { addNode(s.start); addNode(s.end); addRel(s.relationship); }
+      addNode((v as { start: N }).start);
+      return;
+    }
+    if (Array.isArray(v)) return v.forEach(walk);
+    if (typeof v === "object" && !isInt(v)) Object.values(v as object).forEach(walk);
+  };
+  try {
+    const res = await session.executeRead((tx) => tx.run(cypher, params), { timeout: timeoutMs });
+    for (const rec of res.records) {
+      for (const key of rec.keys) {
+        const v = rec.get(key);
+        if (key !== "virtual") { walk(v); continue; }
+        for (const x of (Array.isArray(v) ? v : [v]) as { from?: N; to?: N; type?: string }[]) {
+          if (!x?.from || !x?.to || !isNode(x.from as never) || !isNode(x.to as never)) continue;
+          addNode(x.from); addNode(x.to);
+          const id = `v:${x.from.elementId}>${x.to.elementId}:${x.type}`;
+          if (!rels.has(id)) rels.set(id, { id, type: String(x.type ?? ""), start: x.from.elementId, end: x.to.elementId, props: {}, virtual: true });
+        }
+      }
+    }
+    return { nodes: [...nodes.values()], rels: [...rels.values()].filter((r) => nodes.has(r.start) && nodes.has(r.end)) };
+  } catch (e) {
+    const err = e as { code?: string; message?: string };
+    if (err.code?.startsWith("Neo.ClientError")) throw e;
+    throw new DbError(`Neo4j unavailable: ${err.message ?? e}`);
+  } finally {
+    await session.close();
+  }
+}
+
 // ---- guard for model-written Cypher -----------------------------------------------------------------
 // Keywords only, not property names: `pr.set` or `$create` are preceded by '.' or '$'.
 const WRITE = /(?<![.\w$`])(CREATE|MERGE|SET|DELETE|DETACH|REMOVE|DROP|LOAD\s+CSV|FOREACH|CALL|GRANT|REVOKE|DENY|ALTER|USE)\b/i;
