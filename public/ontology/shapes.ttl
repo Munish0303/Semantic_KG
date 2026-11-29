@@ -1,0 +1,160 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix neo:  <neo4j://graph.schema#> .
+@prefix s:    <http://example.org/plant/shapes#> .
+
+# =====================================================================================================
+# SHACL shapes for the plant knowledge graph, validated by n10s.validation.shacl.validate().
+#
+# n10s runs in "IGNORE" vocabulary mode, so shapes address the property graph directly:
+#   neo:ControlModule = Neo4j label, neo:HAS_TAG = relationship type, neo:limitHi = property.
+# rdfs:comment on each property shape is the human message the app shows (n10s returns its own generic text).
+#
+# SHACL core cannot compare values across nodes (e.g. setpoint vs equipment limit). Those checks are
+# Cypher rules in pipeline/rules.py and are labelled as rules, not shapes, in the app.
+# =====================================================================================================
+
+s:EquipmentShape a sh:NodeShape ;
+    sh:targetClass neo:Equipment ;
+    sh:property [ sh:path neo:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                  rdfs:comment "Every equipment node needs exactly one id." ] ;
+    sh:property [ sh:path neo:name ; sh:minCount 1 ;
+                  rdfs:comment "Every equipment node needs a name." ] ;
+    sh:property [ sh:path neo:level ; sh:minCount 1 ;
+                  sh:in ( "Enterprise" "Site" "Area" "ProcessCell" "Unit" "EquipmentModule" "ControlModule" ) ;
+                  rdfs:comment "level must be one of the seven ISA-88 physical-model levels." ] .
+
+s:UnitShape a sh:NodeShape ;
+    sh:targetClass neo:Unit ;
+    sh:property [ sh:path [ sh:inversePath neo:RESPONSIBLE_FOR ] ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  rdfs:comment "No role is responsible for this unit, so nobody would be asked to approve changes to it." ] ;
+    sh:property [ sh:path [ sh:inversePath neo:DESCRIBES ] ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  rdfs:comment "No document (e.g. P&ID) describes this unit." ] .
+
+s:EquipmentModuleShape a sh:NodeShape ;
+    sh:targetClass neo:EquipmentModule ;
+    sh:property [ sh:path neo:PROVIDES ; sh:minCount 1 ; sh:class neo:Capability ;
+                  rdfs:comment "An equipment module must provide at least one capability, otherwise no phase can be matched to it." ] .
+
+s:ControlModuleShape a sh:NodeShape ;
+    sh:targetClass neo:ControlModule ;
+    sh:property [ sh:path neo:HAS_TAG ; sh:minCount 1 ; sh:class neo:Tag ;
+                  rdfs:comment "A control module must publish at least one tag." ] ;
+    sh:property [ sh:path [ sh:inversePath neo:INSTALLED_AT ] ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  rdfs:comment "No serial-numbered device is registered in this position: a gap in the asset register (common for valves and motors)." ] ;
+    sh:property [ sh:path [ sh:inversePath neo:RESPONSIBLE_FOR ] ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  rdfs:comment "No E&I role is responsible for this control module." ] .
+
+s:TagShape a sh:NodeShape ;
+    sh:targetClass neo:Tag ;
+    sh:property [ sh:path neo:id ; sh:minCount 1 ; sh:pattern "^[A-Z]+[0-9]{3}\\.(PV|OUT|POS|SPEED)$" ;
+                  rdfs:comment "Tag id must look like <ControlModule>.<PV|OUT|POS|SPEED>, e.g. TT101.PV." ] ;
+    sh:property [ sh:path neo:engUnit ; sh:minCount 1 ; sh:in ( "degC" "bar" "kg/min" "%" "rpm" "-" ) ;
+                  rdfs:comment "Engineering unit must come from the unit list (degC, bar, kg/min, %, rpm, -)." ] ;
+    sh:property [ sh:path neo:datatype ; sh:minCount 1 ; sh:in ( "float64" "int64" "bool" ) ;
+                  rdfs:comment "datatype must be float64, int64 or bool." ] ;
+    sh:property [ sh:path neo:topic ; sh:minCount 1 ; sh:pattern "^givaudan/dortmund/production/.*$" ;
+                  rdfs:comment "The UNS topic must start with the site's namespace." ] ;
+    sh:property [ sh:path neo:timeSeriesStore ; sh:minCount 1 ;
+                  rdfs:comment "Every tag must reference its time-series store (raw values are not in the graph, ADR-0001)." ] .
+
+s:PhysicalDeviceShape a sh:NodeShape ;
+    sh:targetClass neo:PhysicalDevice ;
+    sh:property [ sh:path neo:serial ; sh:minCount 1 ; sh:pattern "^SN-[A-Z]{2}-[0-9]{5}$" ;
+                  rdfs:comment "Serial number must look like SN-XX-12345." ] ;
+    sh:property [ sh:path neo:OF_MODEL ; sh:minCount 1 ; sh:maxCount 1 ; sh:class neo:DeviceModel ;
+                  rdfs:comment "A device must reference exactly one device model." ] ;
+    sh:property [ sh:path neo:INSTALLED_AT ; sh:minCount 1 ; sh:class neo:ControlModule ;
+                  rdfs:comment "A device must have an installation history." ] .
+
+s:DeviceModelShape a sh:NodeShape ;
+    sh:targetClass neo:DeviceModel ;
+    sh:property [ sh:path neo:lifecycle ; sh:minCount 1 ; sh:in ( "active" "discontinued" ) ;
+                  rdfs:comment "lifecycle must be active or discontinued." ] ;
+    sh:property [ sh:path neo:calibrationIntervalMonths ; sh:minCount 1 ; sh:minInclusive 1 ;
+                  rdfs:comment "A calibration interval of at least one month is required." ] .
+
+s:MasterRecipeShape a sh:NodeShape ;
+    sh:targetClass neo:MasterRecipe ;
+    sh:property [ sh:path neo:MAKES ; sh:minCount 1 ; sh:maxCount 1 ; sh:class neo:Material ;
+                  rdfs:comment "A master recipe makes exactly one material." ] ;
+    sh:property [ sh:path neo:HAS_UNIT_PROCEDURE ; sh:minCount 1 ;
+                  rdfs:comment "A master recipe needs at least one unit procedure." ] ;
+    sh:property [ sh:path [ sh:inversePath neo:DESCRIBES ] ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  rdfs:comment "No SOP / batch instruction describes this recipe." ] .
+
+s:PhaseShape a sh:NodeShape ;
+    sh:targetClass neo:Phase ;
+    sh:property [ sh:path neo:type ; sh:minCount 1 ; sh:in ( "DOSE" "HEAT" "HOLD" "AGITATE" "COOL" "MIX" "TRANSFER" ) ;
+                  rdfs:comment "Phase type must come from the PhaseType vocabulary." ] ;
+    sh:property [ sh:path neo:RUNS_ON ; sh:minCount 1 ; sh:maxCount 1 ; sh:class neo:EquipmentModule ;
+                  rdfs:comment "A phase runs on exactly one equipment module." ] ;
+    sh:property [ sh:path neo:REQUIRES ; sh:minCount 1 ; sh:maxCount 1 ; sh:class neo:Capability ;
+                  rdfs:comment "A phase requires exactly one capability (derived from its type)." ] ;
+    sh:property [ sh:path neo:durationMin ; sh:minCount 1 ; sh:minInclusive 1 ;
+                  rdfs:comment "Planned duration must be at least one minute." ] .
+
+s:BatchShape a sh:NodeShape ;
+    sh:targetClass neo:Batch ;
+    sh:property [ sh:path neo:id ; sh:minCount 1 ; sh:pattern "^B-[0-9]{4}$" ;
+                  rdfs:comment "Batch id must look like B-0412." ] ;
+    sh:property [ sh:path neo:status ; sh:minCount 1 ; sh:in ( "COMPLETE" "COMPLETE_WITH_DEVIATION" "RUNNING" ) ;
+                  rdfs:comment "Batch status must come from the BatchStatus vocabulary." ] ;
+    sh:property [ sh:path neo:FOLLOWS ; sh:minCount 1 ; sh:maxCount 1 ; sh:class neo:MasterRecipe ;
+                  rdfs:comment "A batch follows exactly one master recipe." ] ;
+    sh:property [ sh:path neo:PRODUCED ; sh:minCount 1 ;
+                  rdfs:comment "A completed batch must have produced a lot." ] .
+
+s:PhaseRunShape a sh:NodeShape ;
+    sh:targetClass neo:PhaseRun ;
+    sh:property [ sh:path neo:INSTANCE_OF ; sh:minCount 1 ; sh:maxCount 1 ; sh:class neo:Phase ;
+                  rdfs:comment "A phase run is an instance of exactly one recipe phase." ] ;
+    sh:property [ sh:path neo:EXECUTED_ON ; sh:minCount 1 ; sh:maxCount 1 ; sh:class neo:EquipmentModule ;
+                  rdfs:comment "A phase run executed on exactly one equipment module." ] ;
+    sh:property [ sh:path neo:end ; sh:minCount 1 ; sh:severity sh:Warning ;
+                  rdfs:comment "Phase run has no end time." ] .
+
+s:MaterialShape a sh:NodeShape ;
+    sh:targetClass neo:Material ;
+    sh:property [ sh:path neo:id ; sh:minCount 1 ; sh:pattern "^(RM|IM|FG)-.*$" ;
+                  rdfs:comment "Material id must start with RM- (raw), IM- (intermediate) or FG- (finished good)." ] .
+
+s:MaterialLotShape a sh:NodeShape ;
+    sh:targetClass neo:MaterialLot ;
+    sh:property [ sh:path neo:OF_MATERIAL ; sh:minCount 1 ; sh:maxCount 1 ; sh:class neo:Material ;
+                  rdfs:comment "A lot is a quantity of exactly one material." ] .
+
+s:AlarmShape a sh:NodeShape ;
+    sh:targetClass neo:Alarm ;
+    sh:property [ sh:path neo:level ; sh:minCount 1 ; sh:in ( "LO" "HI" "HIHI" ) ;
+                  rdfs:comment "Alarm level must come from the AlarmLevel vocabulary." ] ;
+    sh:property [ sh:path neo:severity ; sh:minCount 1 ; sh:in ( "WARNING" "CRITICAL" ) ;
+                  rdfs:comment "Alarm severity must be WARNING or CRITICAL." ] ;
+    sh:property [ sh:path neo:RAISED_BY ; sh:minCount 1 ; sh:maxCount 1 ; sh:class neo:ControlModule ;
+                  rdfs:comment "An alarm is raised by exactly one control module." ] ;
+    sh:property [ sh:path neo:DURING ; sh:maxCount 1 ; sh:class neo:PhaseRun ;
+                  rdfs:comment "An alarm belongs to at most one phase run." ] .
+
+s:WorkOrderShape a sh:NodeShape ;
+    sh:targetClass neo:WorkOrder ;
+    sh:property [ sh:path neo:failureCode ; sh:minCount 1 ; sh:in ( "DRIFT" "NFF" "MECH" "PM" ) ;
+                  rdfs:comment "Failure code must come from the FailureCode vocabulary." ] ;
+    sh:property [ sh:path neo:ON ; sh:minCount 1 ; sh:maxCount 1 ; sh:class neo:ControlModule ;
+                  rdfs:comment "A work order is carried out on exactly one control module." ] ;
+    sh:property [ sh:path neo:alarmRef ; sh:minLength 1 ; sh:severity sh:Info ;
+                  rdfs:comment "alarmRef holds an empty string instead of being absent: an artefact of the CMMS CSV export. Store no property when there is no alarm." ] .
+
+s:RoleShape a sh:NodeShape ;
+    sh:targetClass neo:Role ;
+    sh:property [ sh:path neo:RESPONSIBLE_FOR ; sh:minCount 1 ;
+                  rdfs:comment "A role must be responsible for at least one object." ] .
+
+s:DocumentShape a sh:NodeShape ;
+    sh:targetClass neo:Document ;
+    sh:property [ sh:path neo:docType ; sh:minCount 1 ; sh:in ( "P&ID" "SOP" "CalibrationProcedure" "AlarmResponse" "HAZOP" ) ;
+                  rdfs:comment "docType must be P&ID, SOP, CalibrationProcedure, AlarmResponse or HAZOP." ] ;
+    sh:property [ sh:path neo:revision ; sh:minCount 1 ;
+                  rdfs:comment "A controlled document needs a revision." ] ;
+    sh:property [ sh:path neo:DESCRIBES ; sh:minCount 1 ;
+                  rdfs:comment "A document must describe at least one plant object." ] .

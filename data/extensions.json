@@ -1,0 +1,53 @@
+{
+  "_comment": "Simulated extension data added for the semantic-layer project. The base graph (data/graph.json) is the unchanged 30-batch ISA-88 graph of the earlier prototype.",
+  "deviceModels": [
+    {"id": "TX-200", "name": "TX-200 temperature transmitter", "deviceType": "Temperature transmitter", "measuringRangeMin": -50, "measuringRangeMax": 150, "engUnit": "degC", "accuracy": "+/-0.5 K", "calibrationIntervalMonths": 12, "lifecycle": "discontinued", "successor": "TX-210"},
+    {"id": "TX-210", "name": "TX-210 temperature transmitter", "deviceType": "Temperature transmitter", "measuringRangeMin": -50, "measuringRangeMax": 200, "engUnit": "degC", "accuracy": "+/-0.2 K", "calibrationIntervalMonths": 24, "lifecycle": "active"},
+    {"id": "TX-310", "name": "TX-310 temperature transmitter", "deviceType": "Temperature transmitter", "measuringRangeMin": -20, "measuringRangeMax": 60, "engUnit": "degC", "accuracy": "+/-0.1 K", "calibrationIntervalMonths": 24, "lifecycle": "active"},
+    {"id": "PX-50", "name": "PX-50 pressure transmitter", "deviceType": "Pressure transmitter", "measuringRangeMin": 0, "measuringRangeMax": 10, "engUnit": "bar", "accuracy": "+/-0.1 %", "calibrationIntervalMonths": 24, "lifecycle": "active"},
+    {"id": "FM-80", "name": "FM-80 Coriolis flow meter", "deviceType": "Flow meter", "measuringRangeMin": 0, "measuringRangeMax": 100, "engUnit": "kg/min", "accuracy": "+/-0.15 %", "calibrationIntervalMonths": 36, "lifecycle": "active"},
+    {"id": "LR-30", "name": "LR-30 radar level transmitter", "deviceType": "Level transmitter", "measuringRangeMin": 0, "measuringRangeMax": 100, "engUnit": "%", "accuracy": "+/-2 mm", "calibrationIntervalMonths": 36, "lifecycle": "active"}
+  ],
+  "roles": [
+    {"id": "ROLE-PE-REACT", "name": "Process engineer, Reaction (R-101)", "function": "Process engineering", "responsibleFor": ["Equipment:R101", "MasterRecipe:MR-CB"]},
+    {"id": "ROLE-PE-BLEND", "name": "Process engineer, Blending and Storage", "function": "Process engineering", "responsibleFor": ["Equipment:M201", "Equipment:T301", "MasterRecipe:MR-LC"]},
+    {"id": "ROLE-EI", "name": "E&I engineer (instrumentation)", "function": "Electrical, instrumentation and control", "responsibleFor": ["Equipment:TT101", "Equipment:TV101", "Equipment:PT102", "Equipment:FT103", "Equipment:XV104", "Equipment:M105", "Equipment:FT201", "Equipment:XV202", "Equipment:M203", "Equipment:TT204", "Equipment:LT301", "Equipment:TT301", "Equipment:XV302"]},
+    {"id": "ROLE-AUTO", "name": "Automation engineer (batch control)", "function": "Automation", "responsibleFor": ["MasterRecipe:MR-CB", "MasterRecipe:MR-LC"]},
+    {"id": "ROLE-MAINT", "name": "Maintenance planner, Compounding", "function": "Maintenance", "responsibleFor": ["Equipment:PC01"]},
+    {"id": "ROLE-PROD", "name": "Production manager, Compounding", "function": "Production", "responsibleFor": ["Equipment:PC01"]},
+    {"id": "ROLE-QA", "name": "Quality assurance (batch release)", "function": "Quality", "responsibleFor": ["Material:IM-CITRUS-BASE", "Material:FG-LEMON-COMPOUND"]}
+  ],
+  "documents": [
+    {"id": "DOC-PID-R101", "title": "P&ID Reactor R-101", "docType": "P&ID", "revision": "C", "describes": ["Equipment:R101"]},
+    {"id": "DOC-PID-M201", "title": "P&ID Mixer M-201", "docType": "P&ID", "revision": "B", "describes": ["Equipment:M201"]},
+    {"id": "DOC-PID-T301", "title": "P&ID Storage Tank T-301", "docType": "P&ID", "revision": "A", "describes": ["Equipment:T301"]},
+    {"id": "DOC-HAZOP-PC01", "title": "HAZOP study, process cell Compounding", "docType": "HAZOP", "revision": "2", "describes": ["Equipment:PC01"]},
+    {"id": "DOC-SOP-MR-CB", "title": "Batch instruction Citrus Base", "docType": "SOP", "revision": "3.1", "describes": ["MasterRecipe:MR-CB"]},
+    {"id": "DOC-SOP-MR-LC", "title": "Batch instruction Lemon Compound", "docType": "SOP", "revision": "1.2", "describes": ["MasterRecipe:MR-LC"]},
+    {"id": "DOC-CAL-TEMP", "title": "Calibration procedure, temperature transmitters", "docType": "CalibrationProcedure", "revision": "5", "describes": ["DeviceModel:TX-200", "DeviceModel:TX-210", "DeviceModel:TX-310"]},
+    {"id": "DOC-CAL-FLOW", "title": "Calibration procedure, Coriolis flow meters", "docType": "CalibrationProcedure", "revision": "2", "describes": ["DeviceModel:FM-80"]},
+    {"id": "DOC-ARP-TT101", "title": "Alarm response: R-101 high temperature", "docType": "AlarmResponse", "revision": "4", "describes": ["Tag:TT101.PV"]},
+    {"id": "DOC-ARP-PT102", "title": "Alarm response: R-101 high pressure", "docType": "AlarmResponse", "revision": "2", "describes": ["Tag:PT102.PV"]},
+    {"id": "DOC-ARP-TT204", "title": "Alarm response: M-201 product temperature", "docType": "AlarmResponse", "revision": "1", "describes": ["Tag:TT204.PV"]},
+    {"id": "DOC-ARP-LT301", "title": "Alarm response: T-301 high level", "docType": "AlarmResponse", "revision": "3", "describes": ["Tag:LT301.PV"]}
+  ],
+  "provides": [
+    {"em": "R101-DOSE", "capability": "Dosing", "props": {"maxAmountKg": 1500}},
+    {"em": "R101-TEMP", "capability": "Heating", "props": {"maxTemperatureC": 120}},
+    {"em": "R101-TEMP", "capability": "TemperatureHolding", "props": {"maxTemperatureC": 120}},
+    {"em": "R101-TEMP", "capability": "Cooling", "props": {"minTemperatureC": 15}},
+    {"em": "R101-AGIT", "capability": "Agitation", "props": {"maxSpeedRpm": 150}},
+    {"em": "M201-DOSE", "capability": "Dosing", "props": {"maxAmountKg": 1000}},
+    {"em": "M201-AGIT", "capability": "HighShearMixing", "props": {"maxSpeedRpm": 400}},
+    {"em": "T301-FILL", "capability": "Transfer", "props": {"maxAmountKg": 1200}},
+    {"em": "T301-FILL", "capability": "Storage", "props": {"maxAmountKg": 1200}}
+  ],
+  "usesMaterial": [
+    {"phase": "MR-CB.PH-DOSE", "material": "RM-LIMONENE", "qtyKg": 700},
+    {"phase": "MR-CB.PH-DOSE", "material": "RM-CITRAL", "qtyKg": 150},
+    {"phase": "MR-CB.PH-DOSE", "material": "RM-ETHANOL", "qtyKg": 150},
+    {"phase": "MR-LC.PH-DOSE", "material": "IM-CITRUS-BASE", "qtyKg": 500},
+    {"phase": "MR-LC.PH-DOSE", "material": "RM-ETHANOL", "qtyKg": 300},
+    {"phase": "MR-LC.PH-DOSE", "material": "RM-TERPINEOL", "qtyKg": 50}
+  ]
+}

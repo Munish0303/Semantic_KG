@@ -1,0 +1,300 @@
+{
+ "builtAt": "2026-11-29T14:14:47+00:00",
+ "neo4j": "5.26.0",
+ "n10s": "5.26.0",
+ "base": {
+  "nodes": 267,
+  "relationships": 880
+ },
+ "labels": {
+  "Alarm": 5,
+  "AnnotationProperty": 20,
+  "Area": 1,
+  "Batch": 30,
+  "Capability": 12,
+  "Class": 39,
+  "Concept": 21,
+  "ConceptScheme": 6,
+  "ControlModule": 13,
+  "DeviceModel": 6,
+  "Document": 12,
+  "Enterprise": 1,
+  "Equipment": 26,
+  "EquipmentModule": 6,
+  "MasterRecipe": 2,
+  "Material": 6,
+  "MaterialLot": 45,
+  "ObjectProperty": 30,
+  "Ontology": 1,
+  "Operation": 6,
+  "Phase": 8,
+  "PhaseRun": 110,
+  "PhysicalDevice": 8,
+  "ProcessCell": 1,
+  "Resource": 117,
+  "Role": 7,
+  "Site": 1,
+  "Tag": 13,
+  "Unit": 3,
+  "UnitProcedure": 3,
+  "Violation": 10,
+  "WorkOrder": 5
+ },
+ "relationships": {
+  "CONSUMED": 90,
+  "CONTAINS": 25,
+  "DESCRIBES": 14,
+  "DURING": 5,
+  "EXECUTED_ON": 110,
+  "FOCUS_NODE": 10,
+  "FOLLOWS": 30,
+  "HAS_OPERATION": 6,
+  "HAS_PHASE": 8,
+  "HAS_PHASE_RUN": 110,
+  "HAS_TAG": 13,
+  "HAS_UNIT_PROCEDURE": 3,
+  "INSTALLED": 1,
+  "INSTALLED_AT": 8,
+  "INSTANCE_OF": 110,
+  "MAKES": 2,
+  "MEASURED": 260,
+  "OF_MATERIAL": 45,
+  "OF_MODEL": 8,
+  "ON": 5,
+  "PRODUCED": 30,
+  "PROVIDES": 9,
+  "RAISED_BY": 5,
+  "REMOVED": 1,
+  "REQUIRES": 8,
+  "RESPONSIBLE_FOR": 24,
+  "RUNS_ON": 11,
+  "TRIGGERED_BY": 2,
+  "USES_MATERIAL": 6,
+  "domain": 28,
+  "inScheme": 21,
+  "range": 25,
+  "requiresCapability": 7,
+  "subClassOf": 38
+ },
+ "ontology": {
+  "triplesLoaded": 964
+ },
+ "inference": [
+  {
+   "title": "Nodes of an abstract class: every ProceduralElement (no such label exists in the data)",
+   "cypher": "CALL n10s.inference.nodesLabelled('ProceduralElement', {catLabel: 'Class', catNameProp: 'name', subCatRel: 'subClassOf'}) YIELD node RETURN [l IN labels(node) WHERE NOT l IN ['_Data', 'Equipment']][0] AS label, count(*) AS nodes ORDER BY label",
+   "rows": [
+    {
+     "label": "MasterRecipe",
+     "nodes": 2
+    },
+    {
+     "label": "Operation",
+     "nodes": 6
+    },
+    {
+     "label": "Phase",
+     "nodes": 8
+    },
+    {
+     "label": "UnitProcedure",
+     "nodes": 3
+    }
+   ]
+  },
+  {
+   "title": "Equipment modules that can mix (provide MixingCapability or any subclass)",
+   "cypher": "MATCH (c:Class {name: 'MixingCapability'}) CALL n10s.inference.nodesInCategory(c, {inCatRel: 'PROVIDES', subCatRel: 'subClassOf'}) YIELD node RETURN node.id AS equipment_module ORDER BY equipment_module",
+   "rows": [
+    {
+     "equipment_module": "M201-AGIT"
+    },
+    {
+     "equipment_module": "R101-AGIT"
+    }
+   ]
+  },
+  {
+   "title": "Equipment modules for thermal processing (ThermalCapability and subclasses)",
+   "cypher": "MATCH (c:Class {name: 'ThermalCapability'}) CALL n10s.inference.nodesInCategory(c, {inCatRel: 'PROVIDES', subCatRel: 'subClassOf'}) YIELD node RETURN DISTINCT node.id AS equipment_module ORDER BY equipment_module",
+   "rows": [
+    {
+     "equipment_module": "R101-TEMP"
+    }
+   ]
+  },
+  {
+   "title": "Equipment modules that can homogenise (HighShearMixing only: the reactor's agitator does NOT qualify)",
+   "cypher": "MATCH (c:Class {name: 'HighShearMixing'}) CALL n10s.inference.nodesInCategory(c, {inCatRel: 'PROVIDES', subCatRel: 'subClassOf'}) YIELD node RETURN node.id AS equipment_module ORDER BY equipment_module",
+   "rows": [
+    {
+     "equipment_module": "M201-AGIT"
+    }
+   ]
+  }
+ ],
+ "shacl": {
+  "constraints": 89,
+  "findings": 9
+ },
+ "rules": [
+  {
+   "id": "R1",
+   "title": "Discontinued device model still installed",
+   "findings": 1
+  },
+  {
+   "id": "R2",
+   "title": "Device measuring range does not cover the tag's alarm limits",
+   "findings": 0
+  },
+  {
+   "id": "R3",
+   "title": "Phase setpoint not covered by the capability of its equipment module",
+   "findings": 0
+  },
+  {
+   "id": "R4",
+   "title": "High-high alarm not classified as critical",
+   "findings": 0
+  },
+  {
+   "id": "R5",
+   "title": "Tag limits in the wrong order",
+   "findings": 0
+  }
+ ],
+ "findings": [
+  {
+   "source": "SHACL",
+   "shape": "ControlModule.INSTALLED_AT",
+   "constraint": "MinCount",
+   "severity": "Warning",
+   "focus": "http://example.org/plant/data/Equipment/TV101",
+   "nodeType": "ControlModule",
+   "path": "INSTALLED_AT",
+   "offendingValue": null,
+   "message": "No serial-numbered device is registered in this position: a gap in the asset register (common for valves and motors).",
+   "n10sMessage": "incoming cardinality (0) is outside the defined min-max limits",
+   "id": "V-006"
+  },
+  {
+   "source": "SHACL",
+   "shape": "ControlModule.INSTALLED_AT",
+   "constraint": "MinCount",
+   "severity": "Warning",
+   "focus": "http://example.org/plant/data/Equipment/XV104",
+   "nodeType": "ControlModule",
+   "path": "INSTALLED_AT",
+   "offendingValue": null,
+   "message": "No serial-numbered device is registered in this position: a gap in the asset register (common for valves and motors).",
+   "n10sMessage": "incoming cardinality (0) is outside the defined min-max limits",
+   "id": "V-007"
+  },
+  {
+   "source": "SHACL",
+   "shape": "ControlModule.INSTALLED_AT",
+   "constraint": "MinCount",
+   "severity": "Warning",
+   "focus": "http://example.org/plant/data/Equipment/M105",
+   "nodeType": "ControlModule",
+   "path": "INSTALLED_AT",
+   "offendingValue": null,
+   "message": "No serial-numbered device is registered in this position: a gap in the asset register (common for valves and motors).",
+   "n10sMessage": "incoming cardinality (0) is outside the defined min-max limits",
+   "id": "V-004"
+  },
+  {
+   "source": "SHACL",
+   "shape": "ControlModule.INSTALLED_AT",
+   "constraint": "MinCount",
+   "severity": "Warning",
+   "focus": "http://example.org/plant/data/Equipment/XV202",
+   "nodeType": "ControlModule",
+   "path": "INSTALLED_AT",
+   "offendingValue": null,
+   "message": "No serial-numbered device is registered in this position: a gap in the asset register (common for valves and motors).",
+   "n10sMessage": "incoming cardinality (0) is outside the defined min-max limits",
+   "id": "V-008"
+  },
+  {
+   "source": "SHACL",
+   "shape": "ControlModule.INSTALLED_AT",
+   "constraint": "MinCount",
+   "severity": "Warning",
+   "focus": "http://example.org/plant/data/Equipment/M203",
+   "nodeType": "ControlModule",
+   "path": "INSTALLED_AT",
+   "offendingValue": null,
+   "message": "No serial-numbered device is registered in this position: a gap in the asset register (common for valves and motors).",
+   "n10sMessage": "incoming cardinality (0) is outside the defined min-max limits",
+   "id": "V-005"
+  },
+  {
+   "source": "SHACL",
+   "shape": "ControlModule.INSTALLED_AT",
+   "constraint": "MinCount",
+   "severity": "Warning",
+   "focus": "http://example.org/plant/data/Equipment/XV302",
+   "nodeType": "ControlModule",
+   "path": "INSTALLED_AT",
+   "offendingValue": null,
+   "message": "No serial-numbered device is registered in this position: a gap in the asset register (common for valves and motors).",
+   "n10sMessage": "incoming cardinality (0) is outside the defined min-max limits",
+   "id": "V-009"
+  },
+  {
+   "source": "SHACL",
+   "shape": "WorkOrder.alarmRef",
+   "constraint": "MinLength",
+   "severity": "Info",
+   "focus": "http://example.org/plant/data/WorkOrder/WO-76120",
+   "nodeType": "WorkOrder",
+   "path": "alarmRef",
+   "offendingValue": "",
+   "message": "alarmRef holds an empty string instead of being absent: an artefact of the CMMS CSV export. Store no property when there is no alarm.",
+   "n10sMessage": "",
+   "id": "V-001"
+  },
+  {
+   "source": "SHACL",
+   "shape": "WorkOrder.alarmRef",
+   "constraint": "MinLength",
+   "severity": "Info",
+   "focus": "http://example.org/plant/data/WorkOrder/WO-76544",
+   "nodeType": "WorkOrder",
+   "path": "alarmRef",
+   "offendingValue": "",
+   "message": "alarmRef holds an empty string instead of being absent: an artefact of the CMMS CSV export. Store no property when there is no alarm.",
+   "n10sMessage": "",
+   "id": "V-002"
+  },
+  {
+   "source": "SHACL",
+   "shape": "WorkOrder.alarmRef",
+   "constraint": "MinLength",
+   "severity": "Info",
+   "focus": "http://example.org/plant/data/WorkOrder/WO-76701",
+   "nodeType": "WorkOrder",
+   "path": "alarmRef",
+   "offendingValue": "",
+   "message": "alarmRef holds an empty string instead of being absent: an artefact of the CMMS CSV export. Store no property when there is no alarm.",
+   "n10sMessage": "",
+   "id": "V-003"
+  },
+  {
+   "source": "Rule",
+   "shape": "R1",
+   "constraint": "Discontinued device model still installed",
+   "severity": "Warning",
+   "focus": "http://example.org/plant/data/Equipment/TT301",
+   "nodeType": "ControlModule",
+   "path": null,
+   "offendingValue": null,
+   "message": "Device SN-TT-48377 (model TX-200, discontinued; successor TX-210) is still installed in TT301.",
+   "n10sMessage": null,
+   "id": "V-010"
+  }
+ ],
+ "rdfExportTriples": 3130
+}

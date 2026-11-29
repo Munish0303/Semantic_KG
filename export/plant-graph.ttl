@@ -1,0 +1,3425 @@
+@prefix neo: <neo4j://graph.schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/plant/data/Alarm/ALM.B-0400.TT101.PV.HI.1> a neo:Alarm,
+        neo:_Data ;
+    neo:DURING <http://example.org/plant/data/PhaseRun/B-0400.PH-HOLD> ;
+    neo:RAISED_BY <http://example.org/plant/data/Equipment/TT101> ;
+    neo:_key "Alarm:ALM.B-0400.TT101.PV.HI.1"^^xsd:string ;
+    neo:id "ALM.B-0400.TT101.PV.HI.1"^^xsd:string ;
+    neo:level "HI"^^xsd:string ;
+    neo:limit "90"^^xsd:long ;
+    neo:message "TT101.PV HI (91.0 vs limit 90)"^^xsd:string ;
+    neo:severity "WARNING"^^xsd:string ;
+    neo:tagId "TT101.PV"^^xsd:string ;
+    neo:time "2026-10-10T09:17:00+00:00"^^xsd:dateTime ;
+    neo:value 9.105e+01 .
+
+<http://example.org/plant/data/Alarm/ALM.B-0402.FT201.PV.LO.1> a neo:Alarm,
+        neo:_Data ;
+    neo:DURING <http://example.org/plant/data/PhaseRun/B-0402.PH-DOSE> ;
+    neo:RAISED_BY <http://example.org/plant/data/Equipment/FT201> ;
+    neo:_key "Alarm:ALM.B-0402.FT201.PV.LO.1"^^xsd:string ;
+    neo:id "ALM.B-0402.FT201.PV.LO.1"^^xsd:string ;
+    neo:level "LO"^^xsd:string ;
+    neo:limit "20"^^xsd:long ;
+    neo:message "FT201.PV LO (14.2 vs limit 20)"^^xsd:string ;
+    neo:severity "WARNING"^^xsd:string ;
+    neo:tagId "FT201.PV"^^xsd:string ;
+    neo:time "2026-10-12T06:35:00+00:00"^^xsd:dateTime ;
+    neo:value 1.423e+01 .
+
+<http://example.org/plant/data/Alarm/ALM.B-0412.TT101.PV.HI.1> a neo:Alarm,
+        neo:_Data ;
+    neo:DURING <http://example.org/plant/data/PhaseRun/B-0412.PH-HOLD> ;
+    neo:RAISED_BY <http://example.org/plant/data/Equipment/TT101> ;
+    neo:_key "Alarm:ALM.B-0412.TT101.PV.HI.1"^^xsd:string ;
+    neo:id "ALM.B-0412.TT101.PV.HI.1"^^xsd:string ;
+    neo:level "HI"^^xsd:string ;
+    neo:limit "90"^^xsd:long ;
+    neo:message "TT101.PV HI (90.9 vs limit 90)"^^xsd:string ;
+    neo:severity "WARNING"^^xsd:string ;
+    neo:tagId "TT101.PV"^^xsd:string ;
+    neo:time "2026-10-22T09:29:00+00:00"^^xsd:dateTime ;
+    neo:value 9.088e+01 .
+
+<http://example.org/plant/data/Batch/B-0391> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/RL-CIT-3100>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4265>,
+        <http://example.org/plant/data/MaterialLot/RL-LIM-2600> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-CB> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0391.PH-AGIT>,
+        <http://example.org/plant/data/PhaseRun/B-0391.PH-COOL>,
+        <http://example.org/plant/data/PhaseRun/B-0391.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0391.PH-HEAT>,
+        <http://example.org/plant/data/PhaseRun/B-0391.PH-HOLD> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-CB-0391> ;
+    neo:_key "Batch:B-0391"^^xsd:string ;
+    neo:end "2026-10-01T10:54:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0391"^^xsd:string ;
+    neo:start "2026-10-01T07:09:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0392> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0391>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4265>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5049> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0392.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0392.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0392.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0392> ;
+    neo:_key "Batch:B-0392"^^xsd:string ;
+    neo:end "2026-10-02T09:09:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0392"^^xsd:string ;
+    neo:start "2026-10-02T07:19:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0393> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0391>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4265>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5049> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0393.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0393.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0393.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0393> ;
+    neo:_key "Batch:B-0393"^^xsd:string ;
+    neo:end "2026-10-03T08:57:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0393"^^xsd:string ;
+    neo:start "2026-10-03T07:07:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0394> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/RL-CIT-3100>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4265>,
+        <http://example.org/plant/data/MaterialLot/RL-LIM-2600> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-CB> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0394.PH-AGIT>,
+        <http://example.org/plant/data/PhaseRun/B-0394.PH-COOL>,
+        <http://example.org/plant/data/PhaseRun/B-0394.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0394.PH-HEAT>,
+        <http://example.org/plant/data/PhaseRun/B-0394.PH-HOLD> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-CB-0394> ;
+    neo:_key "Batch:B-0394"^^xsd:string ;
+    neo:end "2026-10-04T10:32:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0394"^^xsd:string ;
+    neo:start "2026-10-04T06:47:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0395> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0394>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4265>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5049> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0395.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0395.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0395.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0395> ;
+    neo:_key "Batch:B-0395"^^xsd:string ;
+    neo:end "2026-10-05T08:32:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0395"^^xsd:string ;
+    neo:start "2026-10-05T06:42:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0396> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0394>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4266>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5049> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0396.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0396.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0396.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0396> ;
+    neo:_key "Batch:B-0396"^^xsd:string ;
+    neo:end "2026-10-06T09:20:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0396"^^xsd:string ;
+    neo:start "2026-10-06T07:30:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0397> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/RL-CIT-3100>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4266>,
+        <http://example.org/plant/data/MaterialLot/RL-LIM-2600> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-CB> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0397.PH-AGIT>,
+        <http://example.org/plant/data/PhaseRun/B-0397.PH-COOL>,
+        <http://example.org/plant/data/PhaseRun/B-0397.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0397.PH-HEAT>,
+        <http://example.org/plant/data/PhaseRun/B-0397.PH-HOLD> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-CB-0397> ;
+    neo:_key "Batch:B-0397"^^xsd:string ;
+    neo:end "2026-10-07T09:49:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0397"^^xsd:string ;
+    neo:start "2026-10-07T06:04:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0398> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0397>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4266>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5049> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0398.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0398.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0398.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0398> ;
+    neo:_key "Batch:B-0398"^^xsd:string ;
+    neo:end "2026-10-08T08:49:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0398"^^xsd:string ;
+    neo:start "2026-10-08T06:59:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0399> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0397>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4266>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5049> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0399.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0399.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0399.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0399> ;
+    neo:_key "Batch:B-0399"^^xsd:string ;
+    neo:end "2026-10-09T09:13:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0399"^^xsd:string ;
+    neo:start "2026-10-09T07:23:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0400> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/RL-CIT-3100>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4266>,
+        <http://example.org/plant/data/MaterialLot/RL-LIM-2600> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-CB> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0400.PH-AGIT>,
+        <http://example.org/plant/data/PhaseRun/B-0400.PH-COOL>,
+        <http://example.org/plant/data/PhaseRun/B-0400.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0400.PH-HEAT>,
+        <http://example.org/plant/data/PhaseRun/B-0400.PH-HOLD> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-CB-0400> ;
+    neo:_key "Batch:B-0400"^^xsd:string ;
+    neo:end "2026-10-10T10:53:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0400"^^xsd:string ;
+    neo:start "2026-10-10T07:08:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0401> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0400>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4266>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5050> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0401.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0401.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0401.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0401> ;
+    neo:_key "Batch:B-0401"^^xsd:string ;
+    neo:end "2026-10-11T08:42:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0401"^^xsd:string ;
+    neo:start "2026-10-11T06:52:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0402> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0400>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4267>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5050> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0402.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0402.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0402.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0402> ;
+    neo:_key "Batch:B-0402"^^xsd:string ;
+    neo:end "2026-10-12T08:18:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0402"^^xsd:string ;
+    neo:start "2026-10-12T06:28:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0403> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/RL-CIT-3100>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4267>,
+        <http://example.org/plant/data/MaterialLot/RL-LIM-2601> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-CB> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0403.PH-AGIT>,
+        <http://example.org/plant/data/PhaseRun/B-0403.PH-COOL>,
+        <http://example.org/plant/data/PhaseRun/B-0403.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0403.PH-HEAT>,
+        <http://example.org/plant/data/PhaseRun/B-0403.PH-HOLD> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-CB-0403> ;
+    neo:_key "Batch:B-0403"^^xsd:string ;
+    neo:end "2026-10-13T10:37:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0403"^^xsd:string ;
+    neo:start "2026-10-13T06:52:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0404> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0403>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4267>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5050> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0404.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0404.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0404.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0404> ;
+    neo:_key "Batch:B-0404"^^xsd:string ;
+    neo:end "2026-10-14T08:40:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0404"^^xsd:string ;
+    neo:start "2026-10-14T06:50:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0405> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0403>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4267>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5050> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0405.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0405.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0405.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0405> ;
+    neo:_key "Batch:B-0405"^^xsd:string ;
+    neo:end "2026-10-15T08:04:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0405"^^xsd:string ;
+    neo:start "2026-10-15T06:14:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0406> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/RL-CIT-3101>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4267>,
+        <http://example.org/plant/data/MaterialLot/RL-LIM-2601> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-CB> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0406.PH-AGIT>,
+        <http://example.org/plant/data/PhaseRun/B-0406.PH-COOL>,
+        <http://example.org/plant/data/PhaseRun/B-0406.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0406.PH-HEAT>,
+        <http://example.org/plant/data/PhaseRun/B-0406.PH-HOLD> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-CB-0406> ;
+    neo:_key "Batch:B-0406"^^xsd:string ;
+    neo:end "2026-10-16T09:49:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0406"^^xsd:string ;
+    neo:start "2026-10-16T06:04:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0407> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0406>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4267>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5050> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0407.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0407.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0407.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0407> ;
+    neo:_key "Batch:B-0407"^^xsd:string ;
+    neo:end "2026-10-17T07:51:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0407"^^xsd:string ;
+    neo:start "2026-10-17T06:01:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0408> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0406>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4268>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5051> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0408.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0408.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0408.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0408> ;
+    neo:_key "Batch:B-0408"^^xsd:string ;
+    neo:end "2026-10-18T08:44:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0408"^^xsd:string ;
+    neo:start "2026-10-18T06:54:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0409> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/RL-CIT-3101>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4268>,
+        <http://example.org/plant/data/MaterialLot/RL-LIM-2601> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-CB> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0409.PH-AGIT>,
+        <http://example.org/plant/data/PhaseRun/B-0409.PH-COOL>,
+        <http://example.org/plant/data/PhaseRun/B-0409.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0409.PH-HEAT>,
+        <http://example.org/plant/data/PhaseRun/B-0409.PH-HOLD> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-CB-0409> ;
+    neo:_key "Batch:B-0409"^^xsd:string ;
+    neo:end "2026-10-19T10:01:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0409"^^xsd:string ;
+    neo:start "2026-10-19T06:16:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0410> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0409>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4268>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5051> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0410.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0410.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0410.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0410> ;
+    neo:_key "Batch:B-0410"^^xsd:string ;
+    neo:end "2026-10-20T08:42:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0410"^^xsd:string ;
+    neo:start "2026-10-20T06:52:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0411> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0409>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4268>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5051> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0411.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0411.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0411.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0411> ;
+    neo:_key "Batch:B-0411"^^xsd:string ;
+    neo:end "2026-10-21T07:56:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0411"^^xsd:string ;
+    neo:start "2026-10-21T06:06:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0412> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/RL-CIT-3101>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4268>,
+        <http://example.org/plant/data/MaterialLot/RL-LIM-2601> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-CB> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0412.PH-AGIT>,
+        <http://example.org/plant/data/PhaseRun/B-0412.PH-COOL>,
+        <http://example.org/plant/data/PhaseRun/B-0412.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0412.PH-HEAT>,
+        <http://example.org/plant/data/PhaseRun/B-0412.PH-HOLD> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-CB-0412> ;
+    neo:_key "Batch:B-0412"^^xsd:string ;
+    neo:end "2026-10-22T11:11:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0412"^^xsd:string ;
+    neo:start "2026-10-22T07:26:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE_WITH_DEVIATION"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0413> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0412>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4268>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5051> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0413.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0413.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0413.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0413> ;
+    neo:_key "Batch:B-0413"^^xsd:string ;
+    neo:end "2026-10-23T08:35:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0413"^^xsd:string ;
+    neo:start "2026-10-23T06:45:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0414> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0412>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4269>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5051> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0414.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0414.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0414.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0414> ;
+    neo:_key "Batch:B-0414"^^xsd:string ;
+    neo:end "2026-10-24T08:06:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0414"^^xsd:string ;
+    neo:start "2026-10-24T06:16:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0415> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/RL-CIT-3101>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4269>,
+        <http://example.org/plant/data/MaterialLot/RL-LIM-2602> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-CB> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0415.PH-AGIT>,
+        <http://example.org/plant/data/PhaseRun/B-0415.PH-COOL>,
+        <http://example.org/plant/data/PhaseRun/B-0415.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0415.PH-HEAT>,
+        <http://example.org/plant/data/PhaseRun/B-0415.PH-HOLD> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-CB-0415> ;
+    neo:_key "Batch:B-0415"^^xsd:string ;
+    neo:end "2026-10-25T09:49:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0415"^^xsd:string ;
+    neo:start "2026-10-25T06:04:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0416> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0415>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4269>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5052> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0416.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0416.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0416.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0416> ;
+    neo:_key "Batch:B-0416"^^xsd:string ;
+    neo:end "2026-10-26T08:30:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0416"^^xsd:string ;
+    neo:start "2026-10-26T06:40:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0417> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0415>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4269>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5052> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0417.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0417.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0417.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0417> ;
+    neo:_key "Batch:B-0417"^^xsd:string ;
+    neo:end "2026-10-27T08:58:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0417"^^xsd:string ;
+    neo:start "2026-10-27T07:08:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0418> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/RL-CIT-3101>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4269>,
+        <http://example.org/plant/data/MaterialLot/RL-LIM-2602> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-CB> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0418.PH-AGIT>,
+        <http://example.org/plant/data/PhaseRun/B-0418.PH-COOL>,
+        <http://example.org/plant/data/PhaseRun/B-0418.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0418.PH-HEAT>,
+        <http://example.org/plant/data/PhaseRun/B-0418.PH-HOLD> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-CB-0418> ;
+    neo:_key "Batch:B-0418"^^xsd:string ;
+    neo:end "2026-10-28T11:10:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0418"^^xsd:string ;
+    neo:start "2026-10-28T07:25:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0419> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0418>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4269>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5052> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0419.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0419.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0419.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0419> ;
+    neo:_key "Batch:B-0419"^^xsd:string ;
+    neo:end "2026-10-29T07:56:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0419"^^xsd:string ;
+    neo:start "2026-10-29T06:06:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Batch/B-0420> a neo:Batch,
+        neo:_Data ;
+    neo:CONSUMED <http://example.org/plant/data/MaterialLot/L-CB-0418>,
+        <http://example.org/plant/data/MaterialLot/RL-ETH-4270>,
+        <http://example.org/plant/data/MaterialLot/RL-TRP-5052> ;
+    neo:FOLLOWS <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:HAS_PHASE_RUN <http://example.org/plant/data/PhaseRun/B-0420.PH-DOSE>,
+        <http://example.org/plant/data/PhaseRun/B-0420.PH-MIX>,
+        <http://example.org/plant/data/PhaseRun/B-0420.PH-TRANSFER> ;
+    neo:PRODUCED <http://example.org/plant/data/MaterialLot/L-LC-0420> ;
+    neo:_key "Batch:B-0420"^^xsd:string ;
+    neo:end "2026-10-30T08:56:00.600000+00:00"^^xsd:dateTime ;
+    neo:id "B-0420"^^xsd:string ;
+    neo:start "2026-10-30T07:06:00+00:00"^^xsd:dateTime ;
+    neo:status "COMPLETE"^^xsd:string .
+
+<http://example.org/plant/data/Document/DOC-ARP-LT301> a neo:Document,
+        neo:_Data ;
+    neo:DESCRIBES <http://example.org/plant/data/Tag/LT301.PV> ;
+    neo:_key "Document:DOC-ARP-LT301"^^xsd:string ;
+    neo:docType "AlarmResponse"^^xsd:string ;
+    neo:id "DOC-ARP-LT301"^^xsd:string ;
+    neo:revision "3"^^xsd:string ;
+    neo:title "Alarm response: T-301 high level"^^xsd:string .
+
+<http://example.org/plant/data/Document/DOC-ARP-PT102> a neo:Document,
+        neo:_Data ;
+    neo:DESCRIBES <http://example.org/plant/data/Tag/PT102.PV> ;
+    neo:_key "Document:DOC-ARP-PT102"^^xsd:string ;
+    neo:docType "AlarmResponse"^^xsd:string ;
+    neo:id "DOC-ARP-PT102"^^xsd:string ;
+    neo:revision "2"^^xsd:string ;
+    neo:title "Alarm response: R-101 high pressure"^^xsd:string .
+
+<http://example.org/plant/data/Document/DOC-ARP-TT101> a neo:Document,
+        neo:_Data ;
+    neo:DESCRIBES <http://example.org/plant/data/Tag/TT101.PV> ;
+    neo:_key "Document:DOC-ARP-TT101"^^xsd:string ;
+    neo:docType "AlarmResponse"^^xsd:string ;
+    neo:id "DOC-ARP-TT101"^^xsd:string ;
+    neo:revision "4"^^xsd:string ;
+    neo:title "Alarm response: R-101 high temperature"^^xsd:string .
+
+<http://example.org/plant/data/Document/DOC-ARP-TT204> a neo:Document,
+        neo:_Data ;
+    neo:DESCRIBES <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "Document:DOC-ARP-TT204"^^xsd:string ;
+    neo:docType "AlarmResponse"^^xsd:string ;
+    neo:id "DOC-ARP-TT204"^^xsd:string ;
+    neo:revision "1"^^xsd:string ;
+    neo:title "Alarm response: M-201 product temperature"^^xsd:string .
+
+<http://example.org/plant/data/Document/DOC-CAL-FLOW> a neo:Document,
+        neo:_Data ;
+    neo:DESCRIBES <http://example.org/plant/data/DeviceModel/FM-80> ;
+    neo:_key "Document:DOC-CAL-FLOW"^^xsd:string ;
+    neo:docType "CalibrationProcedure"^^xsd:string ;
+    neo:id "DOC-CAL-FLOW"^^xsd:string ;
+    neo:revision "2"^^xsd:string ;
+    neo:title "Calibration procedure, Coriolis flow meters"^^xsd:string .
+
+<http://example.org/plant/data/Document/DOC-CAL-TEMP> a neo:Document,
+        neo:_Data ;
+    neo:DESCRIBES <http://example.org/plant/data/DeviceModel/TX-200>,
+        <http://example.org/plant/data/DeviceModel/TX-210>,
+        <http://example.org/plant/data/DeviceModel/TX-310> ;
+    neo:_key "Document:DOC-CAL-TEMP"^^xsd:string ;
+    neo:docType "CalibrationProcedure"^^xsd:string ;
+    neo:id "DOC-CAL-TEMP"^^xsd:string ;
+    neo:revision "5"^^xsd:string ;
+    neo:title "Calibration procedure, temperature transmitters"^^xsd:string .
+
+<http://example.org/plant/data/Document/DOC-HAZOP-PC01> a neo:Document,
+        neo:_Data ;
+    neo:DESCRIBES <http://example.org/plant/data/Equipment/PC01> ;
+    neo:_key "Document:DOC-HAZOP-PC01"^^xsd:string ;
+    neo:docType "HAZOP"^^xsd:string ;
+    neo:id "DOC-HAZOP-PC01"^^xsd:string ;
+    neo:revision "2"^^xsd:string ;
+    neo:title "HAZOP study, process cell Compounding"^^xsd:string .
+
+<http://example.org/plant/data/Document/DOC-PID-M201> a neo:Document,
+        neo:_Data ;
+    neo:DESCRIBES <http://example.org/plant/data/Equipment/M201> ;
+    neo:_key "Document:DOC-PID-M201"^^xsd:string ;
+    neo:docType "P&ID"^^xsd:string ;
+    neo:id "DOC-PID-M201"^^xsd:string ;
+    neo:revision "B"^^xsd:string ;
+    neo:title "P&ID Mixer M-201"^^xsd:string .
+
+<http://example.org/plant/data/Document/DOC-PID-R101> a neo:Document,
+        neo:_Data ;
+    neo:DESCRIBES <http://example.org/plant/data/Equipment/R101> ;
+    neo:_key "Document:DOC-PID-R101"^^xsd:string ;
+    neo:docType "P&ID"^^xsd:string ;
+    neo:id "DOC-PID-R101"^^xsd:string ;
+    neo:revision "C"^^xsd:string ;
+    neo:title "P&ID Reactor R-101"^^xsd:string .
+
+<http://example.org/plant/data/Document/DOC-PID-T301> a neo:Document,
+        neo:_Data ;
+    neo:DESCRIBES <http://example.org/plant/data/Equipment/T301> ;
+    neo:_key "Document:DOC-PID-T301"^^xsd:string ;
+    neo:docType "P&ID"^^xsd:string ;
+    neo:id "DOC-PID-T301"^^xsd:string ;
+    neo:revision "A"^^xsd:string ;
+    neo:title "P&ID Storage Tank T-301"^^xsd:string .
+
+<http://example.org/plant/data/Document/DOC-SOP-MR-CB> a neo:Document,
+        neo:_Data ;
+    neo:DESCRIBES <http://example.org/plant/data/MasterRecipe/MR-CB> ;
+    neo:_key "Document:DOC-SOP-MR-CB"^^xsd:string ;
+    neo:docType "SOP"^^xsd:string ;
+    neo:id "DOC-SOP-MR-CB"^^xsd:string ;
+    neo:revision "3.1"^^xsd:string ;
+    neo:title "Batch instruction Citrus Base"^^xsd:string .
+
+<http://example.org/plant/data/Document/DOC-SOP-MR-LC> a neo:Document,
+        neo:_Data ;
+    neo:DESCRIBES <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:_key "Document:DOC-SOP-MR-LC"^^xsd:string ;
+    neo:docType "SOP"^^xsd:string ;
+    neo:id "DOC-SOP-MR-LC"^^xsd:string ;
+    neo:revision "1.2"^^xsd:string ;
+    neo:title "Batch instruction Lemon Compound"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/GIV> a neo:Enterprise,
+        neo:Equipment,
+        neo:_Data ;
+    neo:CONTAINS <http://example.org/plant/data/Equipment/DOR> ;
+    neo:_key "Equipment:GIV"^^xsd:string ;
+    neo:id "GIV"^^xsd:string ;
+    neo:level "Enterprise"^^xsd:string ;
+    neo:name "Givaudan"^^xsd:string .
+
+<http://example.org/plant/data/PhysicalDevice/SN-FM-33018> a neo:PhysicalDevice,
+        neo:_Data ;
+    neo:INSTALLED_AT <http://example.org/plant/data/Equipment/FT103> ;
+    neo:OF_MODEL <http://example.org/plant/data/DeviceModel/FM-80> ;
+    neo:_key "PhysicalDevice:SN-FM-33018"^^xsd:string ;
+    neo:manufacturer "Generic Instruments (simulated)"^^xsd:string ;
+    neo:model "FM-80"^^xsd:string ;
+    neo:serial "SN-FM-33018"^^xsd:string .
+
+<http://example.org/plant/data/PhysicalDevice/SN-FM-33019> a neo:PhysicalDevice,
+        neo:_Data ;
+    neo:INSTALLED_AT <http://example.org/plant/data/Equipment/FT201> ;
+    neo:OF_MODEL <http://example.org/plant/data/DeviceModel/FM-80> ;
+    neo:_key "PhysicalDevice:SN-FM-33019"^^xsd:string ;
+    neo:manufacturer "Generic Instruments (simulated)"^^xsd:string ;
+    neo:model "FM-80"^^xsd:string ;
+    neo:serial "SN-FM-33019"^^xsd:string .
+
+<http://example.org/plant/data/PhysicalDevice/SN-LT-61002> a neo:PhysicalDevice,
+        neo:_Data ;
+    neo:INSTALLED_AT <http://example.org/plant/data/Equipment/LT301> ;
+    neo:OF_MODEL <http://example.org/plant/data/DeviceModel/LR-30> ;
+    neo:_key "PhysicalDevice:SN-LT-61002"^^xsd:string ;
+    neo:manufacturer "Generic Instruments (simulated)"^^xsd:string ;
+    neo:model "LR-30"^^xsd:string ;
+    neo:serial "SN-LT-61002"^^xsd:string .
+
+<http://example.org/plant/data/PhysicalDevice/SN-PT-22014> a neo:PhysicalDevice,
+        neo:_Data ;
+    neo:INSTALLED_AT <http://example.org/plant/data/Equipment/PT102> ;
+    neo:OF_MODEL <http://example.org/plant/data/DeviceModel/PX-50> ;
+    neo:_key "PhysicalDevice:SN-PT-22014"^^xsd:string ;
+    neo:manufacturer "Generic Instruments (simulated)"^^xsd:string ;
+    neo:model "PX-50"^^xsd:string ;
+    neo:serial "SN-PT-22014"^^xsd:string .
+
+<http://example.org/plant/data/PhysicalDevice/SN-TT-48377> a neo:PhysicalDevice,
+        neo:_Data ;
+    neo:INSTALLED_AT <http://example.org/plant/data/Equipment/TT301> ;
+    neo:OF_MODEL <http://example.org/plant/data/DeviceModel/TX-200> ;
+    neo:_key "PhysicalDevice:SN-TT-48377"^^xsd:string ;
+    neo:manufacturer "Generic Instruments (simulated)"^^xsd:string ;
+    neo:model "TX-200"^^xsd:string ;
+    neo:serial "SN-TT-48377"^^xsd:string .
+
+<http://example.org/plant/data/PhysicalDevice/SN-TT-50012> a neo:PhysicalDevice,
+        neo:_Data ;
+    neo:INSTALLED_AT <http://example.org/plant/data/Equipment/TT204> ;
+    neo:OF_MODEL <http://example.org/plant/data/DeviceModel/TX-310> ;
+    neo:_key "PhysicalDevice:SN-TT-50012"^^xsd:string ;
+    neo:manufacturer "Generic Instruments (simulated)"^^xsd:string ;
+    neo:model "TX-310"^^xsd:string ;
+    neo:serial "SN-TT-50012"^^xsd:string .
+
+<http://example.org/plant/data/Role/ROLE-AUTO> a neo:Role,
+        neo:_Data ;
+    neo:RESPONSIBLE_FOR <http://example.org/plant/data/MasterRecipe/MR-CB>,
+        <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:_key "Role:ROLE-AUTO"^^xsd:string ;
+    neo:function "Automation"^^xsd:string ;
+    neo:id "ROLE-AUTO"^^xsd:string ;
+    neo:name "Automation engineer (batch control)"^^xsd:string .
+
+<http://example.org/plant/data/Role/ROLE-EI> a neo:Role,
+        neo:_Data ;
+    neo:RESPONSIBLE_FOR <http://example.org/plant/data/Equipment/FT103>,
+        <http://example.org/plant/data/Equipment/FT201>,
+        <http://example.org/plant/data/Equipment/LT301>,
+        <http://example.org/plant/data/Equipment/M105>,
+        <http://example.org/plant/data/Equipment/M203>,
+        <http://example.org/plant/data/Equipment/PT102>,
+        <http://example.org/plant/data/Equipment/TT101>,
+        <http://example.org/plant/data/Equipment/TT204>,
+        <http://example.org/plant/data/Equipment/TT301>,
+        <http://example.org/plant/data/Equipment/TV101>,
+        <http://example.org/plant/data/Equipment/XV104>,
+        <http://example.org/plant/data/Equipment/XV202>,
+        <http://example.org/plant/data/Equipment/XV302> ;
+    neo:_key "Role:ROLE-EI"^^xsd:string ;
+    neo:function "Electrical, instrumentation and control"^^xsd:string ;
+    neo:id "ROLE-EI"^^xsd:string ;
+    neo:name "E&I engineer (instrumentation)"^^xsd:string .
+
+<http://example.org/plant/data/Role/ROLE-MAINT> a neo:Role,
+        neo:_Data ;
+    neo:RESPONSIBLE_FOR <http://example.org/plant/data/Equipment/PC01> ;
+    neo:_key "Role:ROLE-MAINT"^^xsd:string ;
+    neo:function "Maintenance"^^xsd:string ;
+    neo:id "ROLE-MAINT"^^xsd:string ;
+    neo:name "Maintenance planner, Compounding"^^xsd:string .
+
+<http://example.org/plant/data/Role/ROLE-PE-BLEND> a neo:Role,
+        neo:_Data ;
+    neo:RESPONSIBLE_FOR <http://example.org/plant/data/Equipment/M201>,
+        <http://example.org/plant/data/Equipment/T301>,
+        <http://example.org/plant/data/MasterRecipe/MR-LC> ;
+    neo:_key "Role:ROLE-PE-BLEND"^^xsd:string ;
+    neo:function "Process engineering"^^xsd:string ;
+    neo:id "ROLE-PE-BLEND"^^xsd:string ;
+    neo:name "Process engineer, Blending and Storage"^^xsd:string .
+
+<http://example.org/plant/data/Role/ROLE-PE-REACT> a neo:Role,
+        neo:_Data ;
+    neo:RESPONSIBLE_FOR <http://example.org/plant/data/Equipment/R101>,
+        <http://example.org/plant/data/MasterRecipe/MR-CB> ;
+    neo:_key "Role:ROLE-PE-REACT"^^xsd:string ;
+    neo:function "Process engineering"^^xsd:string ;
+    neo:id "ROLE-PE-REACT"^^xsd:string ;
+    neo:name "Process engineer, Reaction (R-101)"^^xsd:string .
+
+<http://example.org/plant/data/Role/ROLE-PROD> a neo:Role,
+        neo:_Data ;
+    neo:RESPONSIBLE_FOR <http://example.org/plant/data/Equipment/PC01> ;
+    neo:_key "Role:ROLE-PROD"^^xsd:string ;
+    neo:function "Production"^^xsd:string ;
+    neo:id "ROLE-PROD"^^xsd:string ;
+    neo:name "Production manager, Compounding"^^xsd:string .
+
+<http://example.org/plant/data/Role/ROLE-QA> a neo:Role,
+        neo:_Data ;
+    neo:RESPONSIBLE_FOR <http://example.org/plant/data/Material/FG-LEMON-COMPOUND>,
+        <http://example.org/plant/data/Material/IM-CITRUS-BASE> ;
+    neo:_key "Role:ROLE-QA"^^xsd:string ;
+    neo:function "Quality"^^xsd:string ;
+    neo:id "ROLE-QA"^^xsd:string ;
+    neo:name "Quality assurance (batch release)"^^xsd:string .
+
+<http://example.org/plant/data/WorkOrder/WO-76120> a neo:WorkOrder,
+        neo:_Data ;
+    neo:ON <http://example.org/plant/data/Equipment/TT301> ;
+    neo:_key "WorkOrder:WO-76120"^^xsd:string ;
+    neo:alarmRef ""^^xsd:string ;
+    neo:completed "2026-02-04T00:00:00+00:00"^^xsd:dateTime ;
+    neo:created "2026-02-03T00:00:00+00:00"^^xsd:dateTime ;
+    neo:description "Calibration check: +1.8 degC drift found, transmitter recalibrated"^^xsd:string ;
+    neo:failureCode "DRIFT"^^xsd:string ;
+    neo:id "WO-76120"^^xsd:string .
+
+<http://example.org/plant/data/WorkOrder/WO-76544> a neo:WorkOrder,
+        neo:_Data ;
+    neo:ON <http://example.org/plant/data/Equipment/M105> ;
+    neo:_key "WorkOrder:WO-76544"^^xsd:string ;
+    neo:alarmRef ""^^xsd:string ;
+    neo:completed "2026-06-05T00:00:00+00:00"^^xsd:dateTime ;
+    neo:created "2026-06-03T00:00:00+00:00"^^xsd:dateTime ;
+    neo:description "Agitator gearbox noise, bearing replaced"^^xsd:string ;
+    neo:failureCode "MECH"^^xsd:string ;
+    neo:id "WO-76544"^^xsd:string .
+
+<http://example.org/plant/data/WorkOrder/WO-76701> a neo:WorkOrder,
+        neo:_Data ;
+    neo:ON <http://example.org/plant/data/Equipment/LT301> ;
+    neo:_key "WorkOrder:WO-76701"^^xsd:string ;
+    neo:alarmRef ""^^xsd:string ;
+    neo:completed "2026-08-02T00:00:00+00:00"^^xsd:dateTime ;
+    neo:created "2026-08-02T00:00:00+00:00"^^xsd:dateTime ;
+    neo:description "Preventive maintenance: radar level antenna cleaned"^^xsd:string ;
+    neo:failureCode "PM"^^xsd:string ;
+    neo:id "WO-76701"^^xsd:string .
+
+<http://example.org/plant/data/WorkOrder/WO-76890> a neo:WorkOrder,
+        neo:_Data ;
+    neo:ON <http://example.org/plant/data/Equipment/TT101> ;
+    neo:TRIGGERED_BY <http://example.org/plant/data/Alarm/ALM.B-0406.TT101.PV.HI.1> ;
+    neo:_key "WorkOrder:WO-76890"^^xsd:string ;
+    neo:alarmRef "ALM.B-0406.TT101.PV.HI.1"^^xsd:string ;
+    neo:completed "2026-10-16T14:03:00+00:00"^^xsd:dateTime ;
+    neo:created "2026-10-16T11:03:00+00:00"^^xsd:dateTime ;
+    neo:description "Inspection after HI warning in B-0406: loop check OK, no fault found"^^xsd:string ;
+    neo:failureCode "NFF"^^xsd:string ;
+    neo:id "WO-76890"^^xsd:string .
+
+<http://example.org/plant/data/WorkOrder/WO-77012> a neo:WorkOrder,
+        neo:_Data ;
+    neo:INSTALLED <http://example.org/plant/data/PhysicalDevice/SN-TT-51904> ;
+    neo:ON <http://example.org/plant/data/Equipment/TT101> ;
+    neo:REMOVED <http://example.org/plant/data/PhysicalDevice/SN-TT-48211> ;
+    neo:TRIGGERED_BY <http://example.org/plant/data/Alarm/ALM.B-0412.TT101.PV.HIHI.2> ;
+    neo:_key "WorkOrder:WO-77012"^^xsd:string ;
+    neo:alarmRef "ALM.B-0412.TT101.PV.HIHI.2"^^xsd:string ;
+    neo:completed "2026-10-23T09:45:00+00:00"^^xsd:dateTime ;
+    neo:created "2026-10-22T11:45:00+00:00"^^xsd:dateTime ;
+    neo:description "Replaced temperature transmitter after HIHI alarm in B-0412; removed unit showed +10 degC offset"^^xsd:string ;
+    neo:failureCode "DRIFT"^^xsd:string ;
+    neo:id "WO-77012"^^xsd:string .
+
+<http://example.org/plant/data/Alarm/ALM.B-0406.TT101.PV.HI.1> a neo:Alarm,
+        neo:_Data ;
+    neo:DURING <http://example.org/plant/data/PhaseRun/B-0406.PH-HOLD> ;
+    neo:RAISED_BY <http://example.org/plant/data/Equipment/TT101> ;
+    neo:_key "Alarm:ALM.B-0406.TT101.PV.HI.1"^^xsd:string ;
+    neo:id "ALM.B-0406.TT101.PV.HI.1"^^xsd:string ;
+    neo:level "HI"^^xsd:string ;
+    neo:limit "90"^^xsd:long ;
+    neo:message "TT101.PV HI (91.1 vs limit 90)"^^xsd:string ;
+    neo:severity "WARNING"^^xsd:string ;
+    neo:tagId "TT101.PV"^^xsd:string ;
+    neo:time "2026-10-16T08:03:00+00:00"^^xsd:dateTime ;
+    neo:value 9.109e+01 .
+
+<http://example.org/plant/data/Alarm/ALM.B-0412.TT101.PV.HIHI.2> a neo:Alarm,
+        neo:_Data ;
+    neo:DURING <http://example.org/plant/data/PhaseRun/B-0412.PH-HOLD> ;
+    neo:RAISED_BY <http://example.org/plant/data/Equipment/TT101> ;
+    neo:_key "Alarm:ALM.B-0412.TT101.PV.HIHI.2"^^xsd:string ;
+    neo:id "ALM.B-0412.TT101.PV.HIHI.2"^^xsd:string ;
+    neo:level "HIHI"^^xsd:string ;
+    neo:limit "94"^^xsd:long ;
+    neo:message "TT101.PV HIHI (94.0 vs limit 94)"^^xsd:string ;
+    neo:severity "CRITICAL"^^xsd:string ;
+    neo:tagId "TT101.PV"^^xsd:string ;
+    neo:time "2026-10-22T09:45:00+00:00"^^xsd:dateTime ;
+    neo:value 9.402e+01 .
+
+<http://example.org/plant/data/DeviceModel/LR-30> a neo:DeviceModel,
+        neo:_Data ;
+    neo:_key "DeviceModel:LR-30"^^xsd:string ;
+    neo:accuracy "+/-2 mm"^^xsd:string ;
+    neo:calibrationIntervalMonths "36"^^xsd:long ;
+    neo:deviceType "Level transmitter"^^xsd:string ;
+    neo:engUnit "%"^^xsd:string ;
+    neo:id "LR-30"^^xsd:string ;
+    neo:lifecycle "active"^^xsd:string ;
+    neo:measuringRangeMax "100"^^xsd:long ;
+    neo:measuringRangeMin "0"^^xsd:long ;
+    neo:name "LR-30 radar level transmitter"^^xsd:string .
+
+<http://example.org/plant/data/DeviceModel/PX-50> a neo:DeviceModel,
+        neo:_Data ;
+    neo:_key "DeviceModel:PX-50"^^xsd:string ;
+    neo:accuracy "+/-0.1 %"^^xsd:string ;
+    neo:calibrationIntervalMonths "24"^^xsd:long ;
+    neo:deviceType "Pressure transmitter"^^xsd:string ;
+    neo:engUnit "bar"^^xsd:string ;
+    neo:id "PX-50"^^xsd:string ;
+    neo:lifecycle "active"^^xsd:string ;
+    neo:measuringRangeMax "10"^^xsd:long ;
+    neo:measuringRangeMin "0"^^xsd:long ;
+    neo:name "PX-50 pressure transmitter"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/DOR> a neo:Equipment,
+        neo:Site,
+        neo:_Data ;
+    neo:CONTAINS <http://example.org/plant/data/Equipment/PROD> ;
+    neo:_key "Equipment:DOR"^^xsd:string ;
+    neo:id "DOR"^^xsd:string ;
+    neo:level "Site"^^xsd:string ;
+    neo:name "Dortmund Site"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/PROD> a neo:Area,
+        neo:Equipment,
+        neo:_Data ;
+    neo:CONTAINS <http://example.org/plant/data/Equipment/PC01> ;
+    neo:_key "Equipment:PROD"^^xsd:string ;
+    neo:id "PROD"^^xsd:string ;
+    neo:level "Area"^^xsd:string ;
+    neo:name "Production"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0392> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0392"^^xsd:string ;
+    neo:id "L-LC-0392"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0393> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0393"^^xsd:string ;
+    neo:id "L-LC-0393"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0395> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0395"^^xsd:string ;
+    neo:id "L-LC-0395"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0396> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0396"^^xsd:string ;
+    neo:id "L-LC-0396"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0398> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0398"^^xsd:string ;
+    neo:id "L-LC-0398"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0399> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0399"^^xsd:string ;
+    neo:id "L-LC-0399"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0401> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0401"^^xsd:string ;
+    neo:id "L-LC-0401"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0402> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0402"^^xsd:string ;
+    neo:id "L-LC-0402"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0404> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0404"^^xsd:string ;
+    neo:id "L-LC-0404"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0405> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0405"^^xsd:string ;
+    neo:id "L-LC-0405"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0407> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0407"^^xsd:string ;
+    neo:id "L-LC-0407"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0408> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0408"^^xsd:string ;
+    neo:id "L-LC-0408"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0410> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0410"^^xsd:string ;
+    neo:id "L-LC-0410"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0411> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0411"^^xsd:string ;
+    neo:id "L-LC-0411"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0413> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0413"^^xsd:string ;
+    neo:id "L-LC-0413"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0414> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0414"^^xsd:string ;
+    neo:id "L-LC-0414"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0416> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0416"^^xsd:string ;
+    neo:id "L-LC-0416"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0417> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0417"^^xsd:string ;
+    neo:id "L-LC-0417"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0419> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0419"^^xsd:string ;
+    neo:id "L-LC-0419"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-LC-0420> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MaterialLot:L-LC-0420"^^xsd:string ;
+    neo:id "L-LC-0420"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/RL-ETH-4270> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/RM-ETHANOL> ;
+    neo:_key "MaterialLot:RL-ETH-4270"^^xsd:string ;
+    neo:id "RL-ETH-4270"^^xsd:string .
+
+<http://example.org/plant/data/Operation/MR-CB.OP-CHARGE> a neo:Operation,
+        neo:_Data ;
+    neo:HAS_PHASE <http://example.org/plant/data/Phase/MR-CB.PH-DOSE> ;
+    neo:_key "Operation:MR-CB.OP-CHARGE"^^xsd:string ;
+    neo:id "MR-CB.OP-CHARGE"^^xsd:string ;
+    neo:name "Charge"^^xsd:string .
+
+<http://example.org/plant/data/Operation/MR-CB.OP-COOL> a neo:Operation,
+        neo:_Data ;
+    neo:HAS_PHASE <http://example.org/plant/data/Phase/MR-CB.PH-COOL> ;
+    neo:_key "Operation:MR-CB.OP-COOL"^^xsd:string ;
+    neo:id "MR-CB.OP-COOL"^^xsd:string ;
+    neo:name "Cool down"^^xsd:string .
+
+<http://example.org/plant/data/Operation/MR-CB.OP-REACT> a neo:Operation,
+        neo:_Data ;
+    neo:HAS_PHASE <http://example.org/plant/data/Phase/MR-CB.PH-AGIT>,
+        <http://example.org/plant/data/Phase/MR-CB.PH-HEAT>,
+        <http://example.org/plant/data/Phase/MR-CB.PH-HOLD> ;
+    neo:_key "Operation:MR-CB.OP-REACT"^^xsd:string ;
+    neo:id "MR-CB.OP-REACT"^^xsd:string ;
+    neo:name "React"^^xsd:string .
+
+<http://example.org/plant/data/Operation/MR-LC.OP-BLEND> a neo:Operation,
+        neo:_Data ;
+    neo:HAS_PHASE <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:_key "Operation:MR-LC.OP-BLEND"^^xsd:string ;
+    neo:id "MR-LC.OP-BLEND"^^xsd:string ;
+    neo:name "Blend"^^xsd:string .
+
+<http://example.org/plant/data/Operation/MR-LC.OP-CHARGE> a neo:Operation,
+        neo:_Data ;
+    neo:HAS_PHASE <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:_key "Operation:MR-LC.OP-CHARGE"^^xsd:string ;
+    neo:id "MR-LC.OP-CHARGE"^^xsd:string ;
+    neo:name "Charge"^^xsd:string .
+
+<http://example.org/plant/data/Operation/MR-LC.OP-TRANSFER> a neo:Operation,
+        neo:_Data ;
+    neo:HAS_PHASE <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:_key "Operation:MR-LC.OP-TRANSFER"^^xsd:string ;
+    neo:id "MR-LC.OP-TRANSFER"^^xsd:string ;
+    neo:name "Transfer"^^xsd:string .
+
+<http://example.org/plant/data/PhaseRun/B-0391.PH-AGIT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-AGIT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M105.SPEED> ;
+    neo:_key "PhaseRun:B-0391.PH-AGIT"^^xsd:string ;
+    neo:actual_avg_speed_rpm 1.199e+02 ;
+    neo:actual_duration_min "195"^^xsd:long ;
+    neo:end "2026-10-01T10:54:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0391.PH-AGIT"^^xsd:string ;
+    neo:name "Agitate"^^xsd:string ;
+    neo:start "2026-10-01T07:39:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0391.PH-COOL> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-COOL> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0391.PH-COOL"^^xsd:string ;
+    neo:actual_duration_min "45"^^xsd:long ;
+    neo:actual_end_temperature_c 3.124e+01 ;
+    neo:end "2026-10-01T10:54:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0391.PH-COOL"^^xsd:string ;
+    neo:name "Cool"^^xsd:string ;
+    neo:start "2026-10-01T10:09:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0391.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT103.PV>,
+        <http://example.org/plant/data/Tag/XV104.POS> ;
+    neo:_key "PhaseRun:B-0391.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 9.993e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-01T07:39:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0391.PH-DOSE"^^xsd:string ;
+    neo:name "Dose raw materials"^^xsd:string ;
+    neo:start "2026-10-01T07:09:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0391.PH-HEAT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HEAT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0391.PH-HEAT"^^xsd:string ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:actual_end_temperature_c 8.422e+01 ;
+    neo:end "2026-10-01T08:39:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0391.PH-HEAT"^^xsd:string ;
+    neo:name "Heat"^^xsd:string ;
+    neo:start "2026-10-01T07:39:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0391.PH-HOLD> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HOLD> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0391.PH-HOLD"^^xsd:string ;
+    neo:actual_duration_min "90"^^xsd:long ;
+    neo:actual_end_temperature_c 8.489e+01 ;
+    neo:end "2026-10-01T10:09:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0391.PH-HOLD"^^xsd:string ;
+    neo:name "Hold"^^xsd:string ;
+    neo:start "2026-10-01T08:39:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0392.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0392.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.479e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-02T07:39:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0392.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-02T07:19:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0392.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0392.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 1.998e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-02T08:39:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0392.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-02T07:39:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0392.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0392.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.471e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-02T09:09:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0392.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-02T08:39:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0393.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0393.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.474e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-03T07:27:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0393.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-03T07:07:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0393.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0393.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 2e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-03T08:27:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0393.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-03T07:27:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0393.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0393.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.464e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-03T08:57:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0393.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-03T08:27:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0394.PH-AGIT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-AGIT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M105.SPEED> ;
+    neo:_key "PhaseRun:B-0394.PH-AGIT"^^xsd:string ;
+    neo:actual_avg_speed_rpm 1.2e+02 ;
+    neo:actual_duration_min "195"^^xsd:long ;
+    neo:end "2026-10-04T10:32:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0394.PH-AGIT"^^xsd:string ;
+    neo:name "Agitate"^^xsd:string ;
+    neo:start "2026-10-04T07:17:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0394.PH-COOL> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-COOL> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0394.PH-COOL"^^xsd:string ;
+    neo:actual_duration_min "45"^^xsd:long ;
+    neo:actual_end_temperature_c 3.095e+01 ;
+    neo:end "2026-10-04T10:32:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0394.PH-COOL"^^xsd:string ;
+    neo:name "Cool"^^xsd:string ;
+    neo:start "2026-10-04T09:47:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0394.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT103.PV>,
+        <http://example.org/plant/data/Tag/XV104.POS> ;
+    neo:_key "PhaseRun:B-0394.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 9.985e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-04T07:17:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0394.PH-DOSE"^^xsd:string ;
+    neo:name "Dose raw materials"^^xsd:string ;
+    neo:start "2026-10-04T06:47:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0394.PH-HEAT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HEAT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0394.PH-HEAT"^^xsd:string ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:actual_end_temperature_c 8.448e+01 ;
+    neo:end "2026-10-04T08:17:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0394.PH-HEAT"^^xsd:string ;
+    neo:name "Heat"^^xsd:string ;
+    neo:start "2026-10-04T07:17:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0394.PH-HOLD> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HOLD> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0394.PH-HOLD"^^xsd:string ;
+    neo:actual_duration_min "90"^^xsd:long ;
+    neo:actual_end_temperature_c 8.532e+01 ;
+    neo:end "2026-10-04T09:47:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0394.PH-HOLD"^^xsd:string ;
+    neo:name "Hold"^^xsd:string ;
+    neo:start "2026-10-04T08:17:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0395.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0395.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.506e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-05T07:02:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0395.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-05T06:42:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0395.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0395.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 2.002e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-05T08:02:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0395.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-05T07:02:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0395.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0395.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.466e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-05T08:32:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0395.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-05T08:02:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0396.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0396.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.525e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-06T07:50:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0396.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-06T07:30:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0396.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0396.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 2.001e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-06T08:50:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0396.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-06T07:50:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0396.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0396.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.511e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-06T09:20:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0396.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-06T08:50:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0397.PH-AGIT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-AGIT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M105.SPEED> ;
+    neo:_key "PhaseRun:B-0397.PH-AGIT"^^xsd:string ;
+    neo:actual_avg_speed_rpm 1.2e+02 ;
+    neo:actual_duration_min "195"^^xsd:long ;
+    neo:end "2026-10-07T09:49:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0397.PH-AGIT"^^xsd:string ;
+    neo:name "Agitate"^^xsd:string ;
+    neo:start "2026-10-07T06:34:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0397.PH-COOL> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-COOL> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0397.PH-COOL"^^xsd:string ;
+    neo:actual_duration_min "45"^^xsd:long ;
+    neo:actual_end_temperature_c 3.168e+01 ;
+    neo:end "2026-10-07T09:49:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0397.PH-COOL"^^xsd:string ;
+    neo:name "Cool"^^xsd:string ;
+    neo:start "2026-10-07T09:04:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0397.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT103.PV>,
+        <http://example.org/plant/data/Tag/XV104.POS> ;
+    neo:_key "PhaseRun:B-0397.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 9.952e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-07T06:34:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0397.PH-DOSE"^^xsd:string ;
+    neo:name "Dose raw materials"^^xsd:string ;
+    neo:start "2026-10-07T06:04:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0397.PH-HEAT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HEAT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0397.PH-HEAT"^^xsd:string ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:actual_end_temperature_c 8.416e+01 ;
+    neo:end "2026-10-07T07:34:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0397.PH-HEAT"^^xsd:string ;
+    neo:name "Heat"^^xsd:string ;
+    neo:start "2026-10-07T06:34:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0397.PH-HOLD> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HOLD> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0397.PH-HOLD"^^xsd:string ;
+    neo:actual_duration_min "90"^^xsd:long ;
+    neo:actual_end_temperature_c 8.496e+01 ;
+    neo:end "2026-10-07T09:04:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0397.PH-HOLD"^^xsd:string ;
+    neo:name "Hold"^^xsd:string ;
+    neo:start "2026-10-07T07:34:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0398.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0398.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.502e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-08T07:19:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0398.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-08T06:59:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0398.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0398.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 2.003e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-08T08:19:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0398.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-08T07:19:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0398.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0398.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.501e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-08T08:49:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0398.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-08T08:19:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0399.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0399.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.495e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-09T07:43:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0399.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-09T07:23:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0399.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0399.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 2e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-09T08:43:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0399.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-09T07:43:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0399.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0399.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.469e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-09T09:13:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0399.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-09T08:43:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0400.PH-AGIT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-AGIT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M105.SPEED> ;
+    neo:_key "PhaseRun:B-0400.PH-AGIT"^^xsd:string ;
+    neo:actual_avg_speed_rpm 1.2e+02 ;
+    neo:actual_duration_min "195"^^xsd:long ;
+    neo:end "2026-10-10T10:53:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0400.PH-AGIT"^^xsd:string ;
+    neo:name "Agitate"^^xsd:string ;
+    neo:start "2026-10-10T07:38:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0400.PH-COOL> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-COOL> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0400.PH-COOL"^^xsd:string ;
+    neo:actual_duration_min "45"^^xsd:long ;
+    neo:actual_end_temperature_c 3.117e+01 ;
+    neo:end "2026-10-10T10:53:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0400.PH-COOL"^^xsd:string ;
+    neo:name "Cool"^^xsd:string ;
+    neo:start "2026-10-10T10:08:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0400.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT103.PV>,
+        <http://example.org/plant/data/Tag/XV104.POS> ;
+    neo:_key "PhaseRun:B-0400.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 9.963e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-10T07:38:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0400.PH-DOSE"^^xsd:string ;
+    neo:name "Dose raw materials"^^xsd:string ;
+    neo:start "2026-10-10T07:08:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0400.PH-HEAT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HEAT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0400.PH-HEAT"^^xsd:string ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:actual_end_temperature_c 8.279e+01 ;
+    neo:end "2026-10-10T08:38:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0400.PH-HEAT"^^xsd:string ;
+    neo:name "Heat"^^xsd:string ;
+    neo:start "2026-10-10T07:38:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0401.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0401.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.484e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-11T07:12:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0401.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-11T06:52:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0401.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0401.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 2.002e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-11T08:12:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0401.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-11T07:12:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0401.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0401.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.491e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-11T08:42:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0401.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-11T08:12:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0402.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0402.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 1.999e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-12T07:48:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0402.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-12T06:48:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0402.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0402.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.469e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-12T08:18:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0402.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-12T07:48:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0403.PH-AGIT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-AGIT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M105.SPEED> ;
+    neo:_key "PhaseRun:B-0403.PH-AGIT"^^xsd:string ;
+    neo:actual_avg_speed_rpm 1.199e+02 ;
+    neo:actual_duration_min "195"^^xsd:long ;
+    neo:end "2026-10-13T10:37:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0403.PH-AGIT"^^xsd:string ;
+    neo:name "Agitate"^^xsd:string ;
+    neo:start "2026-10-13T07:22:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0403.PH-COOL> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-COOL> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0403.PH-COOL"^^xsd:string ;
+    neo:actual_duration_min "45"^^xsd:long ;
+    neo:actual_end_temperature_c 3.166e+01 ;
+    neo:end "2026-10-13T10:37:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0403.PH-COOL"^^xsd:string ;
+    neo:name "Cool"^^xsd:string ;
+    neo:start "2026-10-13T09:52:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0403.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT103.PV>,
+        <http://example.org/plant/data/Tag/XV104.POS> ;
+    neo:_key "PhaseRun:B-0403.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 9.972e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-13T07:22:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0403.PH-DOSE"^^xsd:string ;
+    neo:name "Dose raw materials"^^xsd:string ;
+    neo:start "2026-10-13T06:52:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0403.PH-HEAT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HEAT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0403.PH-HEAT"^^xsd:string ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:actual_end_temperature_c 8.347e+01 ;
+    neo:end "2026-10-13T08:22:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0403.PH-HEAT"^^xsd:string ;
+    neo:name "Heat"^^xsd:string ;
+    neo:start "2026-10-13T07:22:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0403.PH-HOLD> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HOLD> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0403.PH-HOLD"^^xsd:string ;
+    neo:actual_duration_min "90"^^xsd:long ;
+    neo:actual_end_temperature_c 8.486e+01 ;
+    neo:end "2026-10-13T09:52:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0403.PH-HOLD"^^xsd:string ;
+    neo:name "Hold"^^xsd:string ;
+    neo:start "2026-10-13T08:22:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0404.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0404.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.533e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-14T07:10:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0404.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-14T06:50:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0404.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0404.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 2.001e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-14T08:10:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0404.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-14T07:10:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0404.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0404.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.501e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-14T08:40:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0404.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-14T08:10:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0405.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0405.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.458e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-15T06:34:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0405.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-15T06:14:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0405.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0405.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 2.002e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-15T07:34:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0405.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-15T06:34:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0405.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0405.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.514e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-15T08:04:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0405.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-15T07:34:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0406.PH-AGIT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-AGIT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M105.SPEED> ;
+    neo:_key "PhaseRun:B-0406.PH-AGIT"^^xsd:string ;
+    neo:actual_avg_speed_rpm 1.199e+02 ;
+    neo:actual_duration_min "195"^^xsd:long ;
+    neo:end "2026-10-16T09:49:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0406.PH-AGIT"^^xsd:string ;
+    neo:name "Agitate"^^xsd:string ;
+    neo:start "2026-10-16T06:34:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0406.PH-COOL> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-COOL> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0406.PH-COOL"^^xsd:string ;
+    neo:actual_duration_min "45"^^xsd:long ;
+    neo:actual_end_temperature_c 3.212e+01 ;
+    neo:end "2026-10-16T09:49:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0406.PH-COOL"^^xsd:string ;
+    neo:name "Cool"^^xsd:string ;
+    neo:start "2026-10-16T09:04:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0406.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT103.PV>,
+        <http://example.org/plant/data/Tag/XV104.POS> ;
+    neo:_key "PhaseRun:B-0406.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 1.0046e+03 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-16T06:34:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0406.PH-DOSE"^^xsd:string ;
+    neo:name "Dose raw materials"^^xsd:string ;
+    neo:start "2026-10-16T06:04:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0406.PH-HEAT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HEAT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0406.PH-HEAT"^^xsd:string ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:actual_end_temperature_c 8.45e+01 ;
+    neo:end "2026-10-16T07:34:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0406.PH-HEAT"^^xsd:string ;
+    neo:name "Heat"^^xsd:string ;
+    neo:start "2026-10-16T06:34:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0407.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0407.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.474e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-17T06:21:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0407.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-17T06:01:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0407.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0407.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 1.998e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-17T07:21:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0407.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-17T06:21:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0407.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0407.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.486e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-17T07:51:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0407.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-17T07:21:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0408.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0408.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.501e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-18T07:14:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0408.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-18T06:54:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0408.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0408.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 1.998e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-18T08:14:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0408.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-18T07:14:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0408.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0408.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.476e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-18T08:44:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0408.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-18T08:14:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0409.PH-AGIT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-AGIT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M105.SPEED> ;
+    neo:_key "PhaseRun:B-0409.PH-AGIT"^^xsd:string ;
+    neo:actual_avg_speed_rpm 1.2e+02 ;
+    neo:actual_duration_min "195"^^xsd:long ;
+    neo:end "2026-10-19T10:01:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0409.PH-AGIT"^^xsd:string ;
+    neo:name "Agitate"^^xsd:string ;
+    neo:start "2026-10-19T06:46:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0409.PH-COOL> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-COOL> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0409.PH-COOL"^^xsd:string ;
+    neo:actual_duration_min "45"^^xsd:long ;
+    neo:actual_end_temperature_c 3.058e+01 ;
+    neo:end "2026-10-19T10:01:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0409.PH-COOL"^^xsd:string ;
+    neo:name "Cool"^^xsd:string ;
+    neo:start "2026-10-19T09:16:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0409.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT103.PV>,
+        <http://example.org/plant/data/Tag/XV104.POS> ;
+    neo:_key "PhaseRun:B-0409.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 1.0017e+03 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-19T06:46:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0409.PH-DOSE"^^xsd:string ;
+    neo:name "Dose raw materials"^^xsd:string ;
+    neo:start "2026-10-19T06:16:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0409.PH-HEAT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HEAT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0409.PH-HEAT"^^xsd:string ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:actual_end_temperature_c 8.38e+01 ;
+    neo:end "2026-10-19T07:46:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0409.PH-HEAT"^^xsd:string ;
+    neo:name "Heat"^^xsd:string ;
+    neo:start "2026-10-19T06:46:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0409.PH-HOLD> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HOLD> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0409.PH-HOLD"^^xsd:string ;
+    neo:actual_duration_min "90"^^xsd:long ;
+    neo:actual_end_temperature_c 8.475e+01 ;
+    neo:end "2026-10-19T09:16:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0409.PH-HOLD"^^xsd:string ;
+    neo:name "Hold"^^xsd:string ;
+    neo:start "2026-10-19T07:46:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0410.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0410.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.533e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-20T07:12:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0410.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-20T06:52:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0410.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0410.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 2.001e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-20T08:12:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0410.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-20T07:12:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0410.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0410.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.458e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-20T08:42:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0410.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-20T08:12:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0411.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0411.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.483e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-21T06:26:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0411.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-21T06:06:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0411.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0411.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 1.998e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-21T07:26:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0411.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-21T06:26:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0411.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0411.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.474e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-21T07:56:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0411.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-21T07:26:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0412.PH-AGIT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-AGIT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M105.SPEED> ;
+    neo:_key "PhaseRun:B-0412.PH-AGIT"^^xsd:string ;
+    neo:actual_avg_speed_rpm 1.2e+02 ;
+    neo:actual_duration_min "195"^^xsd:long ;
+    neo:end "2026-10-22T11:11:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0412.PH-AGIT"^^xsd:string ;
+    neo:name "Agitate"^^xsd:string ;
+    neo:start "2026-10-22T07:56:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0412.PH-COOL> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-COOL> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0412.PH-COOL"^^xsd:string ;
+    neo:actual_duration_min "45"^^xsd:long ;
+    neo:actual_end_temperature_c 3.521e+01 ;
+    neo:end "2026-10-22T11:11:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0412.PH-COOL"^^xsd:string ;
+    neo:name "Cool"^^xsd:string ;
+    neo:start "2026-10-22T10:26:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0412.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT103.PV>,
+        <http://example.org/plant/data/Tag/XV104.POS> ;
+    neo:_key "PhaseRun:B-0412.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 1.0012e+03 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-22T07:56:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0412.PH-DOSE"^^xsd:string ;
+    neo:name "Dose raw materials"^^xsd:string ;
+    neo:start "2026-10-22T07:26:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0412.PH-HEAT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HEAT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0412.PH-HEAT"^^xsd:string ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:actual_end_temperature_c 8.461e+01 ;
+    neo:end "2026-10-22T08:56:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0412.PH-HEAT"^^xsd:string ;
+    neo:name "Heat"^^xsd:string ;
+    neo:start "2026-10-22T07:56:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0413.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0413.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.515e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-23T07:05:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0413.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-23T06:45:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0413.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0413.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 2.001e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-23T08:05:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0413.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-23T07:05:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0413.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0413.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.486e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-23T08:35:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0413.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-23T08:05:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0414.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0414.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.471e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-24T06:36:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0414.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-24T06:16:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0414.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0414.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 2.002e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-24T07:36:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0414.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-24T06:36:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0414.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0414.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.484e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-24T08:06:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0414.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-24T07:36:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0415.PH-AGIT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-AGIT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M105.SPEED> ;
+    neo:_key "PhaseRun:B-0415.PH-AGIT"^^xsd:string ;
+    neo:actual_avg_speed_rpm 1.199e+02 ;
+    neo:actual_duration_min "195"^^xsd:long ;
+    neo:end "2026-10-25T09:49:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0415.PH-AGIT"^^xsd:string ;
+    neo:name "Agitate"^^xsd:string ;
+    neo:start "2026-10-25T06:34:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0415.PH-COOL> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-COOL> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0415.PH-COOL"^^xsd:string ;
+    neo:actual_duration_min "45"^^xsd:long ;
+    neo:actual_end_temperature_c 3.099e+01 ;
+    neo:end "2026-10-25T09:49:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0415.PH-COOL"^^xsd:string ;
+    neo:name "Cool"^^xsd:string ;
+    neo:start "2026-10-25T09:04:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0415.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT103.PV>,
+        <http://example.org/plant/data/Tag/XV104.POS> ;
+    neo:_key "PhaseRun:B-0415.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 9.968e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-25T06:34:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0415.PH-DOSE"^^xsd:string ;
+    neo:name "Dose raw materials"^^xsd:string ;
+    neo:start "2026-10-25T06:04:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0415.PH-HEAT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HEAT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0415.PH-HEAT"^^xsd:string ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:actual_end_temperature_c 8.395e+01 ;
+    neo:end "2026-10-25T07:34:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0415.PH-HEAT"^^xsd:string ;
+    neo:name "Heat"^^xsd:string ;
+    neo:start "2026-10-25T06:34:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0415.PH-HOLD> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HOLD> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0415.PH-HOLD"^^xsd:string ;
+    neo:actual_duration_min "90"^^xsd:long ;
+    neo:actual_end_temperature_c 8.462e+01 ;
+    neo:end "2026-10-25T09:04:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0415.PH-HOLD"^^xsd:string ;
+    neo:name "Hold"^^xsd:string ;
+    neo:start "2026-10-25T07:34:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0416.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0416.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.519e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-26T07:00:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0416.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-26T06:40:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0416.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0416.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 1.998e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-26T08:00:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0416.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-26T07:00:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0416.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0416.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.514e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-26T08:30:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0416.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-26T08:00:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0417.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0417.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.497e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-27T07:28:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0417.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-27T07:08:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0417.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0417.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 2.001e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-27T08:28:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0417.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-27T07:28:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0417.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0417.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.498e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-27T08:58:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0417.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-27T08:28:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0418.PH-AGIT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-AGIT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M105.SPEED> ;
+    neo:_key "PhaseRun:B-0418.PH-AGIT"^^xsd:string ;
+    neo:actual_avg_speed_rpm 1.2e+02 ;
+    neo:actual_duration_min "195"^^xsd:long ;
+    neo:end "2026-10-28T11:10:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0418.PH-AGIT"^^xsd:string ;
+    neo:name "Agitate"^^xsd:string ;
+    neo:start "2026-10-28T07:55:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0418.PH-COOL> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-COOL> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0418.PH-COOL"^^xsd:string ;
+    neo:actual_duration_min "45"^^xsd:long ;
+    neo:actual_end_temperature_c 3.1e+01 ;
+    neo:end "2026-10-28T11:10:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0418.PH-COOL"^^xsd:string ;
+    neo:name "Cool"^^xsd:string ;
+    neo:start "2026-10-28T10:25:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0418.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT103.PV>,
+        <http://example.org/plant/data/Tag/XV104.POS> ;
+    neo:_key "PhaseRun:B-0418.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 9.99e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-28T07:55:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0418.PH-DOSE"^^xsd:string ;
+    neo:name "Dose raw materials"^^xsd:string ;
+    neo:start "2026-10-28T07:25:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0418.PH-HEAT> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HEAT> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0418.PH-HEAT"^^xsd:string ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:actual_end_temperature_c 8.381e+01 ;
+    neo:end "2026-10-28T08:55:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0418.PH-HEAT"^^xsd:string ;
+    neo:name "Heat"^^xsd:string ;
+    neo:start "2026-10-28T07:55:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0418.PH-HOLD> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HOLD> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0418.PH-HOLD"^^xsd:string ;
+    neo:actual_duration_min "90"^^xsd:long ;
+    neo:actual_end_temperature_c 8.474e+01 ;
+    neo:end "2026-10-28T10:25:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0418.PH-HOLD"^^xsd:string ;
+    neo:name "Hold"^^xsd:string ;
+    neo:start "2026-10-28T08:55:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0419.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0419.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.504e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-29T06:26:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0419.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-29T06:06:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0419.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0419.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 2.002e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-29T07:26:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0419.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-29T06:26:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0419.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0419.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.481e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-29T07:56:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0419.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-29T07:26:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0420.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0420.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.523e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-30T07:26:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0420.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-30T07:06:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0420.PH-MIX> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-MIX> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/M203.SPEED>,
+        <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "PhaseRun:B-0420.PH-MIX"^^xsd:string ;
+    neo:actual_avg_speed_rpm 2e+02 ;
+    neo:actual_duration_min "60"^^xsd:long ;
+    neo:end "2026-10-30T08:26:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0420.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:start "2026-10-30T07:26:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0420.PH-TRANSFER> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/LT301.PV>,
+        <http://example.org/plant/data/Tag/TT301.PV>,
+        <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "PhaseRun:B-0420.PH-TRANSFER"^^xsd:string ;
+    neo:actual_amount_kg 8.464e+02 ;
+    neo:actual_duration_min "30"^^xsd:long ;
+    neo:end "2026-10-30T08:56:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0420.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:start "2026-10-30T08:26:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhysicalDevice/SN-TT-48211> a neo:PhysicalDevice,
+        neo:_Data ;
+    neo:INSTALLED_AT <http://example.org/plant/data/Equipment/TT101> ;
+    neo:OF_MODEL <http://example.org/plant/data/DeviceModel/TX-200> ;
+    neo:_key "PhysicalDevice:SN-TT-48211"^^xsd:string ;
+    neo:manufacturer "Generic Instruments (simulated)"^^xsd:string ;
+    neo:model "TX-200"^^xsd:string ;
+    neo:serial "SN-TT-48211"^^xsd:string .
+
+<http://example.org/plant/data/PhysicalDevice/SN-TT-51904> a neo:PhysicalDevice,
+        neo:_Data ;
+    neo:INSTALLED_AT <http://example.org/plant/data/Equipment/TT101> ;
+    neo:OF_MODEL <http://example.org/plant/data/DeviceModel/TX-210> ;
+    neo:_key "PhysicalDevice:SN-TT-51904"^^xsd:string ;
+    neo:manufacturer "Generic Instruments (simulated)"^^xsd:string ;
+    neo:model "TX-210"^^xsd:string ;
+    neo:serial "SN-TT-51904"^^xsd:string .
+
+<http://example.org/plant/data/UnitProcedure/MR-CB.UP-REACT> a neo:UnitProcedure,
+        neo:_Data ;
+    neo:HAS_OPERATION <http://example.org/plant/data/Operation/MR-CB.OP-CHARGE>,
+        <http://example.org/plant/data/Operation/MR-CB.OP-COOL>,
+        <http://example.org/plant/data/Operation/MR-CB.OP-REACT> ;
+    neo:RUNS_ON <http://example.org/plant/data/Equipment/R101> ;
+    neo:_key "UnitProcedure:MR-CB.UP-REACT"^^xsd:string ;
+    neo:id "MR-CB.UP-REACT"^^xsd:string ;
+    neo:name "Reaction"^^xsd:string .
+
+<http://example.org/plant/data/UnitProcedure/MR-LC.UP-BLEND> a neo:UnitProcedure,
+        neo:_Data ;
+    neo:HAS_OPERATION <http://example.org/plant/data/Operation/MR-LC.OP-BLEND>,
+        <http://example.org/plant/data/Operation/MR-LC.OP-CHARGE> ;
+    neo:RUNS_ON <http://example.org/plant/data/Equipment/M201> ;
+    neo:_key "UnitProcedure:MR-LC.UP-BLEND"^^xsd:string ;
+    neo:id "MR-LC.UP-BLEND"^^xsd:string ;
+    neo:name "Blending"^^xsd:string .
+
+<http://example.org/plant/data/UnitProcedure/MR-LC.UP-STORE> a neo:UnitProcedure,
+        neo:_Data ;
+    neo:HAS_OPERATION <http://example.org/plant/data/Operation/MR-LC.OP-TRANSFER> ;
+    neo:RUNS_ON <http://example.org/plant/data/Equipment/T301> ;
+    neo:_key "UnitProcedure:MR-LC.UP-STORE"^^xsd:string ;
+    neo:id "MR-LC.UP-STORE"^^xsd:string ;
+    neo:name "Storage"^^xsd:string .
+
+<http://example.org/plant/data/DeviceModel/TX-210> a neo:DeviceModel,
+        neo:_Data ;
+    neo:_key "DeviceModel:TX-210"^^xsd:string ;
+    neo:accuracy "+/-0.2 K"^^xsd:string ;
+    neo:calibrationIntervalMonths "24"^^xsd:long ;
+    neo:deviceType "Temperature transmitter"^^xsd:string ;
+    neo:engUnit "degC"^^xsd:string ;
+    neo:id "TX-210"^^xsd:string ;
+    neo:lifecycle "active"^^xsd:string ;
+    neo:measuringRangeMax "200"^^xsd:long ;
+    neo:measuringRangeMin "-50"^^xsd:long ;
+    neo:name "TX-210 temperature transmitter"^^xsd:string .
+
+<http://example.org/plant/data/DeviceModel/TX-310> a neo:DeviceModel,
+        neo:_Data ;
+    neo:_key "DeviceModel:TX-310"^^xsd:string ;
+    neo:accuracy "+/-0.1 K"^^xsd:string ;
+    neo:calibrationIntervalMonths "24"^^xsd:long ;
+    neo:deviceType "Temperature transmitter"^^xsd:string ;
+    neo:engUnit "degC"^^xsd:string ;
+    neo:id "TX-310"^^xsd:string ;
+    neo:lifecycle "active"^^xsd:string ;
+    neo:measuringRangeMax "60"^^xsd:long ;
+    neo:measuringRangeMin "-20"^^xsd:long ;
+    neo:name "TX-310 temperature transmitter"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/M203> a neo:ControlModule,
+        neo:Equipment,
+        neo:_Data ;
+    neo:HAS_TAG <http://example.org/plant/data/Tag/M203.SPEED> ;
+    neo:_key "Equipment:M203"^^xsd:string ;
+    neo:id "M203"^^xsd:string ;
+    neo:level "ControlModule"^^xsd:string ;
+    neo:name "Agitator Motor M-203"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/TV101> a neo:ControlModule,
+        neo:Equipment,
+        neo:_Data ;
+    neo:HAS_TAG <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "Equipment:TV101"^^xsd:string ;
+    neo:id "TV101"^^xsd:string ;
+    neo:level "ControlModule"^^xsd:string ;
+    neo:name "Jacket Steam Valve TV-101"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/XV104> a neo:ControlModule,
+        neo:Equipment,
+        neo:_Data ;
+    neo:HAS_TAG <http://example.org/plant/data/Tag/XV104.POS> ;
+    neo:_key "Equipment:XV104"^^xsd:string ;
+    neo:id "XV104"^^xsd:string ;
+    neo:level "ControlModule"^^xsd:string ;
+    neo:name "Dosing Valve XV-104"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/XV202> a neo:ControlModule,
+        neo:Equipment,
+        neo:_Data ;
+    neo:HAS_TAG <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "Equipment:XV202"^^xsd:string ;
+    neo:id "XV202"^^xsd:string ;
+    neo:level "ControlModule"^^xsd:string ;
+    neo:name "Dosing Valve XV-202"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/XV302> a neo:ControlModule,
+        neo:Equipment,
+        neo:_Data ;
+    neo:HAS_TAG <http://example.org/plant/data/Tag/XV302.POS> ;
+    neo:_key "Equipment:XV302"^^xsd:string ;
+    neo:id "XV302"^^xsd:string ;
+    neo:level "ControlModule"^^xsd:string ;
+    neo:name "Inlet Valve XV-302"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/RL-LIM-2602> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/RM-LIMONENE> ;
+    neo:_key "MaterialLot:RL-LIM-2602"^^xsd:string ;
+    neo:id "RL-LIM-2602"^^xsd:string .
+
+<http://example.org/plant/data/PhaseRun/B-0400.PH-HOLD> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HOLD> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0400.PH-HOLD"^^xsd:string ;
+    neo:actual_duration_min "90"^^xsd:long ;
+    neo:actual_end_temperature_c 8.502e+01 ;
+    neo:end "2026-10-10T10:08:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0400.PH-HOLD"^^xsd:string ;
+    neo:name "Hold"^^xsd:string ;
+    neo:start "2026-10-10T08:38:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0402.PH-DOSE> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-LC.PH-DOSE> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/FT201.PV>,
+        <http://example.org/plant/data/Tag/XV202.POS> ;
+    neo:_key "PhaseRun:B-0402.PH-DOSE"^^xsd:string ;
+    neo:actual_amount_kg 8.459e+02 ;
+    neo:actual_duration_min "20"^^xsd:long ;
+    neo:end "2026-10-12T06:48:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0402.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:start "2026-10-12T06:28:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/PhaseRun/B-0406.PH-HOLD> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HOLD> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0406.PH-HOLD"^^xsd:string ;
+    neo:actual_duration_min "90"^^xsd:long ;
+    neo:actual_end_temperature_c 8.514e+01 ;
+    neo:end "2026-10-16T09:04:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0406.PH-HOLD"^^xsd:string ;
+    neo:name "Hold"^^xsd:string ;
+    neo:start "2026-10-16T07:34:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/DeviceModel/FM-80> a neo:DeviceModel,
+        neo:_Data ;
+    neo:_key "DeviceModel:FM-80"^^xsd:string ;
+    neo:accuracy "+/-0.15 %"^^xsd:string ;
+    neo:calibrationIntervalMonths "36"^^xsd:long ;
+    neo:deviceType "Flow meter"^^xsd:string ;
+    neo:engUnit "kg/min"^^xsd:string ;
+    neo:id "FM-80"^^xsd:string ;
+    neo:lifecycle "active"^^xsd:string ;
+    neo:measuringRangeMax "100"^^xsd:long ;
+    neo:measuringRangeMin "0"^^xsd:long ;
+    neo:name "FM-80 Coriolis flow meter"^^xsd:string .
+
+<http://example.org/plant/data/DeviceModel/TX-200> a neo:DeviceModel,
+        neo:_Data ;
+    neo:_key "DeviceModel:TX-200"^^xsd:string ;
+    neo:accuracy "+/-0.5 K"^^xsd:string ;
+    neo:calibrationIntervalMonths "12"^^xsd:long ;
+    neo:deviceType "Temperature transmitter"^^xsd:string ;
+    neo:engUnit "degC"^^xsd:string ;
+    neo:id "TX-200"^^xsd:string ;
+    neo:lifecycle "discontinued"^^xsd:string ;
+    neo:measuringRangeMax "150"^^xsd:long ;
+    neo:measuringRangeMin "-50"^^xsd:long ;
+    neo:name "TX-200 temperature transmitter"^^xsd:string ;
+    neo:successor "TX-210"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/FT103> a neo:ControlModule,
+        neo:Equipment,
+        neo:_Data ;
+    neo:HAS_TAG <http://example.org/plant/data/Tag/FT103.PV> ;
+    neo:_key "Equipment:FT103"^^xsd:string ;
+    neo:id "FT103"^^xsd:string ;
+    neo:level "ControlModule"^^xsd:string ;
+    neo:name "Dosing Flow Meter FT-103"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/M105> a neo:ControlModule,
+        neo:Equipment,
+        neo:_Data ;
+    neo:HAS_TAG <http://example.org/plant/data/Tag/M105.SPEED> ;
+    neo:_key "Equipment:M105"^^xsd:string ;
+    neo:id "M105"^^xsd:string ;
+    neo:level "ControlModule"^^xsd:string ;
+    neo:name "Agitator Motor M-105"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/PT102> a neo:ControlModule,
+        neo:Equipment,
+        neo:_Data ;
+    neo:HAS_TAG <http://example.org/plant/data/Tag/PT102.PV> ;
+    neo:_key "Equipment:PT102"^^xsd:string ;
+    neo:id "PT102"^^xsd:string ;
+    neo:level "ControlModule"^^xsd:string ;
+    neo:name "Pressure Transmitter PT-102"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/TT204> a neo:ControlModule,
+        neo:Equipment,
+        neo:_Data ;
+    neo:HAS_TAG <http://example.org/plant/data/Tag/TT204.PV> ;
+    neo:_key "Equipment:TT204"^^xsd:string ;
+    neo:id "TT204"^^xsd:string ;
+    neo:level "ControlModule"^^xsd:string ;
+    neo:name "Temperature Transmitter TT-204"^^xsd:string .
+
+<http://example.org/plant/data/Material/RM-CITRAL> a neo:Material,
+        neo:_Data ;
+    neo:_key "Material:RM-CITRAL"^^xsd:string ;
+    neo:id "RM-CITRAL"^^xsd:string ;
+    neo:name "Citral"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-CB-0391> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/IM-CITRUS-BASE> ;
+    neo:_key "MaterialLot:L-CB-0391"^^xsd:string ;
+    neo:id "L-CB-0391"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-CB-0394> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/IM-CITRUS-BASE> ;
+    neo:_key "MaterialLot:L-CB-0394"^^xsd:string ;
+    neo:id "L-CB-0394"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-CB-0397> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/IM-CITRUS-BASE> ;
+    neo:_key "MaterialLot:L-CB-0397"^^xsd:string ;
+    neo:id "L-CB-0397"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-CB-0400> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/IM-CITRUS-BASE> ;
+    neo:_key "MaterialLot:L-CB-0400"^^xsd:string ;
+    neo:id "L-CB-0400"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-CB-0403> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/IM-CITRUS-BASE> ;
+    neo:_key "MaterialLot:L-CB-0403"^^xsd:string ;
+    neo:id "L-CB-0403"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-CB-0406> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/IM-CITRUS-BASE> ;
+    neo:_key "MaterialLot:L-CB-0406"^^xsd:string ;
+    neo:id "L-CB-0406"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-CB-0409> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/IM-CITRUS-BASE> ;
+    neo:_key "MaterialLot:L-CB-0409"^^xsd:string ;
+    neo:id "L-CB-0409"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-CB-0412> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/IM-CITRUS-BASE> ;
+    neo:_key "MaterialLot:L-CB-0412"^^xsd:string ;
+    neo:id "L-CB-0412"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-CB-0415> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/IM-CITRUS-BASE> ;
+    neo:_key "MaterialLot:L-CB-0415"^^xsd:string ;
+    neo:id "L-CB-0415"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/L-CB-0418> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/IM-CITRUS-BASE> ;
+    neo:_key "MaterialLot:L-CB-0418"^^xsd:string ;
+    neo:id "L-CB-0418"^^xsd:string .
+
+<http://example.org/plant/data/PhaseRun/B-0412.PH-HOLD> a neo:PhaseRun,
+        neo:_Data ;
+    neo:EXECUTED_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:INSTANCE_OF <http://example.org/plant/data/Phase/MR-CB.PH-HOLD> ;
+    neo:MEASURED <http://example.org/plant/data/Tag/PT102.PV>,
+        <http://example.org/plant/data/Tag/TT101.PV>,
+        <http://example.org/plant/data/Tag/TV101.OUT> ;
+    neo:_key "PhaseRun:B-0412.PH-HOLD"^^xsd:string ;
+    neo:actual_duration_min "90"^^xsd:long ;
+    neo:actual_end_temperature_c 9.663e+01 ;
+    neo:end "2026-10-22T10:26:00+00:00"^^xsd:dateTime ;
+    neo:id "B-0412.PH-HOLD"^^xsd:string ;
+    neo:name "Hold"^^xsd:string ;
+    neo:start "2026-10-22T08:56:00+00:00"^^xsd:dateTime .
+
+<http://example.org/plant/data/Equipment/FT201> a neo:ControlModule,
+        neo:Equipment,
+        neo:_Data ;
+    neo:HAS_TAG <http://example.org/plant/data/Tag/FT201.PV> ;
+    neo:_key "Equipment:FT201"^^xsd:string ;
+    neo:id "FT201"^^xsd:string ;
+    neo:level "ControlModule"^^xsd:string ;
+    neo:name "Dosing Flow Meter FT-201"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/LT301> a neo:ControlModule,
+        neo:Equipment,
+        neo:_Data ;
+    neo:HAS_TAG <http://example.org/plant/data/Tag/LT301.PV> ;
+    neo:_key "Equipment:LT301"^^xsd:string ;
+    neo:id "LT301"^^xsd:string ;
+    neo:level "ControlModule"^^xsd:string ;
+    neo:name "Level Transmitter LT-301"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/M201> a neo:Equipment,
+        neo:Unit,
+        neo:_Data ;
+    neo:CONTAINS <http://example.org/plant/data/Equipment/M201-AGIT>,
+        <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:_key "Equipment:M201"^^xsd:string ;
+    neo:id "M201"^^xsd:string ;
+    neo:level "Unit"^^xsd:string ;
+    neo:name "Mixer M-201"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/PC01> a neo:Equipment,
+        neo:ProcessCell,
+        neo:_Data ;
+    neo:CONTAINS <http://example.org/plant/data/Equipment/M201>,
+        <http://example.org/plant/data/Equipment/R101>,
+        <http://example.org/plant/data/Equipment/T301> ;
+    neo:_key "Equipment:PC01"^^xsd:string ;
+    neo:id "PC01"^^xsd:string ;
+    neo:level "ProcessCell"^^xsd:string ;
+    neo:name "Compounding"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/R101> a neo:Equipment,
+        neo:Unit,
+        neo:_Data ;
+    neo:CONTAINS <http://example.org/plant/data/Equipment/R101-AGIT>,
+        <http://example.org/plant/data/Equipment/R101-DOSE>,
+        <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:_key "Equipment:R101"^^xsd:string ;
+    neo:id "R101"^^xsd:string ;
+    neo:level "Unit"^^xsd:string ;
+    neo:name "Reactor R-101"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/T301> a neo:Equipment,
+        neo:Unit,
+        neo:_Data ;
+    neo:CONTAINS <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:_key "Equipment:T301"^^xsd:string ;
+    neo:id "T301"^^xsd:string ;
+    neo:level "Unit"^^xsd:string ;
+    neo:name "Storage Tank T-301"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/TT301> a neo:ControlModule,
+        neo:Equipment,
+        neo:_Data ;
+    neo:HAS_TAG <http://example.org/plant/data/Tag/TT301.PV> ;
+    neo:_key "Equipment:TT301"^^xsd:string ;
+    neo:id "TT301"^^xsd:string ;
+    neo:level "ControlModule"^^xsd:string ;
+    neo:name "Temperature Transmitter TT-301"^^xsd:string .
+
+<http://example.org/plant/data/Material/RM-LIMONENE> a neo:Material,
+        neo:_Data ;
+    neo:_key "Material:RM-LIMONENE"^^xsd:string ;
+    neo:id "RM-LIMONENE"^^xsd:string ;
+    neo:name "d-Limonene"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/RL-LIM-2600> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/RM-LIMONENE> ;
+    neo:_key "MaterialLot:RL-LIM-2600"^^xsd:string ;
+    neo:id "RL-LIM-2600"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/RL-LIM-2601> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/RM-LIMONENE> ;
+    neo:_key "MaterialLot:RL-LIM-2601"^^xsd:string ;
+    neo:id "RL-LIM-2601"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/RL-TRP-5052> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/RM-TERPINEOL> ;
+    neo:_key "MaterialLot:RL-TRP-5052"^^xsd:string ;
+    neo:id "RL-TRP-5052"^^xsd:string .
+
+<http://example.org/plant/data/Material/RM-TERPINEOL> a neo:Material,
+        neo:_Data ;
+    neo:_key "Material:RM-TERPINEOL"^^xsd:string ;
+    neo:id "RM-TERPINEOL"^^xsd:string ;
+    neo:name "alpha-Terpineol"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/RL-CIT-3100> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/RM-CITRAL> ;
+    neo:_key "MaterialLot:RL-CIT-3100"^^xsd:string ;
+    neo:id "RL-CIT-3100"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/RL-CIT-3101> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/RM-CITRAL> ;
+    neo:_key "MaterialLot:RL-CIT-3101"^^xsd:string ;
+    neo:id "RL-CIT-3101"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/RL-ETH-4265> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/RM-ETHANOL> ;
+    neo:_key "MaterialLot:RL-ETH-4265"^^xsd:string ;
+    neo:id "RL-ETH-4265"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/RL-TRP-5050> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/RM-TERPINEOL> ;
+    neo:_key "MaterialLot:RL-TRP-5050"^^xsd:string ;
+    neo:id "RL-TRP-5050"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/RL-TRP-5051> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/RM-TERPINEOL> ;
+    neo:_key "MaterialLot:RL-TRP-5051"^^xsd:string ;
+    neo:id "RL-TRP-5051"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/RL-ETH-4266> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/RM-ETHANOL> ;
+    neo:_key "MaterialLot:RL-ETH-4266"^^xsd:string ;
+    neo:id "RL-ETH-4266"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/RL-ETH-4267> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/RM-ETHANOL> ;
+    neo:_key "MaterialLot:RL-ETH-4267"^^xsd:string ;
+    neo:id "RL-ETH-4267"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/RL-ETH-4268> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/RM-ETHANOL> ;
+    neo:_key "MaterialLot:RL-ETH-4268"^^xsd:string ;
+    neo:id "RL-ETH-4268"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/RL-ETH-4269> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/RM-ETHANOL> ;
+    neo:_key "MaterialLot:RL-ETH-4269"^^xsd:string ;
+    neo:id "RL-ETH-4269"^^xsd:string .
+
+<http://example.org/plant/data/MaterialLot/RL-TRP-5049> a neo:MaterialLot,
+        neo:_Data ;
+    neo:OF_MATERIAL <http://example.org/plant/data/Material/RM-TERPINEOL> ;
+    neo:_key "MaterialLot:RL-TRP-5049"^^xsd:string ;
+    neo:id "RL-TRP-5049"^^xsd:string .
+
+<http://example.org/plant/data/Material/RM-ETHANOL> a neo:Material,
+        neo:_Data ;
+    neo:_key "Material:RM-ETHANOL"^^xsd:string ;
+    neo:id "RM-ETHANOL"^^xsd:string ;
+    neo:name "Ethanol"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/TT101> a neo:ControlModule,
+        neo:Equipment,
+        neo:_Data ;
+    neo:HAS_TAG <http://example.org/plant/data/Tag/TT101.PV> ;
+    neo:_key "Equipment:TT101"^^xsd:string ;
+    neo:id "TT101"^^xsd:string ;
+    neo:level "ControlModule"^^xsd:string ;
+    neo:name "Temperature Transmitter TT-101"^^xsd:string .
+
+<http://example.org/plant/data/Phase/MR-CB.PH-AGIT> a neo:Phase,
+        neo:_Data ;
+    neo:RUNS_ON <http://example.org/plant/data/Equipment/R101-AGIT> ;
+    neo:_key "Phase:MR-CB.PH-AGIT"^^xsd:string ;
+    neo:durationMin "195"^^xsd:long ;
+    neo:id "MR-CB.PH-AGIT"^^xsd:string ;
+    neo:name "Agitate"^^xsd:string ;
+    neo:sp_speed_rpm "120"^^xsd:long ;
+    neo:startMin "30"^^xsd:long ;
+    neo:type "AGITATE"^^xsd:string .
+
+<http://example.org/plant/data/Phase/MR-CB.PH-COOL> a neo:Phase,
+        neo:_Data ;
+    neo:RUNS_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:_key "Phase:MR-CB.PH-COOL"^^xsd:string ;
+    neo:durationMin "45"^^xsd:long ;
+    neo:id "MR-CB.PH-COOL"^^xsd:string ;
+    neo:name "Cool"^^xsd:string ;
+    neo:sp_temperature_c "30"^^xsd:long ;
+    neo:startMin "180"^^xsd:long ;
+    neo:type "COOL"^^xsd:string .
+
+<http://example.org/plant/data/Phase/MR-CB.PH-DOSE> a neo:Phase,
+        neo:_Data ;
+    neo:RUNS_ON <http://example.org/plant/data/Equipment/R101-DOSE> ;
+    neo:USES_MATERIAL <http://example.org/plant/data/Material/RM-CITRAL>,
+        <http://example.org/plant/data/Material/RM-ETHANOL>,
+        <http://example.org/plant/data/Material/RM-LIMONENE> ;
+    neo:_key "Phase:MR-CB.PH-DOSE"^^xsd:string ;
+    neo:durationMin "30"^^xsd:long ;
+    neo:id "MR-CB.PH-DOSE"^^xsd:string ;
+    neo:name "Dose raw materials"^^xsd:string ;
+    neo:sp_amount_kg "1000"^^xsd:long ;
+    neo:startMin "0"^^xsd:long ;
+    neo:type "DOSE"^^xsd:string .
+
+<http://example.org/plant/data/Phase/MR-CB.PH-HEAT> a neo:Phase,
+        neo:_Data ;
+    neo:RUNS_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:_key "Phase:MR-CB.PH-HEAT"^^xsd:string ;
+    neo:durationMin "60"^^xsd:long ;
+    neo:id "MR-CB.PH-HEAT"^^xsd:string ;
+    neo:name "Heat"^^xsd:string ;
+    neo:sp_temperature_c "85"^^xsd:long ;
+    neo:startMin "30"^^xsd:long ;
+    neo:type "HEAT"^^xsd:string .
+
+<http://example.org/plant/data/Phase/MR-CB.PH-HOLD> a neo:Phase,
+        neo:_Data ;
+    neo:RUNS_ON <http://example.org/plant/data/Equipment/R101-TEMP> ;
+    neo:_key "Phase:MR-CB.PH-HOLD"^^xsd:string ;
+    neo:durationMin "90"^^xsd:long ;
+    neo:id "MR-CB.PH-HOLD"^^xsd:string ;
+    neo:name "Hold"^^xsd:string ;
+    neo:sp_hold_min "90"^^xsd:long ;
+    neo:sp_temperature_c "85"^^xsd:long ;
+    neo:startMin "90"^^xsd:long ;
+    neo:type "HOLD"^^xsd:string .
+
+<http://example.org/plant/data/Tag/FT103.PV> a neo:Tag,
+        neo:_Data ;
+    neo:_key "Tag:FT103.PV"^^xsd:string ;
+    neo:datatype "float64"^^xsd:string ;
+    neo:description "R-101 dosing flow"^^xsd:string ;
+    neo:engUnit "kg/min"^^xsd:string ;
+    neo:id "FT103.PV"^^xsd:string ;
+    neo:timeSeriesStore "timescaledb:staging.process_value"^^xsd:string ;
+    neo:topic "givaudan/dortmund/production/pc01/r101/r101-dose/ft103/pv"^^xsd:string .
+
+<http://example.org/plant/data/Tag/M105.SPEED> a neo:Tag,
+        neo:_Data ;
+    neo:_key "Tag:M105.SPEED"^^xsd:string ;
+    neo:datatype "float64"^^xsd:string ;
+    neo:description "R-101 agitator speed"^^xsd:string ;
+    neo:engUnit "rpm"^^xsd:string ;
+    neo:id "M105.SPEED"^^xsd:string ;
+    neo:timeSeriesStore "timescaledb:staging.process_value"^^xsd:string ;
+    neo:topic "givaudan/dortmund/production/pc01/r101/r101-agit/m105/speed"^^xsd:string .
+
+<http://example.org/plant/data/Tag/XV104.POS> a neo:Tag,
+        neo:_Data ;
+    neo:_key "Tag:XV104.POS"^^xsd:string ;
+    neo:datatype "int64"^^xsd:string ;
+    neo:description "R-101 dosing valve position (0/1)"^^xsd:string ;
+    neo:engUnit "-"^^xsd:string ;
+    neo:id "XV104.POS"^^xsd:string ;
+    neo:timeSeriesStore "timescaledb:staging.process_value"^^xsd:string ;
+    neo:topic "givaudan/dortmund/production/pc01/r101/r101-dose/xv104/pos"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/R101-AGIT> a neo:Equipment,
+        neo:EquipmentModule,
+        neo:_Data ;
+    neo:CONTAINS <http://example.org/plant/data/Equipment/M105> ;
+    neo:_key "Equipment:R101-AGIT"^^xsd:string ;
+    neo:id "R101-AGIT"^^xsd:string ;
+    neo:level "EquipmentModule"^^xsd:string ;
+    neo:name "R-101 Agitation"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/R101-DOSE> a neo:Equipment,
+        neo:EquipmentModule,
+        neo:_Data ;
+    neo:CONTAINS <http://example.org/plant/data/Equipment/FT103>,
+        <http://example.org/plant/data/Equipment/XV104> ;
+    neo:_key "Equipment:R101-DOSE"^^xsd:string ;
+    neo:id "R101-DOSE"^^xsd:string ;
+    neo:level "EquipmentModule"^^xsd:string ;
+    neo:name "R-101 Dosing"^^xsd:string .
+
+<http://example.org/plant/data/MasterRecipe/MR-CB> a neo:MasterRecipe,
+        neo:_Data ;
+    neo:HAS_UNIT_PROCEDURE <http://example.org/plant/data/UnitProcedure/MR-CB.UP-REACT> ;
+    neo:MAKES <http://example.org/plant/data/Material/IM-CITRUS-BASE> ;
+    neo:_key "MasterRecipe:MR-CB"^^xsd:string ;
+    neo:id "MR-CB"^^xsd:string ;
+    neo:name "Citrus Base"^^xsd:string ;
+    neo:version "3"^^xsd:long .
+
+<http://example.org/plant/data/Material/IM-CITRUS-BASE> a neo:Material,
+        neo:_Data ;
+    neo:_key "Material:IM-CITRUS-BASE"^^xsd:string ;
+    neo:id "IM-CITRUS-BASE"^^xsd:string ;
+    neo:name "Citrus Base (intermediate)"^^xsd:string .
+
+<http://example.org/plant/data/Phase/MR-LC.PH-DOSE> a neo:Phase,
+        neo:_Data ;
+    neo:RUNS_ON <http://example.org/plant/data/Equipment/M201-DOSE> ;
+    neo:USES_MATERIAL <http://example.org/plant/data/Material/IM-CITRUS-BASE>,
+        <http://example.org/plant/data/Material/RM-ETHANOL>,
+        <http://example.org/plant/data/Material/RM-TERPINEOL> ;
+    neo:_key "Phase:MR-LC.PH-DOSE"^^xsd:string ;
+    neo:durationMin "20"^^xsd:long ;
+    neo:id "MR-LC.PH-DOSE"^^xsd:string ;
+    neo:name "Dose components"^^xsd:string ;
+    neo:sp_amount_kg "850"^^xsd:long ;
+    neo:startMin "0"^^xsd:long ;
+    neo:type "DOSE"^^xsd:string .
+
+<http://example.org/plant/data/Phase/MR-LC.PH-MIX> a neo:Phase,
+        neo:_Data ;
+    neo:RUNS_ON <http://example.org/plant/data/Equipment/M201-AGIT> ;
+    neo:_key "Phase:MR-LC.PH-MIX"^^xsd:string ;
+    neo:durationMin "60"^^xsd:long ;
+    neo:id "MR-LC.PH-MIX"^^xsd:string ;
+    neo:name "Mix"^^xsd:string ;
+    neo:sp_max_temperature_c "35"^^xsd:long ;
+    neo:sp_speed_rpm "200"^^xsd:long ;
+    neo:startMin "20"^^xsd:long ;
+    neo:type "MIX"^^xsd:string .
+
+<http://example.org/plant/data/Phase/MR-LC.PH-TRANSFER> a neo:Phase,
+        neo:_Data ;
+    neo:RUNS_ON <http://example.org/plant/data/Equipment/T301-FILL> ;
+    neo:_key "Phase:MR-LC.PH-TRANSFER"^^xsd:string ;
+    neo:durationMin "30"^^xsd:long ;
+    neo:id "MR-LC.PH-TRANSFER"^^xsd:string ;
+    neo:name "Transfer to tank"^^xsd:string ;
+    neo:sp_amount_kg "850"^^xsd:long ;
+    neo:startMin "80"^^xsd:long ;
+    neo:type "TRANSFER"^^xsd:string .
+
+<http://example.org/plant/data/Tag/FT201.PV> a neo:Tag,
+        neo:_Data ;
+    neo:_key "Tag:FT201.PV"^^xsd:string ;
+    neo:datatype "float64"^^xsd:string ;
+    neo:description "M-201 dosing flow"^^xsd:string ;
+    neo:engUnit "kg/min"^^xsd:string ;
+    neo:id "FT201.PV"^^xsd:string ;
+    neo:limitLo 2e+01 ;
+    neo:timeSeriesStore "timescaledb:staging.process_value"^^xsd:string ;
+    neo:topic "givaudan/dortmund/production/pc01/m201/m201-dose/ft201/pv"^^xsd:string .
+
+<http://example.org/plant/data/Tag/M203.SPEED> a neo:Tag,
+        neo:_Data ;
+    neo:_key "Tag:M203.SPEED"^^xsd:string ;
+    neo:datatype "float64"^^xsd:string ;
+    neo:description "M-201 agitator speed"^^xsd:string ;
+    neo:engUnit "rpm"^^xsd:string ;
+    neo:id "M203.SPEED"^^xsd:string ;
+    neo:timeSeriesStore "timescaledb:staging.process_value"^^xsd:string ;
+    neo:topic "givaudan/dortmund/production/pc01/m201/m201-agit/m203/speed"^^xsd:string .
+
+<http://example.org/plant/data/Tag/TT301.PV> a neo:Tag,
+        neo:_Data ;
+    neo:_key "Tag:TT301.PV"^^xsd:string ;
+    neo:datatype "float64"^^xsd:string ;
+    neo:description "T-301 product temperature"^^xsd:string ;
+    neo:engUnit "degC"^^xsd:string ;
+    neo:id "TT301.PV"^^xsd:string ;
+    neo:limitHi 3e+01 ;
+    neo:limitHiHi 3.5e+01 ;
+    neo:timeSeriesStore "timescaledb:staging.process_value"^^xsd:string ;
+    neo:topic "givaudan/dortmund/production/pc01/t301/t301-fill/tt301/pv"^^xsd:string .
+
+<http://example.org/plant/data/Tag/XV202.POS> a neo:Tag,
+        neo:_Data ;
+    neo:_key "Tag:XV202.POS"^^xsd:string ;
+    neo:datatype "int64"^^xsd:string ;
+    neo:description "M-201 dosing valve position (0/1)"^^xsd:string ;
+    neo:engUnit "-"^^xsd:string ;
+    neo:id "XV202.POS"^^xsd:string ;
+    neo:timeSeriesStore "timescaledb:staging.process_value"^^xsd:string ;
+    neo:topic "givaudan/dortmund/production/pc01/m201/m201-dose/xv202/pos"^^xsd:string .
+
+<http://example.org/plant/data/Tag/XV302.POS> a neo:Tag,
+        neo:_Data ;
+    neo:_key "Tag:XV302.POS"^^xsd:string ;
+    neo:datatype "int64"^^xsd:string ;
+    neo:description "T-301 inlet valve position (0/1)"^^xsd:string ;
+    neo:engUnit "-"^^xsd:string ;
+    neo:id "XV302.POS"^^xsd:string ;
+    neo:timeSeriesStore "timescaledb:staging.process_value"^^xsd:string ;
+    neo:topic "givaudan/dortmund/production/pc01/t301/t301-fill/xv302/pos"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/M201-AGIT> a neo:Equipment,
+        neo:EquipmentModule,
+        neo:_Data ;
+    neo:CONTAINS <http://example.org/plant/data/Equipment/M203>,
+        <http://example.org/plant/data/Equipment/TT204> ;
+    neo:_key "Equipment:M201-AGIT"^^xsd:string ;
+    neo:id "M201-AGIT"^^xsd:string ;
+    neo:level "EquipmentModule"^^xsd:string ;
+    neo:name "M-201 Agitation"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/M201-DOSE> a neo:Equipment,
+        neo:EquipmentModule,
+        neo:_Data ;
+    neo:CONTAINS <http://example.org/plant/data/Equipment/FT201>,
+        <http://example.org/plant/data/Equipment/XV202> ;
+    neo:_key "Equipment:M201-DOSE"^^xsd:string ;
+    neo:id "M201-DOSE"^^xsd:string ;
+    neo:level "EquipmentModule"^^xsd:string ;
+    neo:name "M-201 Dosing"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/T301-FILL> a neo:Equipment,
+        neo:EquipmentModule,
+        neo:_Data ;
+    neo:CONTAINS <http://example.org/plant/data/Equipment/LT301>,
+        <http://example.org/plant/data/Equipment/TT301>,
+        <http://example.org/plant/data/Equipment/XV302> ;
+    neo:_key "Equipment:T301-FILL"^^xsd:string ;
+    neo:id "T301-FILL"^^xsd:string ;
+    neo:level "EquipmentModule"^^xsd:string ;
+    neo:name "T-301 Filling"^^xsd:string .
+
+<http://example.org/plant/data/Material/FG-LEMON-COMPOUND> a neo:Material,
+        neo:_Data ;
+    neo:_key "Material:FG-LEMON-COMPOUND"^^xsd:string ;
+    neo:id "FG-LEMON-COMPOUND"^^xsd:string ;
+    neo:name "Lemon Compound"^^xsd:string .
+
+<http://example.org/plant/data/Tag/LT301.PV> a neo:Tag,
+        neo:_Data ;
+    neo:_key "Tag:LT301.PV"^^xsd:string ;
+    neo:datatype "float64"^^xsd:string ;
+    neo:description "T-301 level"^^xsd:string ;
+    neo:engUnit "%"^^xsd:string ;
+    neo:id "LT301.PV"^^xsd:string ;
+    neo:limitHi 9.5e+01 ;
+    neo:limitHiHi 9.8e+01 ;
+    neo:timeSeriesStore "timescaledb:staging.process_value"^^xsd:string ;
+    neo:topic "givaudan/dortmund/production/pc01/t301/t301-fill/lt301/pv"^^xsd:string .
+
+<http://example.org/plant/data/Tag/TT204.PV> a neo:Tag,
+        neo:_Data ;
+    neo:_key "Tag:TT204.PV"^^xsd:string ;
+    neo:datatype "float64"^^xsd:string ;
+    neo:description "M-201 product temperature"^^xsd:string ;
+    neo:engUnit "degC"^^xsd:string ;
+    neo:id "TT204.PV"^^xsd:string ;
+    neo:limitHi 3.5e+01 ;
+    neo:limitHiHi 4e+01 ;
+    neo:timeSeriesStore "timescaledb:staging.process_value"^^xsd:string ;
+    neo:topic "givaudan/dortmund/production/pc01/m201/m201-agit/tt204/pv"^^xsd:string .
+
+<http://example.org/plant/data/MasterRecipe/MR-LC> a neo:MasterRecipe,
+        neo:_Data ;
+    neo:HAS_UNIT_PROCEDURE <http://example.org/plant/data/UnitProcedure/MR-LC.UP-BLEND>,
+        <http://example.org/plant/data/UnitProcedure/MR-LC.UP-STORE> ;
+    neo:MAKES <http://example.org/plant/data/Material/FG-LEMON-COMPOUND> ;
+    neo:_key "MasterRecipe:MR-LC"^^xsd:string ;
+    neo:id "MR-LC"^^xsd:string ;
+    neo:name "Lemon Compound"^^xsd:string ;
+    neo:version "1"^^xsd:long .
+
+<http://example.org/plant/data/Tag/TV101.OUT> a neo:Tag,
+        neo:_Data ;
+    neo:_key "Tag:TV101.OUT"^^xsd:string ;
+    neo:datatype "float64"^^xsd:string ;
+    neo:description "R-101 jacket steam valve output"^^xsd:string ;
+    neo:engUnit "%"^^xsd:string ;
+    neo:id "TV101.OUT"^^xsd:string ;
+    neo:timeSeriesStore "timescaledb:staging.process_value"^^xsd:string ;
+    neo:topic "givaudan/dortmund/production/pc01/r101/r101-temp/tv101/out"^^xsd:string .
+
+<http://example.org/plant/data/Tag/PT102.PV> a neo:Tag,
+        neo:_Data ;
+    neo:_key "Tag:PT102.PV"^^xsd:string ;
+    neo:datatype "float64"^^xsd:string ;
+    neo:description "R-101 head pressure"^^xsd:string ;
+    neo:engUnit "bar"^^xsd:string ;
+    neo:id "PT102.PV"^^xsd:string ;
+    neo:limitHi 2.5e+00 ;
+    neo:limitHiHi 3e+00 ;
+    neo:timeSeriesStore "timescaledb:staging.process_value"^^xsd:string ;
+    neo:topic "givaudan/dortmund/production/pc01/r101/r101-temp/pt102/pv"^^xsd:string .
+
+<http://example.org/plant/data/Tag/TT101.PV> a neo:Tag,
+        neo:_Data ;
+    neo:_key "Tag:TT101.PV"^^xsd:string ;
+    neo:datatype "float64"^^xsd:string ;
+    neo:description "R-101 product temperature"^^xsd:string ;
+    neo:engUnit "degC"^^xsd:string ;
+    neo:id "TT101.PV"^^xsd:string ;
+    neo:limitHi 9e+01 ;
+    neo:limitHiHi 9.4e+01 ;
+    neo:timeSeriesStore "timescaledb:staging.process_value"^^xsd:string ;
+    neo:topic "givaudan/dortmund/production/pc01/r101/r101-temp/tt101/pv"^^xsd:string .
+
+<http://example.org/plant/data/Equipment/R101-TEMP> a neo:Equipment,
+        neo:EquipmentModule,
+        neo:_Data ;
+    neo:CONTAINS <http://example.org/plant/data/Equipment/PT102>,
+        <http://example.org/plant/data/Equipment/TT101>,
+        <http://example.org/plant/data/Equipment/TV101> ;
+    neo:_key "Equipment:R101-TEMP"^^xsd:string ;
+    neo:id "R101-TEMP"^^xsd:string ;
+    neo:level "EquipmentModule"^^xsd:string ;
+    neo:name "R-101 Temperature Control"^^xsd:string .
+

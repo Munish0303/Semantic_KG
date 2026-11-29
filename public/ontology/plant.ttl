@@ -1,0 +1,676 @@
+@prefix p:    <http://example.org/plant#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# =====================================================================================================
+# ISA-88 Plant Ontology: the semantic layer on top of the Neo4j plant knowledge graph.
+#
+# It is imported into Neo4j with n10s (neosemantics) and is then itself part of the graph:
+#   - owl:Class            -> (:Resource:Class)            one per Neo4j label (p:neo4jLabel)
+#   - owl:ObjectProperty   -> (:Resource:ObjectProperty)    one per relationship type (p:neo4jType)
+#   - skos:Concept         -> (:Resource:Concept)           controlled vocabularies for property values
+#   - the capability taxonomy (p:ProcessCapability and subclasses) -> (:Resource:Class:Capability)
+# The data graph links into the ontology: (EquipmentModule)-[:PROVIDES]->(:Capability) etc.
+#
+# What the layer is used for (see the app):
+#   1. Grounding the LLM: definitions, German ISA-88 terms, synonyms, relationship readings, code meanings.
+#   2. Driving the change-impact traversal: p:impactDirection / p:impactCategory / p:impactBoundary.
+#   3. Capability reasoning: subsumption (rdfs:subClassOf) + parameter rules (p:requirementParameter ...).
+#   4. Data quality: SHACL shapes in shapes.ttl validate the graph against this model.
+#
+# All plant data is simulated. German terms follow DIN EN 61512 (the German edition of ISA-88) where one exists.
+# =====================================================================================================
+
+<http://example.org/plant> a owl:Ontology ;
+    rdfs:label "ISA-88 Plant Ontology"@en , "ISA-88 Anlagenontologie"@de ;
+    dct:description "Semantic layer for an ISA-88 batch plant knowledge graph (simulated data)."@en ;
+    owl:versionInfo "1.0.0" .
+
+# ---------- annotation properties used by the app -------------------------------------------------
+p:neo4jLabel        a owl:AnnotationProperty ; rdfs:comment "Neo4j label that holds the instances of this class."@en .
+p:neo4jType         a owl:AnnotationProperty ; rdfs:comment "Neo4j relationship type that implements this object property."@en .
+p:pattern           a owl:AnnotationProperty ; rdfs:comment "A valid (:Start)-[:TYPE]->(:End) pattern in the graph."@en .
+p:reading           a owl:AnnotationProperty ; rdfs:comment "How to read the relationship in plain English, start to end."@en .
+p:impactDirection   a owl:AnnotationProperty ; rdfs:comment "forward: a change of the start node affects the end node; reverse: a change of the end node affects the start node; none: no propagation."@en .
+p:impactCategory    a owl:AnnotationProperty ; rdfs:comment "Section of the impact report: design, hardware, people, documentation, history, quality."@en .
+p:impactBoundary    a owl:AnnotationProperty ; rdfs:comment "true: the impact traversal does not enter nodes of this class (too general to be 'affected')."@en .
+p:timeProperty      a owl:AnnotationProperty ; rdfs:comment "Property holding the point in time of an instance (used for time-window filters)."@en .
+p:validFromProperty a owl:AnnotationProperty ; rdfs:comment "Relationship property where a validity window starts."@en .
+p:validToProperty   a owl:AnnotationProperty ; rdfs:comment "Relationship property where a validity window ends (null = still valid)."@en .
+p:requirementParameter a owl:AnnotationProperty ; rdfs:comment "Phase setpoint (without sp_) that a capability must satisfy."@en .
+p:limitProperty     a owl:AnnotationProperty ; rdfs:comment "Property on the PROVIDES relationship that limits the capability."@en .
+p:comparison        a owl:AnnotationProperty ; rdfs:comment "<= : setpoint must not exceed the limit; >= : setpoint must not be below the limit."@en .
+p:appliesTo         a owl:AnnotationProperty ; rdfs:comment "Label.property whose values this concept scheme defines."@en .
+p:avoidTerm         a owl:AnnotationProperty ; rdfs:comment "Term that should not be used for this concept (ambiguous or wrong)."@en .
+p:requiresCapability a owl:AnnotationProperty ; rdfs:comment "The capability a phase of this type needs."@en .
+# naming conventions: how instances are identified in the graph vs how people write them
+p:idProperty  a owl:AnnotationProperty ; rdfs:comment "Property that identifies an instance of this class (its key)."@en .
+p:idExample   a owl:AnnotationProperty ; rdfs:comment "An identifier exactly as stored in the graph."@en .
+p:idWrittenAs a owl:AnnotationProperty ; rdfs:comment "How people usually write that identifier in questions, e-mails and documents."@en .
+p:idRule      a owl:AnnotationProperty ; rdfs:comment "How to turn what people write into the stored identifier."@en .
+
+# =====================================================================================================
+# Classes
+# =====================================================================================================
+p:PlantConcept a owl:Class ;
+    rdfs:label "Plant concept"@en , "Anlagenbegriff"@de ;
+    skos:definition "Root of all classes in the plant ontology."@en ;
+    p:impactBoundary false .
+
+# ---------- ISA-88 Physical Model -----------------------------------------------------------------
+p:Equipment a owl:Class ; rdfs:subClassOf p:PlantConcept ;
+    p:neo4jLabel "Equipment" ;
+    rdfs:label "Equipment"@en , "Ausrüstung"@de ;
+    skos:altLabel "plant equipment"@en , "Anlagenteil"@de , "Betriebsmittel"@de ;
+    skos:definition "Any element of the ISA-88 physical model. Parent and child are linked by CONTAINS."@en ;
+    p:avoidTerm "asset tree" , "plant tree" ;
+    p:impactCategory "design" .
+
+p:Enterprise a owl:Class ; rdfs:subClassOf p:Equipment ;
+    p:neo4jLabel "Enterprise" ;
+    rdfs:label "Enterprise"@en , "Unternehmen"@de ;
+    skos:altLabel "company"@en , "Konzern"@de ;
+    skos:definition "Top level of the physical model: the company."@en ;
+    p:impactBoundary true ; p:impactCategory "design" .
+
+p:Site a owl:Class ; rdfs:subClassOf p:Equipment ;
+    p:neo4jLabel "Site" ;
+    rdfs:label "Site"@en , "Werk"@de ;
+    skos:altLabel "plant site"@en , "factory"@en , "Standort"@de ;
+    skos:definition "A geographical production location of the enterprise (here: Dortmund)."@en ;
+    p:impactBoundary true ; p:impactCategory "design" .
+
+p:Area a owl:Class ; rdfs:subClassOf p:Equipment ;
+    p:neo4jLabel "Area" ;
+    rdfs:label "Area"@en , "Bereich"@de ;
+    skos:altLabel "production area"@en , "Betriebsbereich"@de ;
+    skos:definition "A physical, geographical or logical grouping within a site (here: Production)."@en ;
+    p:impactBoundary true ; p:impactCategory "design" .
+
+p:ProcessCell a owl:Class ; rdfs:subClassOf p:Equipment ;
+    p:neo4jLabel "ProcessCell" ;
+    p:idProperty "id" ; p:idExample "PC01" ;
+    p:idWrittenAs "PC-01, PC 01, Compounding" ;
+    p:idRule "letters + digits, drop hyphens and spaces between letters and digits (R-101 -> R101); the name Compounding is in name" ;
+    rdfs:label "Process cell"@en , "Prozesszelle"@de ;
+    skos:altLabel "production line"@en , "Anlage"@de , "Produktionsanlage"@de ;
+    skos:definition "A logical grouping of units that together produce a batch (PC01 Compounding)."@en ;
+    p:impactCategory "design" .
+
+p:Unit a owl:Class ; rdfs:subClassOf p:Equipment ;
+    p:neo4jLabel "Unit" ;
+    p:idProperty "id" ; p:idExample "R101" ;
+    p:idWrittenAs "R-101, Reactor R-101, M-201, T-301" ;
+    p:idRule "letters + digits, drop hyphens and spaces between letters and digits (R-101 -> R101); same for M201, T301" ;
+    rdfs:label "Unit"@en , "Teilanlage"@de ;
+    skos:altLabel "reactor"@en , "mixer"@en , "tank"@en , "vessel"@en , "Apparat"@de , "Behälter"@de , "Kessel"@de , "Rührkessel"@de , "Reaktor"@de , "Mischer"@de , "Tank"@de ;
+    skos:definition "Equipment where one major processing activity happens on one batch at a time, e.g. Reactor R-101 (id R101), Mixer M-201 (M201), Storage Tank T-301 (T301)."@en ;
+    p:avoidTerm "machine" ;
+    p:impactCategory "design" .
+
+p:EquipmentModule a owl:Class ; rdfs:subClassOf p:Equipment ;
+    p:neo4jLabel "EquipmentModule" ;
+    p:idProperty "id" ; p:idExample "R101-TEMP" ;
+    p:idWrittenAs "R-101 temperature control, R-101 Temperaturregelung" ;
+    p:idRule "<unit id without hyphen>-<DOSE|TEMP|AGIT>: R101-DOSE, R101-TEMP, R101-AGIT, M201-DOSE" ;
+    rdfs:label "Equipment module"@en , "Technische Einrichtung"@de ;
+    skos:altLabel "function group"@en , "Funktionsgruppe"@de , "Funktionseinheit"@de ;
+    skos:definition "A functional group of equipment inside a unit that carries out a minor processing activity, e.g. dosing (R101-DOSE), temperature control (R101-TEMP), agitation (R101-AGIT)."@en ;
+    p:impactCategory "design" .
+
+p:ControlModule a owl:Class ; rdfs:subClassOf p:Equipment ;
+    p:neo4jLabel "ControlModule" ;
+    p:idProperty "id" ; p:idExample "TT101" ;
+    p:idWrittenAs "TT-101, TT 101, transmitter TT-101" ;
+    p:idRule "letters + digits, drop hyphens and spaces between letters and digits (R-101 -> R101); same for TV101, PT102, FT103, XV104" ;
+    rdfs:label "Control module"@en , "Einzelsteuereinheit"@de ;
+    skos:altLabel "instrument position"@en , "measuring point"@en , "loop"@en , "sensor"@en , "actuator"@en , "transmitter position"@en , "PLT-Stelle"@de , "Messstelle"@de , "Stellglied"@de ;
+    skos:definition "Lowest level of the physical model: a sensor, actuator or a combination controlled as one, e.g. temperature transmitter TT101, valve XV104. It is a POSITION; the hardware installed in it is a PhysicalDevice."@en ;
+    p:impactCategory "design" .
+
+# ---------- Hardware ---------------------------------------------------------------------------------
+p:PhysicalDevice a owl:Class ; rdfs:subClassOf p:PlantConcept ;
+    p:neo4jLabel "PhysicalDevice" ;
+    p:idProperty "serial" ; p:idExample "SN-TT-48211" ;
+    p:idWrittenAs "SN-TT-48211, serial 48211" ;
+    p:idRule "PhysicalDevice has NO id property: match on serial, which keeps its hyphens" ;
+    rdfs:label "Physical device"@en , "Feldgerät"@de ;
+    skos:altLabel "instrument"@en , "transmitter"@en , "hardware"@en , "serial-numbered device"@en , "Gerät"@de , "Messumformer"@de , "Transmitter"@de ;
+    skos:definition "A concrete, serial-numbered piece of hardware (property serial). It is installed at a control module position for a period of time (INSTALLED_AT {from, to}; to = null means still installed)."@en ;
+    p:avoidTerm "asset" ;
+    p:impactCategory "hardware" .
+
+p:DeviceModel a owl:Class ; rdfs:subClassOf p:PlantConcept ;
+    p:neo4jLabel "DeviceModel" ;
+    p:idProperty "id" ; p:idExample "TX-200" ;
+    p:idWrittenAs "TX-200, TX200, TX-200 transmitter" ;
+    p:idRule "id keeps the hyphen (TX-200, TX-210, PX-50); name is a long description such as \"TX-200 temperature transmitter\", so match on id, never on name" ;
+    rdfs:label "Device model"@en , "Gerätetyp"@de ;
+    skos:altLabel "product type"@en , "model"@en , "Typ"@de , "Modell"@de ;
+    skos:definition "A manufacturer's product type (e.g. TX-200) with measuring range, accuracy, calibration interval and lifecycle status (active or discontinued)."@en ;
+    p:impactCategory "hardware" .
+
+p:Tag a owl:Class ; rdfs:subClassOf p:PlantConcept ;
+    p:neo4jLabel "Tag" ;
+    p:idProperty "id" ; p:idExample "TT101.PV" ;
+    p:idWrittenAs "TT-101 PV, TT101 process value" ;
+    p:idRule "<control module id without hyphen>.<PV|OUT|POS|SPEED>" ;
+    rdfs:label "Tag"@en , "Prozessvariable"@de ;
+    skos:altLabel "process variable"@en , "signal"@en , "data point"@en , "Datenpunkt"@de , "Messwert"@de ;
+    skos:definition "A named signal of a control module (e.g. TT101.PV) with engineering unit and alarm limits (limitLo, limitHi, limitHiHi). Raw values are NOT in the graph; they live in the time-series store."@en ;
+    p:impactCategory "design" .
+
+# ---------- ISA-88 Procedural Model --------------------------------------------------------------------
+p:ProceduralElement a owl:Class ; rdfs:subClassOf p:PlantConcept ;
+    rdfs:label "Procedural element"@en , "Prozedurelement"@de ;
+    skos:definition "Any element of the ISA-88 procedural model: Procedure, Unit Procedure, Operation, Phase."@en ;
+    p:impactCategory "design" .
+
+p:MasterRecipe a owl:Class ; rdfs:subClassOf p:ProceduralElement ;
+    p:neo4jLabel "MasterRecipe" ;
+    p:idProperty "id" ; p:idExample "MR-CB" ;
+    p:idWrittenAs "Citrus Base, Lemon Compound" ;
+    p:idRule "MR-<code>; people use the product name: Citrus Base = MR-CB, Lemon Compound = MR-LC (or match on name)" ;
+    rdfs:label "Master recipe"@en , "Stammrezept"@de ;
+    skos:altLabel "recipe"@en , "product recipe"@en , "Rezept"@de , "Rezeptur"@de ;
+    skos:definition "The template that describes how a product is made: unit procedures, operations and phases with target setpoints. Not tied to a run. MR-CB = Citrus Base, MR-LC = Lemon Compound."@en ;
+    p:avoidTerm "formula" ;
+    p:impactCategory "design" .
+
+p:UnitProcedure a owl:Class ; rdfs:subClassOf p:ProceduralElement ;
+    p:neo4jLabel "UnitProcedure" ;
+    p:idProperty "id" ; p:idExample "MR-CB.UP-REACT" ;
+    p:idWrittenAs "the reaction step of Citrus Base" ;
+    p:idRule "<recipe id>.UP-<code>" ;
+    rdfs:label "Unit procedure"@en , "Teilrezeptprozedur"@de ;
+    skos:definition "The part of a recipe that runs on one unit (RUNS_ON Unit)."@en ;
+    p:impactCategory "design" .
+
+p:Operation a owl:Class ; rdfs:subClassOf p:ProceduralElement ;
+    p:neo4jLabel "Operation" ;
+    p:idProperty "id" ; p:idExample "MR-CB.OP-REACT" ;
+    p:idWrittenAs "the react operation of Citrus Base" ;
+    p:idRule "<recipe id>.OP-<code>" ;
+    rdfs:label "Operation"@en , "Rezeptoperation"@de ;
+    skos:definition "A major processing sequence inside a unit procedure, e.g. Charge, React, Cool down."@en ;
+    p:impactCategory "design" .
+
+p:Phase a owl:Class ; rdfs:subClassOf p:ProceduralElement ;
+    p:neo4jLabel "Phase" ;
+    p:idProperty "id" ; p:idExample "MR-CB.PH-HEAT" ;
+    p:idWrittenAs "the heating phase of Citrus Base" ;
+    p:idRule "<recipe id>.PH-<code>; filter on type (HEAT, HOLD ...) rather than building the id" ;
+    rdfs:label "Phase"@en , "Rezeptphase"@de ;
+    skos:altLabel "process step"@en , "recipe step"@en , "Schritt"@de , "Prozessschritt"@de ;
+    skos:definition "The smallest procedural element; runs on one equipment module. Property type (see PhaseType vocabulary), setpoints as sp_<name> (e.g. sp_temperature_c, sp_speed_rpm, sp_amount_kg), planned startMin and durationMin."@en ;
+    p:impactCategory "design" .
+
+# ---------- Execution ------------------------------------------------------------------------------------
+p:ExecutionRecord a owl:Class ; rdfs:subClassOf p:PlantConcept ;
+    rdfs:label "Execution record"@en , "Ausführungsdatensatz"@de ;
+    skos:definition "What actually happened in production. Records are history: a design change does not alter them, but they may need review."@en ;
+    p:impactCategory "history" .
+
+p:Batch a owl:Class ; rdfs:subClassOf p:ExecutionRecord ;
+    p:neo4jLabel "Batch" ;
+    p:idProperty "id" ; p:idExample "B-0412" ;
+    p:idWrittenAs "B-0412, batch 412, B0412, Charge 412" ;
+    p:idRule "B- + 4 digits with leading zero; keeps the hyphen (batch 412 -> B-0412)" ;
+    rdfs:label "Batch"@en , "Charge"@de ;
+    skos:altLabel "production run"@en , "batch run"@en , "Produktionscharge"@de , "Ansatz"@de ;
+    skos:definition "One actual production run of a master recipe, with id (e.g. B-0412), status, start and end."@en ;
+    skos:scopeNote "In German, 'Charge' means a batch (production run). A supplier's material lot is 'Los' or 'Partie', i.e. MaterialLot."@en ;
+    p:avoidTerm "order" , "job" , "lot" ;
+    p:timeProperty "start" ;
+    p:impactCategory "history" .
+
+p:PhaseRun a owl:Class ; rdfs:subClassOf p:ExecutionRecord ;
+    p:neo4jLabel "PhaseRun" ;
+    p:idProperty "id" ; p:idExample "B-0412.PH-HEAT" ;
+    p:idWrittenAs "the heating run of batch 412" ;
+    p:idRule "<batch id>.PH-<code>" ;
+    rdfs:label "Phase run"@en , "Phasenausführung"@de ;
+    skos:altLabel "executed phase"@en , "step execution"@en ;
+    skos:definition "One execution of a phase within a batch on an equipment module, with start, end and actual_<name> values. MEASURED {min, max, avg, samples} holds tag aggregates for the run."@en ;
+    p:timeProperty "start" ;
+    p:impactCategory "history" .
+
+p:Material a owl:Class ; rdfs:subClassOf p:PlantConcept ;
+    p:neo4jLabel "Material" ;
+    p:idProperty "id" ; p:idExample "RM-LIMONENE" ;
+    p:idWrittenAs "d-Limonene, Citrus Base, Lemon Compound" ;
+    p:idRule "RM- raw material, IM- intermediate, FG- finished good; people use the name, so match on name or use the id prefix" ;
+    rdfs:label "Material"@en , "Material"@de ;
+    skos:altLabel "raw material"@en , "product"@en , "intermediate"@en , "ingredient"@en , "Rohstoff"@de , "Stoff"@de , "Zwischenprodukt"@de , "Produkt"@de ;
+    skos:definition "A material definition. Ids starting RM- are raw materials, IM- intermediates, FG- finished goods."@en ;
+    p:impactCategory "design" .
+
+p:MaterialLot a owl:Class ; rdfs:subClassOf p:ExecutionRecord ;
+    p:neo4jLabel "MaterialLot" ;
+    p:idProperty "id" ; p:idExample "RL-LIM-2600" ;
+    p:idWrittenAs "lot RL-LIM-2600, L-CB-0391" ;
+    p:idRule "raw lots RL-<material>-<n>, produced lots L-<product>-<batch number>; keeps hyphens" ;
+    rdfs:label "Material lot"@en , "Los"@de ;
+    skos:altLabel "lot"@en , "supplier lot"@en , "Partie"@de , "Materialcharge"@de ;
+    skos:definition "A physical quantity of one material. Raw lots look like RL-LIM-2601, product lots like L-CB-0412. Lots link batches into a genealogy (PRODUCED by one batch, CONSUMED by a later one)."@en ;
+    p:impactCategory "history" .
+
+# ---------- Events ----------------------------------------------------------------------------------------
+p:Alarm a owl:Class ; rdfs:subClassOf p:ExecutionRecord ;
+    p:neo4jLabel "Alarm" ;
+    p:idProperty "id" ; p:idExample "ALM.B-0412.TT101.PV.HI.1" ;
+    p:idWrittenAs "the high alarm on TT-101 in batch 412" ;
+    p:idRule "ALM.<batch id>.<tag id>.<level>.<n>; do not build it: filter on properties and RAISED_BY instead" ;
+    rdfs:label "Alarm"@en , "Alarm"@de ;
+    skos:altLabel "alert"@en , "limit violation"@en , "Störmeldung"@de , "Grenzwertverletzung"@de ;
+    skos:definition "A limit violation of a tag, RAISED_BY a control module, DURING a phase run. Properties: time, level, severity, value, limit, tagId."@en ;
+    p:timeProperty "time" ;
+    p:impactCategory "history" .
+
+p:WorkOrder a owl:Class ; rdfs:subClassOf p:ExecutionRecord ;
+    p:neo4jLabel "WorkOrder" ;
+    p:idProperty "id" ; p:idExample "WO-76120" ;
+    p:idWrittenAs "WO-76120, work order 76120, Auftrag 76120" ;
+    p:idRule "WO- + number; keeps the hyphen" ;
+    rdfs:label "Work order"@en , "Instandhaltungsauftrag"@de ;
+    skos:altLabel "maintenance order"@en , "inspection"@en , "ticket"@en , "Arbeitsauftrag"@de , "Wartungsauftrag"@de , "IH-Auftrag"@de ;
+    skos:definition "A maintenance job ON a control module from the CMMS, with created, completed, failureCode (see FailureCode vocabulary) and description."@en ;
+    p:timeProperty "created" ;
+    p:impactCategory "history" .
+
+# ---------- Organisation and documentation ----------------------------------------------------------------
+p:Role a owl:Class ; rdfs:subClassOf p:PlantConcept ;
+    p:neo4jLabel "Role" ;
+    p:idProperty "id" ; p:idExample "ROLE-PE-REACT" ;
+    p:idWrittenAs "process engineer for R-101, E&I engineer" ;
+    p:idRule "people ask by function, so match on name (CONTAINS) or follow RESPONSIBLE_FOR" ;
+    rdfs:label "Role"@en , "Rolle"@de ;
+    skos:altLabel "responsible"@en , "owner"@en , "stakeholder"@en , "Verantwortlicher"@de , "Ansprechpartner"@de ;
+    skos:definition "An organisational role (not a person) that is RESPONSIBLE_FOR plant objects and must be involved in changes to them."@en ;
+    p:impactCategory "people" .
+
+p:Document a owl:Class ; rdfs:subClassOf p:PlantConcept ;
+    p:neo4jLabel "Document" ;
+    p:idProperty "id" ; p:idExample "DOC-PID-R101" ;
+    p:idWrittenAs "P&ID of R-101, HAZOP of PC01" ;
+    p:idRule "DOC-<type>-<subject id without hyphen>: DOC-PID-R101, DOC-HAZOP-PC01" ;
+    rdfs:label "Document"@en , "Dokument"@de ;
+    skos:altLabel "procedure"@en , "drawing"@en , "SOP"@en , "P&ID"@en , "Unterlage"@de , "Arbeitsanweisung"@de , "Zeichnung"@de ;
+    skos:definition "A controlled document (docType: P&ID, SOP, CalibrationProcedure, AlarmResponse, HAZOP) that DESCRIBES plant objects and must be revised when they change."@en ;
+    p:impactCategory "documentation" .
+
+p:ShaclViolation a owl:Class ; rdfs:subClassOf p:PlantConcept ;
+    p:neo4jLabel "Violation" ;
+    rdfs:label "Data-quality violation"@en , "Datenqualitätsverstoß"@de ;
+    skos:altLabel "data quality issue"@en , "validation finding"@en , "Datenfehler"@de ;
+    skos:definition "A SHACL validation result written back into the graph: shape, path, severity, message; FOCUS_NODE points to the offending node."@en ;
+    p:impactCategory "quality" .
+
+# =====================================================================================================
+# Capability taxonomy (instances are the classes themselves: (:Capability {name}))
+# Subsumption: an equipment module that PROVIDES a subclass also satisfies a requirement for the superclass.
+# =====================================================================================================
+p:ProcessCapability a owl:Class ; rdfs:subClassOf p:PlantConcept ;
+    p:neo4jLabel "Capability" ;
+    rdfs:label "Process capability"@en , "Prozessfähigkeit"@de ;
+    skos:altLabel "capability"@en , "skill"@en , "Fähigkeit"@de , "Funktion"@de ;
+    skos:definition "What equipment can do, independent of a product. EquipmentModules PROVIDE capabilities with limits on the relationship; phases REQUIRE them."@en ;
+    p:impactCategory "design" .
+
+p:ThermalCapability a owl:Class ; rdfs:subClassOf p:ProcessCapability ;
+    rdfs:label "Thermal processing"@en , "Thermische Behandlung"@de ;
+    skos:altLabel "temperature control"@en , "Temperierung"@de ;
+    skos:definition "Changing or keeping the temperature of the batch."@en .
+
+p:Heating a owl:Class ; rdfs:subClassOf p:ThermalCapability ;
+    rdfs:label "Heating"@en , "Heizen"@de ;
+    skos:altLabel "heat up"@en , "warm"@en , "Aufheizen"@de , "Erwärmen"@de ;
+    skos:definition "Raising the batch temperature to a setpoint."@en ;
+    p:requirementParameter "temperature_c" ; p:limitProperty "maxTemperatureC" ; p:comparison "<=" .
+
+p:Cooling a owl:Class ; rdfs:subClassOf p:ThermalCapability ;
+    rdfs:label "Cooling"@en , "Kühlen"@de ;
+    skos:altLabel "cool down"@en , "chill"@en , "Abkühlen"@de ;
+    skos:definition "Lowering the batch temperature to a setpoint."@en ;
+    p:requirementParameter "temperature_c" ; p:limitProperty "minTemperatureC" ; p:comparison ">=" .
+
+p:TemperatureHolding a owl:Class ; rdfs:subClassOf p:ThermalCapability ;
+    rdfs:label "Temperature holding"@en , "Temperatur halten"@de ;
+    skos:altLabel "hold"@en , "keep at temperature"@en , "Halten"@de , "Verweilen"@de ;
+    skos:definition "Keeping the batch at a temperature for a hold time."@en ;
+    p:requirementParameter "temperature_c" ; p:limitProperty "maxTemperatureC" ; p:comparison "<=" .
+
+p:MaterialHandlingCapability a owl:Class ; rdfs:subClassOf p:ProcessCapability ;
+    rdfs:label "Material handling"@en , "Materialhandhabung"@de ;
+    skos:definition "Moving material into, between or out of units."@en .
+
+p:Dosing a owl:Class ; rdfs:subClassOf p:MaterialHandlingCapability ;
+    rdfs:label "Dosing"@en , "Dosieren"@de ;
+    skos:altLabel "charge"@en , "feed"@en , "add"@en , "Zugabe"@de , "Chargieren"@de ;
+    skos:definition "Adding a measured amount of material."@en ;
+    p:requirementParameter "amount_kg" ; p:limitProperty "maxAmountKg" ; p:comparison "<=" .
+
+p:Transfer a owl:Class ; rdfs:subClassOf p:MaterialHandlingCapability ;
+    rdfs:label "Transfer"@en , "Umfüllen"@de ;
+    skos:altLabel "pump over"@en , "discharge"@en , "Umpumpen"@de , "Fördern"@de ;
+    skos:definition "Moving the batch to another unit."@en ;
+    p:requirementParameter "amount_kg" ; p:limitProperty "maxAmountKg" ; p:comparison "<=" .
+
+p:Storage a owl:Class ; rdfs:subClassOf p:MaterialHandlingCapability ;
+    rdfs:label "Storage"@en , "Lagern"@de ;
+    skos:altLabel "buffer"@en , "Puffern"@de , "Zwischenlagern"@de ;
+    skos:definition "Keeping material in a vessel."@en ;
+    p:requirementParameter "amount_kg" ; p:limitProperty "maxAmountKg" ; p:comparison "<=" .
+
+p:MixingCapability a owl:Class ; rdfs:subClassOf p:ProcessCapability ;
+    rdfs:label "Mixing"@en , "Mischen"@de ;
+    skos:altLabel "blend"@en , "Vermischen"@de ;
+    skos:definition "Making the batch homogeneous by mechanical movement. Any agitation satisfies a plain mixing requirement."@en ;
+    p:requirementParameter "speed_rpm" ; p:limitProperty "maxSpeedRpm" ; p:comparison "<=" .
+
+p:Agitation a owl:Class ; rdfs:subClassOf p:MixingCapability ;
+    rdfs:label "Agitation"@en , "Rühren"@de ;
+    skos:altLabel "stir"@en , "stirring"@en , "Umrühren"@de ;
+    skos:definition "Mixing with a stirrer at moderate shear."@en .
+
+p:HighShearMixing a owl:Class ; rdfs:subClassOf p:Agitation ;
+    rdfs:label "High-shear mixing"@en , "Hochscherendes Mischen"@de ;
+    skos:altLabel "homogenise"@en , "homogenize"@en , "emulsify"@en , "disperse"@en , "Homogenisieren"@de , "Emulgieren"@de , "Dispergieren"@de ;
+    skos:definition "Agitation with a high-shear mixing head, needed to homogenise or emulsify. Plain agitation does NOT satisfy it (it is the more specific class)."@en .
+
+# =====================================================================================================
+# Controlled vocabularies (SKOS): the meaning of coded property values
+# =====================================================================================================
+p:FailureCode a skos:ConceptScheme ;
+    rdfs:label "Failure code"@en , "Schadenscode"@de ;
+    p:appliesTo "WorkOrder.failureCode" .
+p:fc-DRIFT a skos:Concept ; skos:inScheme p:FailureCode ; skos:notation "DRIFT" ;
+    rdfs:label "Measurement drift"@en , "Messwertdrift"@de ;
+    skos:altLabel "calibration finding"@en , "offset"@en , "Kalibrierabweichung"@de ;
+    skos:definition "The device reads systematically wrong; found during calibration or after an alarm."@en .
+p:fc-NFF a skos:Concept ; skos:inScheme p:FailureCode ; skos:notation "NFF" ;
+    rdfs:label "No fault found"@en , "Kein Fehler gefunden"@de ;
+    skos:altLabel "loop check OK"@en , "false alarm"@en , "ohne Befund"@de ;
+    skos:definition "Inspection found nothing wrong."@en .
+p:fc-MECH a skos:Concept ; skos:inScheme p:FailureCode ; skos:notation "MECH" ;
+    rdfs:label "Mechanical failure"@en , "Mechanischer Defekt"@de ;
+    skos:altLabel "bearing"@en , "gearbox"@en , "Verschleiß"@de ;
+    skos:definition "A mechanical part was damaged or worn and repaired."@en .
+p:fc-PM a skos:Concept ; skos:inScheme p:FailureCode ; skos:notation "PM" ;
+    rdfs:label "Preventive maintenance"@en , "Vorbeugende Instandhaltung"@de ;
+    skos:altLabel "planned maintenance"@en , "Wartung"@de , "Inspektion"@de ;
+    skos:definition "Planned maintenance, not caused by a failure."@en .
+
+p:AlarmLevel a skos:ConceptScheme ;
+    rdfs:label "Alarm level"@en , "Alarmstufe"@de ;
+    p:appliesTo "Alarm.level" .
+p:al-LO a skos:Concept ; skos:inScheme p:AlarmLevel ; skos:notation "LO" ;
+    rdfs:label "Low"@en , "Unterer Grenzwert"@de ; skos:definition "Value below limitLo."@en .
+p:al-HI a skos:Concept ; skos:inScheme p:AlarmLevel ; skos:notation "HI" ;
+    rdfs:label "High"@en , "Oberer Grenzwert"@de ; skos:definition "Value above limitHi (warning)."@en .
+p:al-HIHI a skos:Concept ; skos:inScheme p:AlarmLevel ; skos:notation "HIHI" ;
+    rdfs:label "High-high"@en , "Oberer Grenzwert 2 (Abschaltung)"@de ;
+    skos:altLabel "trip"@en , "critical high"@en ; skos:definition "Value above limitHiHi; always severity CRITICAL."@en .
+
+p:AlarmSeverity a skos:ConceptScheme ;
+    rdfs:label "Alarm severity"@en , "Alarmpriorität"@de ;
+    p:appliesTo "Alarm.severity" .
+p:as-WARNING a skos:Concept ; skos:inScheme p:AlarmSeverity ; skos:notation "WARNING" ;
+    rdfs:label "Warning"@en , "Warnung"@de .
+p:as-CRITICAL a skos:Concept ; skos:inScheme p:AlarmSeverity ; skos:notation "CRITICAL" ;
+    rdfs:label "Critical"@en , "Kritisch"@de .
+
+p:BatchStatus a skos:ConceptScheme ;
+    rdfs:label "Batch status"@en , "Chargenstatus"@de ;
+    p:appliesTo "Batch.status" .
+p:bs-COMPLETE a skos:Concept ; skos:inScheme p:BatchStatus ; skos:notation "COMPLETE" ;
+    rdfs:label "Complete"@en , "Abgeschlossen"@de ; skos:definition "Finished without deviation."@en .
+p:bs-DEV a skos:Concept ; skos:inScheme p:BatchStatus ; skos:notation "COMPLETE_WITH_DEVIATION" ;
+    rdfs:label "Complete with deviation"@en , "Abgeschlossen mit Abweichung"@de ;
+    skos:altLabel "deviation"@en , "non-conformance"@en , "Abweichung"@de ; skos:definition "Finished, but a deviation must be assessed before release."@en .
+p:bs-RUNNING a skos:Concept ; skos:inScheme p:BatchStatus ; skos:notation "RUNNING" ;
+    rdfs:label "Running"@en , "Läuft"@de .
+
+p:PhaseType a skos:ConceptScheme ;
+    rdfs:label "Phase type"@en , "Phasentyp"@de ;
+    p:appliesTo "Phase.type" .
+p:pt-DOSE a skos:Concept ; skos:inScheme p:PhaseType ; skos:notation "DOSE" ;
+    rdfs:label "Dose"@en , "Dosieren"@de ; p:requiresCapability p:Dosing .
+p:pt-HEAT a skos:Concept ; skos:inScheme p:PhaseType ; skos:notation "HEAT" ;
+    rdfs:label "Heat"@en , "Heizen"@de ; p:requiresCapability p:Heating .
+p:pt-HOLD a skos:Concept ; skos:inScheme p:PhaseType ; skos:notation "HOLD" ;
+    rdfs:label "Hold"@en , "Halten"@de ; p:requiresCapability p:TemperatureHolding .
+p:pt-AGITATE a skos:Concept ; skos:inScheme p:PhaseType ; skos:notation "AGITATE" ;
+    rdfs:label "Agitate"@en , "Rühren"@de ; p:requiresCapability p:Agitation .
+p:pt-COOL a skos:Concept ; skos:inScheme p:PhaseType ; skos:notation "COOL" ;
+    rdfs:label "Cool"@en , "Kühlen"@de ; p:requiresCapability p:Cooling .
+p:pt-MIX a skos:Concept ; skos:inScheme p:PhaseType ; skos:notation "MIX" ;
+    rdfs:label "Mix"@en , "Mischen"@de ; p:requiresCapability p:MixingCapability .
+p:pt-TRANSFER a skos:Concept ; skos:inScheme p:PhaseType ; skos:notation "TRANSFER" ;
+    rdfs:label "Transfer"@en , "Umfüllen"@de ; p:requiresCapability p:Transfer .
+
+p:DeviceLifecycle a skos:ConceptScheme ;
+    rdfs:label "Device lifecycle"@en , "Lebenszyklusstatus"@de ;
+    p:appliesTo "DeviceModel.lifecycle" .
+p:dl-active a skos:Concept ; skos:inScheme p:DeviceLifecycle ; skos:notation "active" ;
+    rdfs:label "Active"@en , "Aktiv"@de ; skos:definition "Model is sold and supported."@en .
+p:dl-discontinued a skos:Concept ; skos:inScheme p:DeviceLifecycle ; skos:notation "discontinued" ;
+    rdfs:label "Discontinued"@en , "Abgekündigt"@de ;
+    skos:altLabel "obsolete"@en , "end of life"@en , "phased out"@en , "obsolet"@de ;
+    skos:definition "Manufacturer no longer sells the model; installed units should be replaced."@en .
+
+# =====================================================================================================
+# Object properties: one per Neo4j relationship type
+# =====================================================================================================
+p:CONTAINS a owl:ObjectProperty ; p:neo4jType "CONTAINS" ;
+    rdfs:domain p:Equipment ; rdfs:range p:Equipment ;
+    rdfs:label "contains"@en , "enthält"@de ;
+    p:pattern "(:Equipment)-[:CONTAINS {validFrom}]->(:Equipment)" ;
+    p:reading "the parent equipment contains the child (Enterprise > Site > Area > ProcessCell > Unit > EquipmentModule > ControlModule). Use [:CONTAINS*] for 'anything below'."@en ;
+    p:impactDirection "reverse" .
+
+p:HAS_TAG a owl:ObjectProperty ; p:neo4jType "HAS_TAG" ;
+    rdfs:domain p:ControlModule ; rdfs:range p:Tag ;
+    rdfs:label "has tag"@en ;
+    p:pattern "(:ControlModule)-[:HAS_TAG]->(:Tag)" ;
+    p:reading "the control module publishes the tag"@en ;
+    p:impactDirection "forward" .
+
+p:MAKES a owl:ObjectProperty ; p:neo4jType "MAKES" ;
+    rdfs:domain p:MasterRecipe ; rdfs:range p:Material ;
+    rdfs:label "makes"@en , "erzeugt"@de ;
+    p:pattern "(:MasterRecipe)-[:MAKES]->(:Material)" ;
+    p:reading "the recipe produces this material"@en ;
+    p:impactDirection "forward" .
+
+p:HAS_UNIT_PROCEDURE a owl:ObjectProperty ; p:neo4jType "HAS_UNIT_PROCEDURE" ;
+    rdfs:domain p:MasterRecipe ; rdfs:range p:UnitProcedure ;
+    rdfs:label "has unit procedure"@en ;
+    p:pattern "(:MasterRecipe)-[:HAS_UNIT_PROCEDURE]->(:UnitProcedure)" ;
+    p:reading "the recipe consists of the unit procedure"@en ;
+    p:impactDirection "reverse" .
+
+p:HAS_OPERATION a owl:ObjectProperty ; p:neo4jType "HAS_OPERATION" ;
+    rdfs:domain p:UnitProcedure ; rdfs:range p:Operation ;
+    rdfs:label "has operation"@en ;
+    p:pattern "(:UnitProcedure)-[:HAS_OPERATION]->(:Operation)" ;
+    p:reading "the unit procedure consists of the operation"@en ;
+    p:impactDirection "reverse" .
+
+p:HAS_PHASE a owl:ObjectProperty ; p:neo4jType "HAS_PHASE" ;
+    rdfs:domain p:Operation ; rdfs:range p:Phase ;
+    rdfs:label "has phase"@en ;
+    p:pattern "(:Operation)-[:HAS_PHASE]->(:Phase)" ;
+    p:reading "the operation consists of the phase"@en ;
+    p:impactDirection "reverse" .
+
+p:RUNS_ON a owl:ObjectProperty ; p:neo4jType "RUNS_ON" ;
+    rdfs:label "runs on"@en , "läuft auf"@de ;
+    p:pattern "(:UnitProcedure)-[:RUNS_ON]->(:Unit)" , "(:Phase)-[:RUNS_ON]->(:EquipmentModule)" ;
+    p:reading "the procedural element is designed to run on that equipment (recipe design, not execution)"@en ;
+    p:impactDirection "reverse" .
+
+p:FOLLOWS a owl:ObjectProperty ; p:neo4jType "FOLLOWS" ;
+    rdfs:domain p:Batch ; rdfs:range p:MasterRecipe ;
+    rdfs:label "follows"@en ;
+    p:pattern "(:Batch)-[:FOLLOWS]->(:MasterRecipe)" ;
+    p:reading "the batch was produced with the recipe"@en ;
+    p:impactDirection "reverse" .
+
+p:HAS_PHASE_RUN a owl:ObjectProperty ; p:neo4jType "HAS_PHASE_RUN" ;
+    rdfs:domain p:Batch ; rdfs:range p:PhaseRun ;
+    rdfs:label "has phase run"@en ;
+    p:pattern "(:Batch)-[:HAS_PHASE_RUN]->(:PhaseRun)" ;
+    p:reading "the batch executed the phase run"@en ;
+    p:impactDirection "reverse" .
+
+p:INSTANCE_OF a owl:ObjectProperty ; p:neo4jType "INSTANCE_OF" ;
+    rdfs:domain p:PhaseRun ; rdfs:range p:Phase ;
+    rdfs:label "instance of"@en ;
+    p:pattern "(:PhaseRun)-[:INSTANCE_OF]->(:Phase)" ;
+    p:reading "the phase run executed that recipe phase"@en ;
+    p:impactDirection "reverse" .
+
+p:EXECUTED_ON a owl:ObjectProperty ; p:neo4jType "EXECUTED_ON" ;
+    rdfs:domain p:PhaseRun ; rdfs:range p:EquipmentModule ;
+    rdfs:label "executed on"@en ;
+    p:pattern "(:PhaseRun)-[:EXECUTED_ON]->(:EquipmentModule)" ;
+    p:reading "the phase run actually ran on the equipment module"@en ;
+    p:impactDirection "reverse" .
+
+p:MEASURED a owl:ObjectProperty ; p:neo4jType "MEASURED" ;
+    rdfs:domain p:PhaseRun ; rdfs:range p:Tag ;
+    rdfs:label "measured"@en ;
+    p:pattern "(:PhaseRun)-[:MEASURED {min, max, avg, samples}]->(:Tag)" ;
+    p:reading "during the phase run the tag was recorded; the relationship holds the aggregates"@en ;
+    p:impactDirection "reverse" .
+
+p:CONSUMED a owl:ObjectProperty ; p:neo4jType "CONSUMED" ;
+    rdfs:domain p:Batch ; rdfs:range p:MaterialLot ;
+    rdfs:label "consumed"@en , "verbrauchte"@de ;
+    p:pattern "(:Batch)-[:CONSUMED {qtyKg, time}]->(:MaterialLot)" ;
+    p:reading "the batch used material from the lot"@en ;
+    p:impactDirection "reverse" .
+
+p:PRODUCED a owl:ObjectProperty ; p:neo4jType "PRODUCED" ;
+    rdfs:domain p:Batch ; rdfs:range p:MaterialLot ;
+    rdfs:label "produced"@en , "erzeugte"@de ;
+    p:pattern "(:Batch)-[:PRODUCED {qtyKg, time}]->(:MaterialLot)" ;
+    p:reading "the batch produced the lot"@en ;
+    p:impactDirection "forward" .
+
+p:OF_MATERIAL a owl:ObjectProperty ; p:neo4jType "OF_MATERIAL" ;
+    rdfs:domain p:MaterialLot ; rdfs:range p:Material ;
+    rdfs:label "of material"@en ;
+    p:pattern "(:MaterialLot)-[:OF_MATERIAL]->(:Material)" ;
+    p:reading "the lot is a quantity of that material"@en ;
+    p:impactDirection "reverse" .
+
+p:USES_MATERIAL a owl:ObjectProperty ; p:neo4jType "USES_MATERIAL" ;
+    rdfs:domain p:Phase ; rdfs:range p:Material ;
+    rdfs:label "uses material"@en , "verwendet"@de ;
+    p:pattern "(:Phase)-[:USES_MATERIAL {qtyKg}]->(:Material)" ;
+    p:reading "the (dosing) phase adds this material per batch: the recipe's bill of materials"@en ;
+    p:impactDirection "reverse" .
+
+p:RAISED_BY a owl:ObjectProperty ; p:neo4jType "RAISED_BY" ;
+    rdfs:domain p:Alarm ; rdfs:range p:ControlModule ;
+    rdfs:label "raised by"@en ;
+    p:pattern "(:Alarm)-[:RAISED_BY]->(:ControlModule)" ;
+    p:reading "the alarm came from the control module"@en ;
+    p:impactDirection "reverse" .
+
+p:DURING a owl:ObjectProperty ; p:neo4jType "DURING" ;
+    rdfs:domain p:Alarm ; rdfs:range p:PhaseRun ;
+    rdfs:label "during"@en ;
+    p:pattern "(:Alarm)-[:DURING]->(:PhaseRun)" ;
+    p:reading "the alarm occurred during the phase run (direction is always Alarm -> PhaseRun)"@en ;
+    p:impactDirection "none" .
+
+p:INSTALLED_AT a owl:ObjectProperty ; p:neo4jType "INSTALLED_AT" ;
+    rdfs:domain p:PhysicalDevice ; rdfs:range p:ControlModule ;
+    rdfs:label "installed at"@en , "eingebaut in"@de ;
+    p:pattern "(:PhysicalDevice)-[:INSTALLED_AT {from, to}]->(:ControlModule)" ;
+    p:reading "the device was installed in the position from 'from' until 'to' (to = null: still installed). Device at time t: i.from <= t AND (i.to IS NULL OR t < i.to)"@en ;
+    p:validFromProperty "from" ; p:validToProperty "to" ;
+    p:impactDirection "forward" .
+
+p:OF_MODEL a owl:ObjectProperty ; p:neo4jType "OF_MODEL" ;
+    rdfs:domain p:PhysicalDevice ; rdfs:range p:DeviceModel ;
+    rdfs:label "of model"@en ;
+    p:pattern "(:PhysicalDevice)-[:OF_MODEL]->(:DeviceModel)" ;
+    p:reading "the device is a unit of that product type"@en ;
+    p:impactDirection "reverse" .
+
+p:ON a owl:ObjectProperty ; p:neo4jType "ON" ;
+    rdfs:domain p:WorkOrder ; rdfs:range p:ControlModule ;
+    rdfs:label "on"@en ;
+    p:pattern "(:WorkOrder)-[:ON]->(:ControlModule)" ;
+    p:reading "the work order was carried out on the control module"@en ;
+    p:impactDirection "reverse" .
+
+p:TRIGGERED_BY a owl:ObjectProperty ; p:neo4jType "TRIGGERED_BY" ;
+    rdfs:domain p:WorkOrder ; rdfs:range p:Alarm ;
+    rdfs:label "triggered by"@en ;
+    p:pattern "(:WorkOrder)-[:TRIGGERED_BY]->(:Alarm)" ;
+    p:reading "the alarm caused the work order"@en ;
+    p:impactDirection "none" .
+
+p:REMOVED a owl:ObjectProperty ; p:neo4jType "REMOVED" ;
+    rdfs:domain p:WorkOrder ; rdfs:range p:PhysicalDevice ;
+    rdfs:label "removed"@en ;
+    p:pattern "(:WorkOrder)-[:REMOVED]->(:PhysicalDevice)" ;
+    p:reading "the work order took the device out"@en ;
+    p:impactDirection "reverse" .
+
+p:INSTALLED a owl:ObjectProperty ; p:neo4jType "INSTALLED" ;
+    rdfs:domain p:WorkOrder ; rdfs:range p:PhysicalDevice ;
+    rdfs:label "installed"@en ;
+    p:pattern "(:WorkOrder)-[:INSTALLED]->(:PhysicalDevice)" ;
+    p:reading "the work order put the device in"@en ;
+    p:impactDirection "reverse" .
+
+p:PROVIDES a owl:ObjectProperty ; p:neo4jType "PROVIDES" ;
+    rdfs:domain p:EquipmentModule ; rdfs:range p:ProcessCapability ;
+    rdfs:label "provides"@en , "bietet"@de ;
+    p:pattern "(:EquipmentModule)-[:PROVIDES {maxTemperatureC, minTemperatureC, maxAmountKg, maxSpeedRpm}]->(:Capability)" ;
+    p:reading "the equipment module can perform the capability within the limits on the relationship"@en ;
+    p:impactDirection "none" .
+
+p:REQUIRES a owl:ObjectProperty ; p:neo4jType "REQUIRES" ;
+    rdfs:domain p:Phase ; rdfs:range p:ProcessCapability ;
+    rdfs:label "requires"@en , "benötigt"@de ;
+    p:pattern "(:Phase)-[:REQUIRES]->(:Capability)" ;
+    p:reading "the phase needs the capability (derived from the phase type via the PhaseType vocabulary). A module satisfies it if it PROVIDES the capability or a subclass: (em)-[:PROVIDES]->(:Capability)-[:subClassOf*0..]->(required)"@en ;
+    p:impactDirection "none" .
+
+p:RESPONSIBLE_FOR a owl:ObjectProperty ; p:neo4jType "RESPONSIBLE_FOR" ;
+    rdfs:domain p:Role ;
+    rdfs:label "responsible for"@en , "verantwortlich für"@de ;
+    p:pattern "(:Role)-[:RESPONSIBLE_FOR]->(:Unit|ProcessCell|ControlModule|MasterRecipe|Material)" ;
+    p:reading "the role owns the object and must approve changes to it"@en ;
+    p:impactDirection "reverse" .
+
+p:DESCRIBES a owl:ObjectProperty ; p:neo4jType "DESCRIBES" ;
+    rdfs:domain p:Document ;
+    rdfs:label "describes"@en , "beschreibt"@de ;
+    p:pattern "(:Document)-[:DESCRIBES]->(:Unit|ProcessCell|MasterRecipe|DeviceModel|Tag)" ;
+    p:reading "the document covers the object and must be revised when it changes"@en ;
+    p:impactDirection "reverse" .
+
+p:FOCUS_NODE a owl:ObjectProperty ; p:neo4jType "FOCUS_NODE" ;
+    rdfs:domain p:ShaclViolation ;
+    rdfs:label "focus node"@en ;
+    p:pattern "(:Violation)-[:FOCUS_NODE]->(any data node)" ;
+    p:reading "the data-quality violation was found on that node"@en ;
+    p:impactDirection "reverse" .
+
+p:subClassOf a owl:ObjectProperty ; p:neo4jType "subClassOf" ;
+    rdfs:label "subclass of"@en ;
+    p:pattern "(:Capability)-[:subClassOf]->(:Capability)" ;
+    p:reading "the capability is a more specific kind of the parent capability (imported from rdfs:subClassOf by n10s)"@en ;
+    p:impactDirection "none" .

@@ -1,0 +1,19 @@
+# Local build environment: Neo4j 5 Community + n10s (neosemantics) + APOC.
+# n10s is not available on Neo4j AuraDB, so the ontology import, inference checks and SHACL validation
+# run here; pipeline/build.py then copies the finished graph (data + ontology + violations) to Aura.
+name: plant-semantic-layer
+services:
+  neo4j:
+    image: neo4j:5.26.0-community
+    environment:
+      NEO4J_AUTH: neo4j/semantic-layer
+      NEO4J_PLUGINS: '["apoc", "n10s"]'
+      NEO4J_dbms_security_procedures_unrestricted: n10s.*,apoc.*
+      NEO4J_server_memory_heap_max__size: 1G
+    ports:
+      - "7476:7474"
+      - "7689:7687"
+    volumes:
+      - neo4jdata:/data
+volumes:
+  neo4jdata: {}

@@ -1,0 +1,465 @@
+[
+ {
+  "target": "Equipment",
+  "path": "id",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "Every equipment node needs exactly one id.",
+  "minCount": 1,
+  "maxCount": 1,
+  "datatype": "string"
+ },
+ {
+  "target": "Equipment",
+  "path": "name",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "Every equipment node needs a name.",
+  "minCount": 1
+ },
+ {
+  "target": "Equipment",
+  "path": "level",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "level must be one of the seven ISA-88 physical-model levels.",
+  "minCount": 1,
+  "in": [
+   "Enterprise",
+   "Site",
+   "Area",
+   "ProcessCell",
+   "Unit",
+   "EquipmentModule",
+   "ControlModule"
+  ]
+ },
+ {
+  "target": "Unit",
+  "path": "RESPONSIBLE_FOR",
+  "inverse": true,
+  "severity": "Warning",
+  "message": "No role is responsible for this unit, so nobody would be asked to approve changes to it.",
+  "minCount": 1
+ },
+ {
+  "target": "Unit",
+  "path": "DESCRIBES",
+  "inverse": true,
+  "severity": "Warning",
+  "message": "No document (e.g. P&ID) describes this unit.",
+  "minCount": 1
+ },
+ {
+  "target": "EquipmentModule",
+  "path": "PROVIDES",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "An equipment module must provide at least one capability, otherwise no phase can be matched to it.",
+  "minCount": 1,
+  "class": "Capability"
+ },
+ {
+  "target": "ControlModule",
+  "path": "HAS_TAG",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A control module must publish at least one tag.",
+  "minCount": 1,
+  "class": "Tag"
+ },
+ {
+  "target": "ControlModule",
+  "path": "INSTALLED_AT",
+  "inverse": true,
+  "severity": "Warning",
+  "message": "No serial-numbered device is registered in this position: a gap in the asset register (common for valves and motors).",
+  "minCount": 1
+ },
+ {
+  "target": "ControlModule",
+  "path": "RESPONSIBLE_FOR",
+  "inverse": true,
+  "severity": "Warning",
+  "message": "No E&I role is responsible for this control module.",
+  "minCount": 1
+ },
+ {
+  "target": "Tag",
+  "path": "id",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "Tag id must look like <ControlModule>.<PV|OUT|POS|SPEED>, e.g. TT101.PV.",
+  "minCount": 1,
+  "pattern": "^[A-Z]+[0-9]{3}\\.(PV|OUT|POS|SPEED)$"
+ },
+ {
+  "target": "Tag",
+  "path": "engUnit",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "Engineering unit must come from the unit list (degC, bar, kg/min, %, rpm, -).",
+  "minCount": 1,
+  "in": [
+   "degC",
+   "bar",
+   "kg/min",
+   "%",
+   "rpm",
+   "-"
+  ]
+ },
+ {
+  "target": "Tag",
+  "path": "datatype",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "datatype must be float64, int64 or bool.",
+  "minCount": 1,
+  "in": [
+   "float64",
+   "int64",
+   "bool"
+  ]
+ },
+ {
+  "target": "Tag",
+  "path": "topic",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "The UNS topic must start with the site's namespace.",
+  "minCount": 1,
+  "pattern": "^givaudan/dortmund/production/.*$"
+ },
+ {
+  "target": "Tag",
+  "path": "timeSeriesStore",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "Every tag must reference its time-series store (raw values are not in the graph, ADR-0001).",
+  "minCount": 1
+ },
+ {
+  "target": "PhysicalDevice",
+  "path": "serial",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "Serial number must look like SN-XX-12345.",
+  "minCount": 1,
+  "pattern": "^SN-[A-Z]{2}-[0-9]{5}$"
+ },
+ {
+  "target": "PhysicalDevice",
+  "path": "OF_MODEL",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A device must reference exactly one device model.",
+  "minCount": 1,
+  "maxCount": 1,
+  "class": "DeviceModel"
+ },
+ {
+  "target": "PhysicalDevice",
+  "path": "INSTALLED_AT",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A device must have an installation history.",
+  "minCount": 1,
+  "class": "ControlModule"
+ },
+ {
+  "target": "DeviceModel",
+  "path": "lifecycle",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "lifecycle must be active or discontinued.",
+  "minCount": 1,
+  "in": [
+   "active",
+   "discontinued"
+  ]
+ },
+ {
+  "target": "DeviceModel",
+  "path": "calibrationIntervalMonths",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A calibration interval of at least one month is required.",
+  "minCount": 1,
+  "minInclusive": 1
+ },
+ {
+  "target": "MasterRecipe",
+  "path": "MAKES",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A master recipe makes exactly one material.",
+  "minCount": 1,
+  "maxCount": 1,
+  "class": "Material"
+ },
+ {
+  "target": "MasterRecipe",
+  "path": "HAS_UNIT_PROCEDURE",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A master recipe needs at least one unit procedure.",
+  "minCount": 1
+ },
+ {
+  "target": "MasterRecipe",
+  "path": "DESCRIBES",
+  "inverse": true,
+  "severity": "Warning",
+  "message": "No SOP / batch instruction describes this recipe.",
+  "minCount": 1
+ },
+ {
+  "target": "Phase",
+  "path": "type",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "Phase type must come from the PhaseType vocabulary.",
+  "minCount": 1,
+  "in": [
+   "DOSE",
+   "HEAT",
+   "HOLD",
+   "AGITATE",
+   "COOL",
+   "MIX",
+   "TRANSFER"
+  ]
+ },
+ {
+  "target": "Phase",
+  "path": "RUNS_ON",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A phase runs on exactly one equipment module.",
+  "minCount": 1,
+  "maxCount": 1,
+  "class": "EquipmentModule"
+ },
+ {
+  "target": "Phase",
+  "path": "REQUIRES",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A phase requires exactly one capability (derived from its type).",
+  "minCount": 1,
+  "maxCount": 1,
+  "class": "Capability"
+ },
+ {
+  "target": "Phase",
+  "path": "durationMin",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "Planned duration must be at least one minute.",
+  "minCount": 1,
+  "minInclusive": 1
+ },
+ {
+  "target": "Batch",
+  "path": "id",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "Batch id must look like B-0412.",
+  "minCount": 1,
+  "pattern": "^B-[0-9]{4}$"
+ },
+ {
+  "target": "Batch",
+  "path": "status",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "Batch status must come from the BatchStatus vocabulary.",
+  "minCount": 1,
+  "in": [
+   "COMPLETE",
+   "COMPLETE_WITH_DEVIATION",
+   "RUNNING"
+  ]
+ },
+ {
+  "target": "Batch",
+  "path": "FOLLOWS",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A batch follows exactly one master recipe.",
+  "minCount": 1,
+  "maxCount": 1,
+  "class": "MasterRecipe"
+ },
+ {
+  "target": "Batch",
+  "path": "PRODUCED",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A completed batch must have produced a lot.",
+  "minCount": 1
+ },
+ {
+  "target": "PhaseRun",
+  "path": "INSTANCE_OF",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A phase run is an instance of exactly one recipe phase.",
+  "minCount": 1,
+  "maxCount": 1,
+  "class": "Phase"
+ },
+ {
+  "target": "PhaseRun",
+  "path": "EXECUTED_ON",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A phase run executed on exactly one equipment module.",
+  "minCount": 1,
+  "maxCount": 1,
+  "class": "EquipmentModule"
+ },
+ {
+  "target": "PhaseRun",
+  "path": "end",
+  "inverse": false,
+  "severity": "Warning",
+  "message": "Phase run has no end time.",
+  "minCount": 1
+ },
+ {
+  "target": "Material",
+  "path": "id",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "Material id must start with RM- (raw), IM- (intermediate) or FG- (finished good).",
+  "minCount": 1,
+  "pattern": "^(RM|IM|FG)-.*$"
+ },
+ {
+  "target": "MaterialLot",
+  "path": "OF_MATERIAL",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A lot is a quantity of exactly one material.",
+  "minCount": 1,
+  "maxCount": 1,
+  "class": "Material"
+ },
+ {
+  "target": "Alarm",
+  "path": "level",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "Alarm level must come from the AlarmLevel vocabulary.",
+  "minCount": 1,
+  "in": [
+   "LO",
+   "HI",
+   "HIHI"
+  ]
+ },
+ {
+  "target": "Alarm",
+  "path": "severity",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "Alarm severity must be WARNING or CRITICAL.",
+  "minCount": 1,
+  "in": [
+   "WARNING",
+   "CRITICAL"
+  ]
+ },
+ {
+  "target": "Alarm",
+  "path": "RAISED_BY",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "An alarm is raised by exactly one control module.",
+  "minCount": 1,
+  "maxCount": 1,
+  "class": "ControlModule"
+ },
+ {
+  "target": "Alarm",
+  "path": "DURING",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "An alarm belongs to at most one phase run.",
+  "maxCount": 1,
+  "class": "PhaseRun"
+ },
+ {
+  "target": "WorkOrder",
+  "path": "failureCode",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "Failure code must come from the FailureCode vocabulary.",
+  "minCount": 1,
+  "in": [
+   "DRIFT",
+   "NFF",
+   "MECH",
+   "PM"
+  ]
+ },
+ {
+  "target": "WorkOrder",
+  "path": "ON",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A work order is carried out on exactly one control module.",
+  "minCount": 1,
+  "maxCount": 1,
+  "class": "ControlModule"
+ },
+ {
+  "target": "WorkOrder",
+  "path": "alarmRef",
+  "inverse": false,
+  "severity": "Info",
+  "message": "alarmRef holds an empty string instead of being absent: an artefact of the CMMS CSV export. Store no property when there is no alarm.",
+  "minLength": 1
+ },
+ {
+  "target": "Role",
+  "path": "RESPONSIBLE_FOR",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A role must be responsible for at least one object.",
+  "minCount": 1
+ },
+ {
+  "target": "Document",
+  "path": "docType",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "docType must be P&ID, SOP, CalibrationProcedure, AlarmResponse or HAZOP.",
+  "minCount": 1,
+  "in": [
+   "P&ID",
+   "SOP",
+   "CalibrationProcedure",
+   "AlarmResponse",
+   "HAZOP"
+  ]
+ },
+ {
+  "target": "Document",
+  "path": "revision",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A controlled document needs a revision.",
+  "minCount": 1
+ },
+ {
+  "target": "Document",
+  "path": "DESCRIBES",
+  "inverse": false,
+  "severity": "Violation",
+  "message": "A document must describe at least one plant object.",
+  "minCount": 1
+ }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "R1",
+    "title": "Discontinued device model still installed",
+    "severity": "Warning",
+    "why": "SHACL core cannot follow Device -> DeviceModel and compare lifecycle across nodes; the DeviceLifecycle vocabulary defines 'discontinued' as 'installed units should be replaced'.",
+    "cypher": "MATCH (d:PhysicalDevice)-[i:INSTALLED_AT]->(cm:ControlModule), (d)-[:OF_MODEL]->(m:DeviceModel {lifecycle: 'discontinued'}) WHERE i.to IS NULL RETURN cm.uri AS focus, 'ControlModule' AS nodeType, cm.id AS focusId, 'Device ' + d.serial + ' (model ' + m.id + ', discontinued; successor ' + coalesce(m.successor, 'n/a') + ') is still installed in ' + cm.id + '.' AS message"
+  },
+  {
+    "id": "R2",
+    "title": "Device measuring range does not cover the tag's alarm limits",
+    "severity": "Violation",
+    "why": "Compares DeviceModel.measuringRange with Tag.limitLo / limitHiHi along INSTALLED_AT and HAS_TAG.",
+    "cypher": "MATCH (d:PhysicalDevice)-[i:INSTALLED_AT]->(cm:ControlModule)-[:HAS_TAG]->(t:Tag), (d)-[:OF_MODEL]->(m:DeviceModel) WHERE i.to IS NULL AND ((t.limitHiHi IS NOT NULL AND t.limitHiHi > m.measuringRangeMax) OR (t.limitHi IS NOT NULL AND t.limitHi > m.measuringRangeMax) OR (t.limitLo IS NOT NULL AND t.limitLo < m.measuringRangeMin)) RETURN cm.uri AS focus, 'ControlModule' AS nodeType, cm.id AS focusId, t.id + ' alarm limits are outside the range of ' + m.id + ' (' + toString(m.measuringRangeMin) + '..' + toString(m.measuringRangeMax) + ' ' + m.engUnit + ').' AS message"
+  },
+  {
+    "id": "R3",
+    "title": "Phase setpoint not covered by the capability of its equipment module",
+    "severity": "Violation",
+    "why": "Uses capability subsumption (subClassOf*0..) and the parameter rule annotated on the capability class (requirementParameter, limitProperty, comparison).",
+    "cypher": "MATCH (ph:Phase)-[:REQUIRES]->(req:Capability), (ph)-[:RUNS_ON]->(em:EquipmentModule) OPTIONAL MATCH (em)-[pv:PROVIDES]->(:Capability)-[:subClassOf*0..]->(req) WITH ph, req, em, collect(pv) AS provs WITH ph, req, em, provs, ph['sp_' + coalesce(req.requirementParameter, '_none')] AS sp WHERE size(provs) = 0 OR (sp IS NOT NULL AND none(pv IN provs WHERE pv[req.limitProperty] IS NULL OR (req.comparison = '<=' AND sp <= pv[req.limitProperty]) OR (req.comparison = '>=' AND sp >= pv[req.limitProperty]))) RETURN ph.uri AS focus, 'Phase' AS nodeType, ph.id AS focusId, CASE WHEN size(provs) = 0 THEN em.id + ' does not provide ' + req.name ELSE 'Setpoint ' + toString(sp) + ' is outside the ' + req.name + ' limit of ' + em.id END AS message"
+  },
+  {
+    "id": "R4",
+    "title": "High-high alarm not classified as critical",
+    "severity": "Violation",
+    "why": "The AlarmLevel vocabulary says HIHI is always severity CRITICAL.",
+    "cypher": "MATCH (a:Alarm) WHERE a.level = 'HIHI' AND a.severity <> 'CRITICAL' RETURN a.uri AS focus, 'Alarm' AS nodeType, a.id AS focusId, 'HIHI alarm has severity ' + a.severity AS message"
+  },
+  {
+    "id": "R5",
+    "title": "Tag limits in the wrong order",
+    "severity": "Violation",
+    "why": "limitLo < limitHi < limitHiHi (sh:lessThan is not supported by n10s, so this is a Cypher rule).",
+    "cypher": "MATCH (t:Tag) WHERE (t.limitHi IS NOT NULL AND t.limitHiHi IS NOT NULL AND t.limitHi >= t.limitHiHi) OR (t.limitLo IS NOT NULL AND t.limitHi IS NOT NULL AND t.limitLo >= t.limitHi) RETURN t.uri AS focus, 'Tag' AS nodeType, t.id AS focusId, 'Limits not ordered: lo=' + toString(t.limitLo) + ', hi=' + toString(t.limitHi) + ', hihi=' + toString(t.limitHiHi) AS message"
+  }
+]
