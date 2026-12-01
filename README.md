@@ -15,7 +15,7 @@ the **same** Neo4j database, where it grounds the LLM, drives the analyses and g
 
 | Page | What it shows | Ontology features used |
 |---|---|---|
-| **Ask the graph** | English or German question → read-only Cypher → table, with a **benchmark** of schema-only prompts vs ontology prompts (24 questions, gold queries) | class definitions, DE/EN labels + synonyms, relationship readings, SKOS code meanings, capability taxonomy |
+| **Ask the graph** | English or German question → read-only Cypher → table, with a **benchmark** of schema-only prompts vs ontology prompts (25 questions, gold queries) | class definitions, DE/EN labels + synonyms, relationship readings, SKOS code meanings, capability taxonomy |
 | **Data quality** | n10s SHACL validation results stored as `(:Violation)-[:FOCUS_NODE]->(node)`, Cypher rules for cross-node checks, Groq explanations, and a **change gate**: Groq drafts master-data changes from an e-mail, then the same shapes validate them before anything is written | SHACL shapes, lifecycle vocabulary, capability parameter rules |
 | **Change impact** | Free-text change request → Groq links it to a node → **deterministic traversal** collects affected design objects, hardware, documents, roles, open findings and production history → Groq writes the report | `p:impactDirection` per relationship type, `p:impactBoundary`, `p:impactCategory`, time windows from `p:validFromProperty` / `p:timeProperty` |
 | **Capabilities** | Which unit can run each unit procedure? Can a new product idea (free text) run anywhere? | `rdfs:subClassOf` subsumption (HighShearMixing ⊑ Agitation ⊑ Mixing), parameter rules annotated on capability classes, PhaseType → capability mapping |
@@ -63,14 +63,14 @@ Added:
 Relationship `(:Phase)-[:USES_MATERIAL {qtyKg}]->(:Material)` adds a bill of materials, derived from the batch history.
 Every data node has a `uri`, which n10s needs for validation results and RDF export.
 
-### Benchmark result (24 questions, temperature 0, same few-shot examples)
+### Benchmark result (25 questions, temperature 0, same few-shot examples, run 2026-12-01)
 
 | Model (Groq) | Schema only | + Ontology layer |
 |---|---|---|
-| openai/gpt-oss-120b | 5 / 24 | **20 / 24** |
+| openai/gpt-oss-120b | 7 / 25 | **23 / 25** |
 
 Schema-only fails on ids (`'TT-101'` vs `TT101`), codes (`NFF`, `HIHI`), German ISA-88 terms and capability subsumption.
-Most remaining ontology-mode misses are id formatting. Caveat: the baseline schema has no sample values; a baseline
+The 2 ontology-mode misses: one scoping bug (`WITH` drops a bound node) and one answer given as names instead of ids. Caveat: the baseline schema has no sample values; a baseline
 with sample values would close part of the id gap. Results are not tuned after the fact.
 
 ### Findings in the simulated data

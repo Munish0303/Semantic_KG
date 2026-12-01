@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-11-28T22:57:22.719Z",
+ "generatedAt": "2026-12-01T17:32:11.446Z",
  "runs": [
   {
    "model": "openai/gpt-oss-120b",
    "mode": "schema",
-   "correct": 5,
-   "total": 24,
+   "correct": 7,
+   "total": 25,
    "results": [
     {
      "id": "Q01",
@@ -17,91 +17,91 @@
     {
      "id": "Q02",
      "correct": false,
-     "cypher": "MATCH (a:Alarm)-[:DURING]->(pr:PhaseRun)<-[:HAS_PHASE_RUN]-(b:Batch)\nRETURN DISTINCT b.id AS batch_id ORDER BY batch_id LIMIT 200",
+     "cypher": "MATCH (a:Alarm)-[:DURING]->(pr:PhaseRun)<-[:HAS_PHASE_RUN]-(b:Batch)\nRETURN DISTINCT b.id AS batch, collect(a.message) AS alarm_messages ORDER BY batch LIMIT 200",
      "rows": 4,
      "repaired": false
     },
     {
      "id": "Q03",
      "correct": false,
-     "cypher": "MATCH (r:Equipment {name: 'R-101'})-[:CONTAINS*1..3]->(cm:ControlModule)\nRETURN DISTINCT cm.id AS control_module_id, cm.name AS control_module_name ORDER BY control_module_id LIMIT 200",
+     "cypher": "MATCH (e:Equipment {name: 'R-101'})-[:CONTAINS]->(em:EquipmentModule)-[:CONTAINS]->(cm:ControlModule)\nRETURN cm.id AS id, cm.name AS name\nUNION\nMATCH (e:Equipment {name: 'R-101'})-[:CONTAINS]->(cm:ControlModule)\nRETURN cm.id AS id, cm.name AS name\nORDER BY id",
      "rows": 0,
      "repaired": true
     },
     {
      "id": "Q04",
      "correct": false,
-     "cypher": "MATCH (wo:WorkOrder)-[:TRIGGERED_BY]->(a:Alarm)\nWHERE a.message CONTAINS 'drift' OR a.severity CONTAINS 'drift' OR a.tagId CONTAINS 'drift'\nRETURN wo.id AS work_order_id, wo.description AS description ORDER BY work_order_id LIMIT 200",
+     "cypher": "MATCH (wo:WorkOrder)-[:TRIGGERED_BY]->(a:Alarm)\nWHERE toLower(a.message) CONTAINS 'drift'\nRETURN wo.id AS work_order_id, wo.description AS description ORDER BY work_order_id",
      "rows": 0,
      "repaired": true
     },
     {
      "id": "Q05",
      "correct": false,
-     "cypher": "MATCH (em:EquipmentModule)-[:PROVIDES]->(c:Capability) WHERE toLower(c.name) CONTAINS 'thermal' OR toLower(c.labelEn) CONTAINS 'thermal' RETURN em.id AS module_id, em.name AS module_name ORDER BY module_name LIMIT 200",
+     "cypher": "MATCH (em:EquipmentModule)-[:PROVIDES]->(c:Capability) WHERE (c.name IS NOT NULL AND toLower(c.name) CONTAINS 'thermal') OR (c.labelEn IS NOT NULL AND toLower(c.labelEn) CONTAINS 'thermal') RETURN em.id AS module_id, em.name AS module_name ORDER BY module_name",
      "rows": 0,
      "repaired": true
     },
     {
      "id": "Q06",
      "correct": false,
-     "cypher": "MATCH (em:EquipmentModule)-[:PROVIDES]->(c:Capability) WHERE toLower(c.name) CONTAINS 'mix' RETURN em.id AS equipment_module_id ORDER BY equipment_module_id LIMIT 200",
+     "cypher": "MATCH (em:EquipmentModule)-[:PROVIDES]->(c:Capability) WHERE toLower(c.name) CONTAINS 'mix' RETURN em.id AS module_id, em.name AS module_name ORDER BY module_name LIMIT 200",
      "rows": 1,
      "repaired": false
     },
     {
      "id": "Q07",
      "correct": false,
-     "cypher": "MATCH (a:Alarm)-[:RAISED_BY]->(cm:ControlModule)-[:HAS_TAG]->(t:Tag {id:'TT-101'})\nMATCH (d:PhysicalDevice)-[i:INSTALLED_AT]->(cm)\nWHERE a.time >= i.from AND (i.to IS NULL OR a.time < i.to)\nRETURN d.serial AS transmitter_serial LIMIT 1",
+     "cypher": "MATCH (a:Alarm {severity:'critical'})-[:RAISED_BY]->(cm:ControlModule)\nMATCH (d:PhysicalDevice)-[i:INSTALLED_AT]->(cm)\nWHERE a.time >= i.from AND (i.to IS NULL OR a.time < i.to)\nRETURN d.serial AS transmitter_serial, d.manufacturer AS manufacturer LIMIT 1",
      "rows": 0,
      "repaired": true
     },
     {
      "id": "Q08",
      "correct": false,
-     "cypher": "MATCH (r:Role)-[:RESPONSIBLE_FOR]->(cm {id: 'R-101'}) RETURN r.name AS name, r.function AS function LIMIT 200",
+     "cypher": "MATCH (r:Role)-[:RESPONSIBLE_FOR]->(cm:ControlModule {id: 'R-101'})\nRETURN r.name AS name, r.function AS function\nUNION\nMATCH (r:Role)-[:RESPONSIBLE_FOR]->(em:EquipmentModule {id: 'R-101'})\nRETURN r.name AS name, r.function AS function\nLIMIT 200",
      "rows": 0,
      "repaired": true
     },
     {
      "id": "Q09",
      "correct": false,
-     "cypher": "MATCH (dm:DeviceModel {name: 'TX-200'})<-[:OF_MODEL]-(pd:PhysicalDevice)-[:INSTALLED_AT]->(cm:ControlModule)\nOPTIONAL MATCH (d1:Document)-[:DESCRIBES]->(dm)\nWITH collect(DISTINCT d1) AS docs1, cm\nOPTIONAL MATCH (cm)-[:HAS_TAG]->(t:Tag)\nOPTIONAL MATCH (d2:Document)-[:DESCRIBES]->(t)\nWITH docs1 + collect(DISTINCT d2) AS allDocs\nUNWIND allDocs AS d\nWITH d WHERE d IS NOT NULL\nRETURN DISTINCT d.id AS doc_id, d.title AS title, d.docType AS doc_type, d.revision AS revision ORDER BY doc_id LIMIT 200",
+     "cypher": "MATCH (dm:DeviceModel {name: 'TX-200'})\nOPTIONAL MATCH (doc1:Document)-[:DESCRIBES]->(dm)\nOPTIONAL MATCH (pd:PhysicalDevice)-[:OF_MODEL]->(dm)\nOPTIONAL MATCH (pd)-[:INSTALLED_AT]->(cm:ControlModule)-[:HAS_TAG]->(t:Tag)<-[:DESCRIBES]-(doc2:Document)\nWITH collect(DISTINCT doc1) + collect(DISTINCT doc2) AS docs\nUNWIND docs AS d\nWHERE d IS NOT NULL\nRETURN d.id AS doc_id, d.title AS title, d.revision AS revision ORDER BY doc_id LIMIT 200",
      "rows": 0,
      "repaired": true
     },
     {
      "id": "Q10",
      "correct": false,
-     "cypher": "MATCH (mr:MasterRecipe {name: 'Lemon Compound'})-[:HAS_UNIT_PROCEDURE]->(:UnitProcedure)-[:HAS_OPERATION]->(:Operation)-[:HAS_PHASE]->(p:Phase)-[r:USES_MATERIAL]->(m:Material)\nRETURN m.name AS material, round(sum(r.qtyKg),2) AS kg_per_batch\nORDER BY material LIMIT 200",
+     "cypher": "MATCH (mr:MasterRecipe {name: 'Lemon Compound'})-[:HAS_UNIT_PROCEDURE]->(:UnitProcedure)-[:HAS_OPERATION]->(:Operation)-[:HAS_PHASE]->(p:Phase)-[u:USES_MATERIAL]->(m:Material)\nRETURN m.name AS material, round(u.qtyKg,2) AS qty_kg ORDER BY material",
      "rows": 3,
-     "repaired": true
+     "repaired": false
     },
     {
      "id": "Q11",
      "correct": false,
-     "cypher": "MATCH (p:Phase)-[:REQUIRES]->(c:Capability)\nWHERE toLower(c.name) CONTAINS 'heat'\nWITH p, coalesce(p.sp_temperature_c, p.sp_max_temperature_c) AS temp\nWHERE temp IS NOT NULL\nRETURN p.name AS phase, round(temp,1) AS temperature\nORDER BY phase LIMIT 200",
+     "cypher": "MATCH (p:Phase)-[:REQUIRES]->(c:Capability) WHERE toLower(c.name) CONTAINS 'heat' RETURN p.id AS phase_id, p.name AS phase_name, c.name AS requirement, c.limitProperty AS temperature LIMIT 200",
      "rows": 1,
-     "repaired": true
+     "repaired": false
     },
     {
      "id": "Q12",
      "correct": false,
-     "cypher": "MATCH (a:Alarm {severity:'trip'})-[:RAISED_BY]->(cm:ControlModule)\nRETURN cm.id AS control_module, count(a) AS trip_alarms ORDER BY trip_alarms DESC LIMIT 200",
-     "rows": 0,
+     "cypher": "MATCH (a:Alarm)-[:RAISED_BY]->(cm:ControlModule)\nRETURN cm.id AS control_module, count(a) AS alarm_count ORDER BY alarm_count DESC LIMIT 200",
+     "rows": 2,
      "repaired": true
     },
     {
      "id": "Q13",
      "correct": false,
-     "cypher": "MATCH (lc:Material {name: 'Lemon Compound'})<-[:USES_MATERIAL]-(p:Phase)\nMATCH (p)-[:USES_MATERIAL]->(inter:Material)\nWHERE inter.id <> lc.id\nMATCH (mr:MasterRecipe)-[:MAKES]->(inter)\nRETURN DISTINCT mr.id AS master_recipe, mr.name AS name, mr.version AS version LIMIT 200",
+     "cypher": "MATCH (mr:MasterRecipe)-[:MAKES]->(m:Material {name: 'Lemon Compound'})<-[:USES_MATERIAL]-(p:Phase) RETURN mr.id AS recipe_id, mr.name AS recipe_name, mr.version AS version LIMIT 200",
      "rows": 0,
      "repaired": true
     },
     {
      "id": "Q14",
      "correct": true,
-     "cypher": "MATCH (prod:Batch {id:'B-0412'})-[:PRODUCED]->(ml:MaterialLot)\nMATCH (cons:Batch)-[:CONSUMED]->(ml)\nRETURN DISTINCT cons.id AS batch_id, cons.status AS status ORDER BY batch_id LIMIT 200",
+     "cypher": "MATCH (bProd:Batch {id: 'B-0412'})-[:PRODUCED]->(ml:MaterialLot)\nMATCH (bCons:Batch)-[:CONSUMED]->(ml)\nRETURN DISTINCT bCons.id AS batch_id, bCons.status AS status ORDER BY batch_id",
      "rows": 2,
      "repaired": false
     },
@@ -115,21 +115,21 @@
     {
      "id": "Q16",
      "correct": false,
-     "cypher": "MATCH (d:PhysicalDevice)-[i:INSTALLED_AT]->(cm:ControlModule)\nWHERE (cm.id = 'TT-101' OR cm.name = 'TT-101')\n  AND i.from <= datetime()\n  AND (i.to IS NULL OR i.to > datetime())\nMATCH (d)-[:OF_MODEL]->(m:DeviceModel)\nRETURN m.measuringRangeMin AS measuring_range_min,\n       m.measuringRangeMax AS measuring_range_max",
+     "cypher": "MATCH (d:PhysicalDevice)-[i:INSTALLED_AT]->(cm:ControlModule {id: 'TT-101'})\nWHERE (i.from IS NULL OR i.from <= datetime()) AND (i.to IS NULL OR i.to > datetime())\nMATCH (d)-[:OF_MODEL]->(m:DeviceModel)\nRETURN m.measuringRangeMin AS measuring_range_min, m.measuringRangeMax AS measuring_range_max",
      "rows": 0,
      "repaired": true
     },
     {
      "id": "Q17",
      "correct": true,
-     "cypher": "MATCH (pc:ProcessCell {name: 'Compounding'})-[:CONTAINS]->(u:Unit) RETURN u.id AS unit_id, u.name AS unit_name ORDER BY unit_id LIMIT 200",
+     "cypher": "MATCH (pc:ProcessCell {name: 'Compounding'})-[:CONTAINS]->(u:Unit) RETURN u.id AS unit_id, u.name AS unit_name ORDER BY unit_id",
      "rows": 3,
      "repaired": false
     },
     {
      "id": "Q18",
      "correct": false,
-     "cypher": "MATCH (dm:DeviceModel)-[:OF_MODEL]<- (pd:PhysicalDevice)-[inst:INSTALLED_AT]->(cm:ControlModule)\nWHERE dm.lifecycle = 'obsolete'\nOPTIONAL MATCH (em:EquipmentModule)-[:CONTAINS]->(cm)\nOPTIONAL MATCH (u:Unit)-[:CONTAINS]->(em)\nRETURN dm.name AS model, pd.serial AS serial, cm.id AS control_module, u.id AS unit ORDER BY model, control_module LIMIT 200",
+     "cypher": "MATCH (pd:PhysicalDevice)-[inst:INSTALLED_AT]->(cm:ControlModule),\n      (pd)-[:OF_MODEL]->(dm:DeviceModel)\nWHERE toLower(dm.lifecycle) CONTAINS 'obsolete'\nRETURN dm.name AS model, dm.id AS model_id, cm.id AS control_module, cm.name AS cm_name\nORDER BY model",
      "rows": 0,
      "repaired": true
     },
@@ -143,36 +143,43 @@
     {
      "id": "Q20",
      "correct": false,
-     "cypher": "MATCH (p:Phase)-[:RUNS_ON]->(em:EquipmentModule)-[:CONTAINS]->(cm:ControlModule {id: 'R-101'})\nRETURN p.id AS phase_id, p.name AS phase_name, p.type AS phase_type ORDER BY phase_id LIMIT 200",
+     "cypher": "MATCH (em:EquipmentModule)-[:CONTAINS]->(cm:ControlModule {id: 'R-101'})\nMATCH (ph:Phase)-[:RUNS_ON]->(em)\nRETURN ph.id AS phase_id, ph.name AS phase_name ORDER BY phase_id LIMIT 200",
      "rows": 0,
      "repaired": true
     },
     {
      "id": "Q21",
-     "correct": false,
-     "cypher": "MATCH (em:EquipmentModule)-[:PROVIDES]->(c:Capability) WHERE c.maxTemperatureC >= 100 RETURN em.id AS equipment_module, em.name AS name ORDER BY equipment_module LIMIT 200",
-     "rows": 0,
+     "correct": true,
+     "cypher": "MATCH (em:EquipmentModule)-[p:PROVIDES]->(c:Capability) WHERE p.maxTemperatureC >= 100 RETURN em.id AS equipment_module ORDER BY equipment_module LIMIT 200",
+     "rows": 2,
      "repaired": true
     },
     {
      "id": "Q22",
      "correct": false,
-     "cypher": "MATCH (c:Capability) WHERE toLower(c.labelEn) CONTAINS 'homogenise' MATCH (em:EquipmentModule)-[:PROVIDES]->(c) RETURN em.id AS equipment_id, em.name AS equipment_name LIMIT 200",
+     "cypher": "MATCH (eqm:EquipmentModule)-[:PROVIDES]->(c:Capability) WHERE toLower(c.name) CONTAINS 'homogen' OR toLower(c.labelEn) CONTAINS 'homogen' RETURN DISTINCT eqm.id AS equipment_id, eqm.name AS equipment_name ORDER BY equipment_id LIMIT 200",
      "rows": 0,
      "repaired": true
     },
     {
      "id": "Q23",
      "correct": true,
-     "cypher": "MATCH (b:Batch {id:'B-0400'})-[:HAS_PHASE_RUN]->(pr:PhaseRun)<-[:DURING]-(a:Alarm)\nRETURN a.id AS alarm_id, a.time AS time, a.severity AS severity, a.message AS message ORDER BY a.time LIMIT 200",
+     "cypher": "MATCH (b:Batch {id: 'B-0400'})-[:HAS_PHASE_RUN]->(pr:PhaseRun)<-[:DURING]-(a:Alarm)\nRETURN a.id AS alarm_id, a.time AS alarm_time, a.severity AS severity, a.message AS message ORDER BY a.time",
      "rows": 1,
      "repaired": false
     },
     {
      "id": "Q24",
      "correct": true,
-     "cypher": "MATCH (b:Batch)-[:FOLLOWS]->(mr:MasterRecipe)\nRETURN mr.id AS master_recipe, count(b) AS batch_count ORDER BY batch_count DESC LIMIT 200",
+     "cypher": "MATCH (mr:MasterRecipe)<-[:FOLLOWS]-(b:Batch)\nRETURN mr.id AS master_recipe, count(b) AS batch_count ORDER BY batch_count DESC LIMIT 200",
      "rows": 2,
+     "repaired": false
+    },
+    {
+     "id": "Q25",
+     "correct": true,
+     "cypher": "MATCH (b:Batch)-[:HAS_PHASE_RUN]->(pr:PhaseRun)<-[:DURING]-(a:Alarm)\nRETURN DISTINCT b.id AS batch_id, b.status AS status, collect(DISTINCT a.message) AS alarm_messages ORDER BY batch_id LIMIT 200",
+     "rows": 4,
      "repaired": false
     }
    ]
@@ -180,13 +187,13 @@
   {
    "model": "openai/gpt-oss-120b",
    "mode": "ontology",
-   "correct": 20,
-   "total": 24,
+   "correct": 23,
+   "total": 25,
    "results": [
     {
      "id": "Q01",
      "correct": true,
-     "cypher": "MATCH (wo:WorkOrder {failureCode: 'NFF'}) RETURN wo.id AS workorder_id, wo.created AS created, wo.description AS description ORDER BY created LIMIT 200",
+     "cypher": "MATCH (wo:WorkOrder) WHERE wo.failureCode = 'NFF' RETURN wo.id AS work_order_id, wo.description AS description, wo.created AS created, wo.completed AS completed ORDER BY wo.created LIMIT 200",
      "rows": 1,
      "repaired": false
     },
@@ -199,156 +206,163 @@
     },
     {
      "id": "Q03",
-     "correct": false,
-     "cypher": "MATCH (u:Unit {id: 'R-101'})-[:CONTAINS]->(:EquipmentModule)-[:CONTAINS]->(cm:ControlModule)\nRETURN cm.id AS control_module_id, cm.name AS control_module_name ORDER BY cm.id",
-     "rows": 0,
-     "repaired": true
+     "correct": true,
+     "cypher": "MATCH (u:Unit {id:'R101'})-[:CONTAINS*]->(cm:ControlModule)\nRETURN cm.id AS control_module ORDER BY control_module",
+     "rows": 6,
+     "repaired": false
     },
     {
      "id": "Q04",
      "correct": true,
-     "cypher": "MATCH (wo:WorkOrder {failureCode: 'DRIFT'})\nRETURN wo.id AS work_order_id, wo.created AS created, wo.description AS description ORDER BY wo.created",
+     "cypher": "MATCH (wo:WorkOrder) WHERE wo.failureCode = 'DRIFT' RETURN wo.id AS work_order, wo.description AS description, wo.created AS created LIMIT 200",
      "rows": 2,
      "repaired": false
     },
     {
      "id": "Q05",
      "correct": true,
-     "cypher": "MATCH (em:EquipmentModule)-[:PROVIDES]->(:Capability)-[:subClassOf*0..]->(:Capability {name: 'ThermalCapability'}) RETURN em.id AS module_id, em.name AS module_name ORDER BY module_id",
+     "cypher": "MATCH (em:EquipmentModule)-[p:PROVIDES]->(:Capability)-[:subClassOf*0..]->(:Capability {name:'ThermalCapability'}) RETURN em.id AS equipment_module_id, em.name AS equipment_module_name ORDER BY equipment_module_id",
      "rows": 3,
      "repaired": false
     },
     {
      "id": "Q06",
      "correct": true,
-     "cypher": "MATCH (em:EquipmentModule)-[:PROVIDES]->(:Capability)-[:subClassOf*0..]->(:Capability {name: 'MixingCapability'}) RETURN em.id AS module_id, em.name AS module_name ORDER BY module_id LIMIT 200",
+     "cypher": "MATCH (em:EquipmentModule)-[:PROVIDES]->(:Capability)-[:subClassOf*0..]->(:Capability {name: 'MixingCapability'}) RETURN em.id AS equipment_module ORDER BY equipment_module",
      "rows": 2,
      "repaired": false
     },
     {
      "id": "Q07",
      "correct": false,
-     "cypher": "MATCH (cm:ControlModule {id: 'TT-101'})<-[:INSTALLED_AT]-(d:PhysicalDevice)-[i:INSTALLED_AT]->(cm),\n      (a:Alarm)-[:RAISED_BY]->(cm)\nWHERE a.severity = 'CRITICAL'\n  AND a.time >= i.from\n  AND (i.to IS NULL OR a.time < i.to)\nRETURN DISTINCT d.serial AS serial LIMIT 200",
-     "rows": 0,
-     "repaired": true
+     "cypher": "MATCH (a:Alarm {severity:'CRITICAL'})-[:RAISED_BY]->(cm:ControlModule {id:'TT101'})\nWITH a.time AS alarm_time\nMATCH (d:PhysicalDevice)-[i:INSTALLED_AT]->(cm)\nWHERE i.from <= alarm_time AND (i.to IS NULL OR alarm_time < i.to)\nRETURN d.serial AS transmitter_serial LIMIT 200",
+     "rows": 7,
+     "repaired": false
     },
     {
      "id": "Q08",
      "correct": true,
-     "cypher": "MATCH (r:Role)-[:RESPONSIBLE_FOR]->(u:Unit {id: 'R101'}) RETURN r.id AS role_id, r.name AS role_name ORDER BY role_name LIMIT 200",
+     "cypher": "MATCH (r:Role)-[:RESPONSIBLE_FOR]->(u:Unit {id: 'R101'}) RETURN r.name AS role_name, r.function AS role_function LIMIT 200",
      "rows": 1,
      "repaired": false
     },
     {
      "id": "Q09",
-     "correct": false,
-     "cypher": "MATCH (dm:DeviceModel {name: 'TX-200'})\n// documents that directly describe the device model\nOPTIONAL MATCH (doc1:Document)-[:DESCRIBES]->(dm)\n// control modules that have a physical device of this model\nOPTIONAL MATCH (pd:PhysicalDevice)-[:OF_MODEL]->(dm)<-[:INSTALLED_AT]-(cm:ControlModule)\n// documents that describe those control modules\nOPTIONAL MATCH (doc2:Document)-[:DESCRIBES]->(cm)\nWITH collect(DISTINCT doc1) + collect(DISTINCT doc2) AS docs\nUNWIND docs AS d\nWHERE d IS NOT NULL\nRETURN d.id AS document_id, d.title AS title, d.docType AS type ORDER BY document_id LIMIT 200",
-     "rows": 0,
-     "repaired": true
+     "correct": true,
+     "cypher": "MATCH (dm:DeviceModel {id: 'TX-200'})\nOPTIONAL MATCH (dm)<-[:OF_MODEL]-(pd:PhysicalDevice)\nMATCH (doc:Document)-[:DESCRIBES]->(n)\nWHERE n = dm OR n = pd\nRETURN DISTINCT doc.id AS doc_id, doc.title AS title, doc.docType AS doc_type ORDER BY doc_id LIMIT 200",
+     "rows": 1,
+     "repaired": false
     },
     {
      "id": "Q10",
-     "correct": true,
-     "cypher": "MATCH (mr:MasterRecipe {id: 'MR-LC'})-[:HAS_UNIT_PROCEDURE]->(:UnitProcedure)-[:HAS_OPERATION]->(:Operation)-[:HAS_PHASE]->(p:Phase)-[u:USES_MATERIAL]->(m:Material)\nRETURN m.id AS material, round(sum(u.qtyKg), 2) AS kg_per_batch\nORDER BY material\nLIMIT 200",
+     "correct": false,
+     "cypher": "MATCH (m:Material {name: 'Lemon Compound'})<-[:MAKES]-(r:MasterRecipe)\nMATCH (r)-[:HAS_UNIT_PROCEDURE]->(:UnitProcedure)-[:HAS_OPERATION]->(:Operation)-[:HAS_PHASE]->(p:Phase)-[um:USES_MATERIAL]->(ing:Material)\nRETURN ing.name AS ingredient, round(um.qtyKg,2) AS kg_per_batch ORDER BY ingredient",
      "rows": 3,
-     "repaired": false
+     "repaired": true
     },
     {
      "id": "Q11",
      "correct": true,
-     "cypher": "MATCH (p:Phase) WHERE p.type = 'HEAT' RETURN p.id AS phase_id, p.name AS phase_name, p.sp_temperature_c AS setpoint_temperature_c ORDER BY phase_id",
+     "cypher": "MATCH (p:Phase {type: 'HEAT'})\nRETURN p.id AS phase_id, p.name AS phase_name, round(p.sp_temperature_c, 1) AS setpoint_temp\nORDER BY phase_id\nLIMIT 200",
      "rows": 1,
      "repaired": false
     },
     {
      "id": "Q12",
      "correct": true,
-     "cypher": "MATCH (a:Alarm)-[:RAISED_BY]->(cm:ControlModule) WHERE a.level = 'HIHI' RETURN cm.id AS control_module, count(a) AS trip_alarms ORDER BY trip_alarms DESC LIMIT 200",
+     "cypher": "MATCH (a:Alarm)-[:RAISED_BY]->(cm:ControlModule) WHERE a.level='HIHI' RETURN cm.id AS control_module, count(a) AS trip_alarms ORDER BY trip_alarms DESC LIMIT 200",
      "rows": 1,
      "repaired": false
     },
     {
      "id": "Q13",
      "correct": true,
-     "cypher": "MATCH (mrL:MasterRecipe {id: 'MR-LC'})-[:HAS_UNIT_PROCEDURE]->(:UnitProcedure)-[:HAS_OPERATION]->(:Operation)-[:HAS_PHASE]->(:Phase)-[:USES_MATERIAL]->(intermediate:Material)\nMATCH (producer:MasterRecipe)-[:MAKES]->(intermediate)\nRETURN DISTINCT producer.id AS master_recipe_id, producer.name AS master_recipe_name ORDER BY master_recipe_id LIMIT 200",
+     "cypher": "MATCH (lc:Material {name:'Lemon Compound'})<-[:MAKES]-(mrLC:MasterRecipe)\nMATCH (mrLC)-[:HAS_UNIT_PROCEDURE]->(:UnitProcedure)-[:HAS_OPERATION]->(:Operation)-[:HAS_PHASE]->(p:Phase)-[:USES_MATERIAL]->(inter:Material)\nMATCH (inter)<-[:MAKES]-(mrInter:MasterRecipe)\nRETURN DISTINCT mrInter.id AS master_recipe_id, mrInter.name AS master_recipe_name ORDER BY master_recipe_id",
      "rows": 1,
      "repaired": false
     },
     {
      "id": "Q14",
      "correct": true,
-     "cypher": "MATCH (src:Batch {id: 'B-0412'})-[:PRODUCED]->(lot:MaterialLot)\nMATCH (dst:Batch)-[:CONSUMED]->(lot)\nRETURN DISTINCT dst.id AS batch_id ORDER BY batch_id LIMIT 200",
+     "cypher": "MATCH (bProd:Batch {id:'B-0412'})-[:PRODUCED]->(ml:MaterialLot)\nMATCH (bCons:Batch)-[:CONSUMED]->(ml)\nRETURN DISTINCT bCons.id AS batch, bCons.status AS status ORDER BY batch LIMIT 200",
      "rows": 2,
      "repaired": false
     },
     {
      "id": "Q15",
      "correct": true,
-     "cypher": "MATCH (v:Violation)-[:FOCUS_NODE]->(cm:ControlModule)\nRETURN cm.id AS control_module, count(v) AS open_issues\nORDER BY open_issues DESC\nLIMIT 200",
+     "cypher": "MATCH (v:Violation)-[:FOCUS_NODE]->(cm:ControlModule)\nRETURN cm.id AS control_module, count(v) AS open_issues ORDER BY open_issues DESC LIMIT 200",
      "rows": 7,
      "repaired": false
     },
     {
      "id": "Q16",
-     "correct": false,
-     "cypher": "MATCH (cm:ControlModule {id: 'TT-101'})<-[:INSTALLED_AT]-(dev:PhysicalDevice)\nWHERE dev.to IS NULL AND dev.from <= datetime()\nMATCH (dev)-[:OF_MODEL]->(dm:DeviceModel)\nRETURN dm.measuringRangeMin AS measuring_range_min, dm.measuringRangeMax AS measuring_range_max",
-     "rows": 0,
+     "correct": true,
+     "cypher": "MATCH (cm:ControlModule {id:'TT101'})<- [i:INSTALLED_AT]-(pd:PhysicalDevice)\nWHERE i.to IS NULL\nMATCH (pd)-[:OF_MODEL]->(dm:DeviceModel)\nRETURN dm.measuringRangeMin AS range_min, dm.measuringRangeMax AS range_max LIMIT 200",
+     "rows": 1,
      "repaired": true
     },
     {
      "id": "Q17",
      "correct": true,
-     "cypher": "MATCH (pc:ProcessCell {name: 'Compounding'})-[:CONTAINS]->(u:Unit)\nRETURN u.id AS unit_id, u.name AS unit_name ORDER BY unit_id",
+     "cypher": "MATCH (pc:ProcessCell {name: 'Compounding'})-[:CONTAINS*]->(u:Unit) RETURN u.id AS unit_id, u.name AS unit_name ORDER BY unit_id",
      "rows": 3,
-     "repaired": false
+     "repaired": true
     },
     {
      "id": "Q18",
      "correct": true,
-     "cypher": "MATCH (dm:DeviceModel {lifecycle:'discontinued'})<-[:OF_MODEL]-(pd:PhysicalDevice)-[i:INSTALLED_AT]->(cm:ControlModule)\nWHERE i.to IS NULL\nOPTIONAL MATCH path = (cm)<-[:CONTAINS*0..]-(anc)\nWITH dm, pd, cm, [n IN nodes(path) WHERE n:Equipment | n.id] AS ancestors\nRETURN dm.id AS model_id, dm.name AS model_name, pd.serial AS serial, cm.id AS control_module, ancestors AS location_path\nORDER BY model_id LIMIT 200",
-     "rows": 7,
+     "cypher": "MATCH (dm:DeviceModel {lifecycle: 'discontinued'})<-[:OF_MODEL]-(pd:PhysicalDevice)-[i:INSTALLED_AT]->(cm:ControlModule)\nWHERE i.to IS NULL\nRETURN dm.id AS model_id, cm.id AS control_module_id, cm.name AS control_module_name ORDER BY model_id",
+     "rows": 1,
      "repaired": false
     },
     {
      "id": "Q19",
      "correct": true,
-     "cypher": "MATCH (wo:WorkOrder) WHERE wo.failureCode = 'PM' RETURN wo.id AS workorder_id, wo.created AS created, wo.completed AS completed, wo.description AS description ORDER BY wo.created LIMIT 200",
+     "cypher": "MATCH (wo:WorkOrder) WHERE wo.failureCode = 'PM' RETURN wo.id AS work_order_id, wo.description AS description, wo.created AS created, wo.completed AS completed ORDER BY wo.created LIMIT 200",
      "rows": 1,
      "repaired": false
     },
     {
      "id": "Q20",
      "correct": true,
-     "cypher": "MATCH (u:Unit {id: 'R101'})-[:CONTAINS]->(em:EquipmentModule)-[p:PROVIDES]->(c:Capability)\nWHERE (c)-[:subClassOf*0..]->(:Capability {name: 'ThermalCapability'})\nMATCH (ph:Phase)-[:RUNS_ON]->(em)\nRETURN DISTINCT ph.id AS phase_id, ph.name AS phase_name, ph.type AS phase_type ORDER BY phase_id LIMIT 200",
+     "cypher": "MATCH (u:Unit {id: 'R101'})-[:CONTAINS*]->(em:EquipmentModule)\nMATCH (pr:PhaseRun)-[:EXECUTED_ON]->(em)\nMATCH (p:Phase)<-[:INSTANCE_OF]-(pr)\nWHERE p.type IN ['HEAT','COOL','HOLD']\nRETURN DISTINCT p.id AS phase_id, p.name AS phase_name, p.type AS phase_type ORDER BY phase_id",
      "rows": 3,
-     "repaired": true
+     "repaired": false
     },
     {
      "id": "Q21",
      "correct": true,
-     "cypher": "MATCH (em:EquipmentModule)-[p:PROVIDES]->(:Capability)-[:subClassOf*0..]->(c:Capability {name: 'TemperatureHolding'})\nWHERE p.maxTemperatureC >= 100\nRETURN em.id AS module_id, em.name AS module_name, p.maxTemperatureC AS max_temp_c ORDER BY max_temp_c DESC LIMIT 200",
+     "cypher": "MATCH (em:EquipmentModule)-[p:PROVIDES]->(c:Capability {name:'TemperatureHolding'})\nWHERE p.maxTemperatureC >= 100\nRETURN em.id AS equipment_module_id ORDER BY equipment_module_id LIMIT 200",
      "rows": 1,
      "repaired": false
     },
     {
      "id": "Q22",
      "correct": true,
-     "cypher": "MATCH (em:EquipmentModule)-[:PROVIDES]->(:Capability)-[:subClassOf*0..]->(:Capability {name: 'HighShearMixing'})\nRETURN em.id AS equipment_id, em.name AS equipment_name ORDER BY equipment_id LIMIT 200",
+     "cypher": "MATCH (em:EquipmentModule)-[p:PROVIDES]->(:Capability)-[:subClassOf*0..]->(:Capability {name:'HighShearMixing'}) RETURN em.id AS equipment_id, em.name AS equipment_name ORDER BY equipment_name LIMIT 200",
      "rows": 1,
      "repaired": false
     },
     {
      "id": "Q23",
      "correct": true,
-     "cypher": "MATCH (b:Batch {id: 'B-0400'})-[:HAS_PHASE_RUN]->(pr:PhaseRun)<-[:DURING]-(a:Alarm)\nRETURN a.id AS alarm_id,\n       a.time AS time,\n       a.level AS level,\n       a.severity AS severity,\n       a.message AS message,\n       a.tagId AS tag_id,\n       a.value AS value\nORDER BY a.time",
+     "cypher": "MATCH (a:Alarm)-[:DURING]->(pr:PhaseRun)<-[:HAS_PHASE_RUN]-(b:Batch {id:'B-0400'}) RETURN a.id AS alarm_id, a.time AS time, a.level AS level, a.severity AS severity, a.value AS value, a.limit AS limit, a.message AS message ORDER BY a.time",
      "rows": 1,
      "repaired": false
     },
     {
      "id": "Q24",
      "correct": true,
-     "cypher": "MATCH (b:Batch)-[:FOLLOWS]->(mr:MasterRecipe)\nRETURN mr.id AS recipe, count(b) AS batch_count ORDER BY batch_count DESC LIMIT 200",
+     "cypher": "MATCH (b:Batch)-[:FOLLOWS]->(mr:MasterRecipe)\nWITH mr.id AS recipe_id, count(b) AS batch_count\nRETURN recipe_id, batch_count ORDER BY batch_count DESC",
      "rows": 2,
+     "repaired": false
+    },
+    {
+     "id": "Q25",
+     "correct": true,
+     "cypher": "MATCH (a:Alarm)-[:DURING]->(pr:PhaseRun)<-[:HAS_PHASE_RUN]-(b:Batch)\nRETURN b.id AS batch_id, b.status AS status, collect(DISTINCT a.message) AS alarm_messages\nORDER BY batch_id\nLIMIT 200",
+     "rows": 4,
      "repaired": false
     }
    ]
